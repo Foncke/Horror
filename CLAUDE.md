@@ -109,3 +109,17 @@ neck, pale face, slanted black eyes, a slit of teeth that stretches into a huge 
 layer 1, so they show in the mirror but not in the room; the phone feed and the last shot enable layer 1 (`Cam17.real`).
 Present-day shots (lamp on, door shut) bracket the story; big 00:07 / 00:12 / red 00:17 stamps; title "17 SECONDS".
 No fade in, hard cut after "Don't look behind you" so it loops into the first shot; dead silence there plus one tap.
+
+## "Under My Bed" (seventh video) is finished and rendered
+`projects/sister/` (script, two ElevenLabs takes, mix.py), `src/videos/sister/`, composition `UnderMyBed`.
+`npm run sister:render` → `out/UnderMyBed.mp4` (114.75 s, 6,884 frames, 24.0 Mbps, 348 MB); uploaded as `renders/UnderMyBed.mp4`.
+Two voices, both of which read the whole script: Declan Sage (`voice_brother.mp3`) is the narrator, and Lola - Soft,
+Innocent (`voice_sister.mp3`) speaks only the sister's six lines (2, 5, 15, 24, 31, 35). `join_voices.py` cuts each take
+at the quietest spot between lines (never inside a line), raises Lola by +2.2 dB, and writes `voice.wav`. It also writes
+`timings.json` from each take's own alignment (re-aligning the joined file is less accurate). Toy look of 3 A.M.:
+`Character` outfits `brother` (blue hoodie) and `sis` (yellow pajamas, scale 0.72), with hi-res faces `sisScared`,
+`sisWhisper`, `sisCry`, `sisScream` and `sisSmile`. The double is `brother` with `doubleWide`. Four sets are placed apart
+in one scene and only the active one is drawn (`House.tsx`): his room, the upstairs hall, her room and the living room
+with the stairs. The owner's brief: dark ambient music with a heartbeat, a new image every 3–5 s, white captions with
+the important words in red, and a completely black screen after "WHO WAS IN MY ROOM?" (held 2.2 s while one hit rings out).
+Captions are hidden while Mom's messages are on the phone screen.

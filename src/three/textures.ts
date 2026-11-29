@@ -23,7 +23,9 @@ export const canvasTexture = (key: string, w: number, h: number, draw: (ctx: Can
 
 export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 'sleepwalk' | 'grin' | 'blank' | 'double' | 'doubleWide' | 'void' | 'voidGrin'
   // 17 Seconds: the narrator and the thing behind him
-  | 'stare' | 'tired' | 'smirk' | 'fear' | 'leaner' | 'leanerTeeth';
+  | 'stare' | 'tired' | 'smirk' | 'fear' | 'leaner' | 'leanerTeeth'
+  // Under My Bed: the little sister
+  | 'sisScared' | 'sisWhisper' | 'sisCry' | 'sisScream' | 'sisSmile';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -256,10 +258,211 @@ export const faceTexture = (kind: FaceKind, girly = false) =>
     if (girly) drawGirly(kind, ctx, w, h);
   });
 
-const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth'];
+const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile'];
+/** Under My Bed: the little sister's faces (lashes and blush drawn in; the smiling one has neither). */
+const drawSis = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const eyeY = h * 0.5;
+  const ink = '#111114';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const smile = kind === 'sisSmile';
+  // cheeks
+  if (!smile) {
+    for (const s of [-1, 1]) {
+      const g = ctx.createRadialGradient(cx + s * 165, eyeY + 78, 4, cx + s * 165, eyeY + 78, 58);
+      g.addColorStop(0, 'rgba(255,105,140,0.5)');
+      g.addColorStop(1, 'rgba(255,105,140,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 165, eyeY + 78, 62, 40, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // eyes
+  const rx = smile ? 24 : 27;
+  const ry = smile ? 26 : 33;
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 105;
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    if (kind === 'sisCry') {
+      // squeezed shut: two arcs
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.arc(ex, eyeY + 4, 26, 1.15 * Math.PI, 1.85 * Math.PI);
+      ctx.stroke();
+    } else {
+      ctx.ellipse(ex, eyeY, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (!smile) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ex + 8, eyeY - 11, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // lashes
+    if (kind !== 'sisCry') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 7;
+      for (let k = 0; k < 3; k++) {
+        const a = -Math.PI / 2 + s * (0.45 + k * 0.38);
+        const x0 = ex + rx * Math.cos(a);
+        const y0 = eyeY + ry * Math.sin(a);
+        const b = a + s * 0.35;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 + Math.cos(b) * (22 - k * 3), y0 + Math.sin(b) * (22 - k * 3));
+        ctx.stroke();
+      }
+    }
+  }
+  // tears
+  if (kind === 'sisCry' || kind === 'sisScream') {
+    ctx.fillStyle = 'rgba(150,200,255,0.85)';
+    for (const s of [-1, 1]) {
+      const x = cx + s * 112;
+      ctx.beginPath();
+      ctx.moveTo(x - 7, eyeY + 32);
+      ctx.quadraticCurveTo(x - 9, eyeY + 120, x - 4, eyeY + 170);
+      ctx.arc(x, eyeY + 170, 7, Math.PI, 0, true);
+      ctx.quadraticCurveTo(x + 9, eyeY + 120, x + 7, eyeY + 32);
+      ctx.fill();
+    }
+  }
+  // brows
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 9;
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    if (smile) {
+      // flat, low brows: no fear at all
+      ctx.moveTo(cx + s * 64, eyeY - 58);
+      ctx.lineTo(cx + s * 140, eyeY - 66);
+    } else {
+      ctx.moveTo(cx + s * 62, eyeY - 92);
+      ctx.lineTo(cx + s * 140, eyeY - 70);
+    }
+    ctx.stroke();
+  }
+  // mouth
+  if (smile) {
+    // a smile that is far too wide, thin and dark, with small even teeth
+    const half = 250;
+    const y0 = eyeY + 70;
+    const u = (x: number) => 1 - ((x - cx) / half) ** 2;
+    const top = (x: number) => y0 + u(x) * 70;
+    const bot = (x: number) => y0 + u(x) * 122;
+    ctx.beginPath();
+    for (let x = cx - half; x <= cx + half; x += 6) ctx.lineTo(x, top(x));
+    for (let x = cx + half; x >= cx - half; x -= 6) ctx.lineTo(x, bot(x));
+    ctx.closePath();
+    ctx.fillStyle = '#1a0808';
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = '#ece6d6';
+    for (let i = 0; i < 26; i++) {
+      const x = cx - half + ((i + 0.5) / 26) * half * 2;
+      ctx.fillRect(x - 7, top(x) - 4, 13, 20);
+    }
+    ctx.restore();
+    return;
+  }
+  ctx.beginPath();
+  if (kind === 'sisScream') {
+    ctx.fillStyle = '#2a0c10';
+    ctx.ellipse(cx, eyeY + 140, 46, 62, 0, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  ctx.lineWidth = 10;
+  if (kind === 'sisCry') {
+    ctx.moveTo(cx - 44, eyeY + 140);
+    ctx.quadraticCurveTo(cx, eyeY + 104, cx + 44, eyeY + 140);
+  } else if (kind === 'sisWhisper') {
+    ctx.ellipse(cx, eyeY + 126, 14, 16, 0, 0, Math.PI * 2);
+  } else {
+    ctx.ellipse(cx, eyeY + 128, 16, 22, 0, 0, Math.PI * 2);
+  }
+  ctx.stroke();
+};
+
+/** Under My Bed phone screens: an incoming call, the flashlight, a message from Mom, or 'off'. */
+export const phoneScreenUB = (mode: string) =>
+  canvasTexture(`phoneub-${mode}`, 360, 760, (ctx, w, h) => {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    if (mode === 'off') return;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (mode === 'call') {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#2a3346');
+      g.addColorStop(1, '#0d1018');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '700 26px Inter';
+      ctx.fillText('incoming call', w / 2, 120);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 50px Inter';
+      ctx.fillText('Little Sis', w / 2, 175);
+      ctx.fillStyle = '#e9c46a';
+      ctx.beginPath();
+      ctx.arc(w / 2, 320, 70, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4b2e1d';
+      ctx.font = '800 64px Inter';
+      ctx.fillText('S', w / 2, 324);
+      for (const [x, c] of [[w / 2 - 90, '#ff3b30'], [w / 2 + 90, '#34c759']] as [number, string][]) {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.arc(x, h - 130, 44, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+    if (mode === 'flash') {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 60, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    if (mode === 'mom') {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#1b2233');
+      g.addColorStop(1, '#090b12');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 96px Inter';
+      ctx.fillText('3:24', w / 2, 150);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      const x = 24;
+      const y = 300;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w - 48, 120, 22);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#111';
+      ctx.font = '800 28px Inter';
+      ctx.fillText('Mom', x + 24, y + 38);
+      ctx.fillStyle = '#333';
+      ctx.font = '700 24px Inter';
+      ctx.fillText("I'm outside. Don't open...", x + 24, y + 82);
+    }
+  });
+
 
 /** 17 Seconds faces, drawn in the same 1024x512 layout as drawFace. */
 const drawFace17 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
+  if (kind.startsWith('sis')) return drawSis(kind, ctx, w, h);
   ctx.clearRect(0, 0, w, h);
   const cx = w / 2;
   const eyeY = h * 0.5;

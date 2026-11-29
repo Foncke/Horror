@@ -26,6 +26,9 @@
     "seventeen:align": "python3 tools/align.py projects/seventeen/voice.mp3 projects/seventeen/script.txt projects/seventeen/timings.json",
     "seventeen:mix": "python3 projects/seventeen/mix.py",
     "seventeen:render": "remotion render Seventeen out/Seventeen.mp4",
+    "sister:voice": "python3 projects/sister/join_voices.py",
+    "sister:mix": "python3 projects/sister/mix.py",
+    "sister:render": "remotion render UnderMyBed out/UnderMyBed.mp4",
     "stills": "node tools/stills.mjs"
   },
   "dependencies": {

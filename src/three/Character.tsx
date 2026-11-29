@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -65,12 +65,15 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   mimic: {skin: '#aeb0ab', body: '#2f6a6c', arm: '#2f6a6c', legs: '#3b3a35', hands: '#9fa29c'},
   // 17 Seconds: the narrator, a man in a dark t-shirt and grey sweatpants
   sleeper: {skin: '#ebe7df', body: '#262e3b', arm: '#262e3b', legs: '#4a4d55', hands: '#ebe7df'},
+  // Under My Bed: the brother (blue hoodie) and his little sister (yellow pajamas)
+  brother: {skin: '#ebe7df', body: '#3e5068', arm: '#3e5068', legs: '#2b2f36', hands: '#ebe7df'},
+  sis: {skin: '#ebe7df', body: '#e2bd5f', arm: '#e2bd5f', legs: '#d2a84c', hands: '#ebe7df'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
-const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true};
+const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true, sis: true};
 
 type Props = Pose & {
   outfit: Outfit;
