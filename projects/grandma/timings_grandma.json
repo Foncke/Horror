@@ -12,7 +12,7 @@
    "end": 8.41
   },
   {
-   "text": "Taken five minutes ago.",
+   "text": "Taken last night.",
    "start": 9.0,
    "end": 10.72
   },
@@ -292,21 +292,15 @@
    "end": 9.56
   },
   {
-   "text": "five",
+   "text": "last",
    "line": 2,
    "start": 9.56,
    "end": 10.0
   },
   {
-   "text": "minutes",
+   "text": "night.",
    "line": 2,
    "start": 10.0,
-   "end": 10.52
-  },
-  {
-   "text": "ago.",
-   "line": 2,
-   "start": 10.52,
    "end": 10.72
   },
   {

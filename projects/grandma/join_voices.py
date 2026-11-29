@@ -21,7 +21,9 @@ from ffmpeg_path import ffmpeg  # noqa: E402
 
 SR = 44100
 SWITCH_PAUSE = 0.3  # seconds of silence added where one voice hands over to the other
-SISTER_LINES = {23, 24, 29}  # grandma: "I'm sorry, sweetheart." / "You shouldn't have left me ..." / "Why did you bury me ..."
+SISTER_LINES = {23, 24, 29}
+# the owner changed line 2 to "Taken last night." and re-recorded Jack; only that line is taken from the new take
+FIX_LINES = {2}  # grandma: "I'm sorry, sweetheart." / "You shouldn't have left me ..." / "Why did you bury me ..."
 
 
 def load(name):
@@ -34,6 +36,7 @@ def load(name):
 takes = {
     "brother": (load("voice_narrator.mp3"), json.loads((HERE / "timings_narrator.json").read_text(encoding="utf-8"))["lines"]),
     "sister": (load("voice_grandma.mp3"), json.loads((HERE / "timings_grandma.json").read_text(encoding="utf-8"))["lines"]),
+    "fix": (load("fix/jack_fix.mp3"), json.loads((HERE / "fix/timings_fix.json").read_text(encoding="utf-8"))["lines"]),
 }
 
 
@@ -62,14 +65,19 @@ def speech_rms(x):
 
 bro, bro_lines = takes["brother"]
 sis, sis_lines = takes["sister"]
+fix, fix_lines = takes["fix"]
 gain = speech_rms(bro) / speech_rms(sis)
-cut_b, cut_s = cuts(bro, bro_lines), cuts(sis, sis_lines)
+fix_gain = speech_rms(bro) / speech_rms(fix)
+cut_b, cut_s, cut_f = cuts(bro, bro_lines), cuts(sis, sis_lines), cuts(fix, fix_lines)
 
 pieces = []  # (who, audio, cut time in its take)
 for i in range(len(bro_lines)):
     if i in SISTER_LINES:
         a, b = cut_s[i], cut_s[i + 1]
         pieces.append(("sister", sis[int(a * SR):int(b * SR)] * gain, int(a * SR) / SR))
+    elif i in FIX_LINES:
+        a, b = cut_f[i], cut_f[i + 1]
+        pieces.append(("fix", fix[int(a * SR):int(b * SR)] * fix_gain, int(a * SR) / SR))
     else:
         a, b = cut_b[i], cut_b[i + 1]
         pieces.append(("brother", bro[int(a * SR):int(b * SR)], int(a * SR) / SR))
@@ -81,7 +89,8 @@ starts = [0.0]  # where each piece begins in the joined track (seconds)
 for (who_prev, _, _), (who, x, _) in zip(pieces, pieces[1:]):
     if who != who_prev and len(out) > fade and len(x) > fade:
         # a short breath of silence whenever the voice changes (Jack's take has almost no pause before "Suddenly")
-        out = np.concatenate([out, np.zeros(int(SWITCH_PAUSE * SR), dtype=out.dtype)])
+        if "sister" in (who, who_prev):
+            out = np.concatenate([out, np.zeros(int(SWITCH_PAUSE * SR), dtype=out.dtype)])
         starts.append((len(out) - fade) / SR)
         r = np.linspace(0, 1, fade, dtype=np.float32)
         out[-fade:] = out[-fade:] * (1 - r) + x[:fade] * r
@@ -93,9 +102,10 @@ for (who_prev, _, _), (who, x, _) in zip(pieces, pieces[1:]):
 # word timings by construction: each line's words keep their timing from the take they came from
 t_b = json.loads((HERE / "timings_narrator.json").read_text(encoding="utf-8"))
 t_s = json.loads((HERE / "timings_grandma.json").read_text(encoding="utf-8"))
+t_f = json.loads((HERE / "fix/timings_fix.json").read_text(encoding="utf-8"))
 words, lines = [], []
 for i, (who, _, cut) in enumerate(pieces):
-    src = t_s if who == "sister" else t_b
+    src = t_s if who == "sister" else t_f if who == "fix" else t_b
     shift = starts[i] - cut
     ws = [dict(w, start=round(w["start"] + shift, 3), end=round(w["end"] + shift, 3)) for w in src["words"] if w["line"] == i]
     words += ws

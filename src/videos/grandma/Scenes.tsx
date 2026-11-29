@@ -432,19 +432,23 @@ const Room: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       <Box size={[0.6, 2.12, 0.04]} position={[0.3, 1.06, 1.99]} material={std('#cfc8bb', 0.7)} />
       <group position={[1.2, 0, 1.99]} rotation={[0, -leaf, 0]}>
         <Box size={[0.6, 2.12, 0.04]} position={[-0.3, 1.06, 0]} material={std('#cfc8bb', 0.7)} />
-        <mesh position={[-0.54, 1.05, -0.025]} rotation={[Math.PI / 2, 0, 0]} material={std('#c9a45c', 0.3, 0.9)}>
-          <cylinderGeometry args={[0.022, 0.022, 0.02, 20]} />
+        {/* the handle and the lock just above it: both on the leaf, so they move with the door */}
+        <mesh position={[-0.52, 1.02, -0.032]} rotation={[Math.PI / 2, 0, 0]} material={std('#c9a45c', 0.3, 0.9)}>
+          <cylinderGeometry args={[0.012, 0.016, 0.03, 16]} />
         </mesh>
-        <mesh position={[-0.54, 1.05, -0.036]} rotation={[0, 0, 0]} material={std('#0a0806', 1)}>
-          <planeGeometry args={[0.008, 0.02]} />
+        <mesh position={[-0.52, 1.02, -0.055]} material={std('#c9a45c', 0.3, 0.9)}>
+          <sphereGeometry args={[0.026, 16, 12]} />
+        </mesh>
+        <mesh position={[-0.52, 1.13, -0.025]} rotation={[Math.PI / 2, 0, 0]} material={std('#c9a45c', 0.3, 0.9)}>
+          <cylinderGeometry args={[0.018, 0.018, 0.012, 20]} />
+        </mesh>
+        <mesh position={[-0.52, 1.13, -0.0315]} rotation={[0, Math.PI, 0]} material={std('#0a0806', 1)}>
+          <planeGeometry args={[0.006, 0.018]} />
         </mesh>
         {/* door panels */}
         <Box size={[0.42, 0.8, 0.01]} position={[-0.3, 1.55, -0.024]} material={std('#c3bcae', 0.7)} cast={false} />
         <Box size={[0.42, 0.8, 0.01]} position={[-0.3, 0.55, -0.024]} material={std('#c3bcae', 0.7)} cast={false} />
       </group>
-      <mesh position={[0.62, 1.05, 1.965]} rotation={[0, 0, 0]} material={std('#c9a45c', 0.3, 0.9)}>
-        <sphereGeometry args={[0.025, 12, 10]} />
-      </mesh>
       {/* what is in the closet: two small round glints, the light on a pair of glasses */}
       {glint > 0 &&
         [-1, 1].map((s) => (

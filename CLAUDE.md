@@ -127,7 +127,7 @@ Captions are hidden while Mom's messages are on the phone screen.
 ## "Still Upstairs" (eighth video) is finished and rendered
 `projects/grandma/` (script tightened from the owner's draft, two ElevenLabs takes, join_voices.py, mix.py, guide.md
 with the owner's sound design), `src/videos/grandma/`, composition `StillUpstairs`. `npm run grandma:render` →
-`out/StillUpstairs.mp4` (72.3 s, 4,337 frames, 24.0 Mbps, 219 MB); uploaded as `renders/StillUpstairs.mp4`.
+`out/StillUpstairs.mp4` (72.2 s, 4,329 frames, 24.0 Mbps, 219 MB); uploaded as `renders/StillUpstairs.mp4`.
 Voices: "Jack - Deep Dark Horror Narrator" narrates; "Grandma Oxley" speaks only lines 23, 24 and 29. Both takes read
 the whole script and are joined like Under My Bed, with 0.3 s of silence added at each change of voice. Only her last
 line is processed in mix.py (phone line + light saturation + echo), as the owner's brief asked for a distorted whisper.
@@ -142,3 +142,5 @@ Owner's fixes (2026-11-29): she is a ghost, so she never holds a phone; the fenc
 meets it, and his run (`runAt`) goes down the path, through the gate and onto the street. He holds his phone facing
 him (its light on his face); he answers the call looking at it. Review every shot with contact sheets
 (2 frames per second) before uploading.
+Line 2 is "Taken last night." (owner's choice, so the photo of him asleep makes sense); only that line comes from Jack's
+re-recorded take (`fix/jack_fix.mp3`, `FIX_LINES` in join_voices.py). The closet handle and lock sit on the door leaf.

@@ -50,7 +50,8 @@ const MessageApp: React.FC<{t: number; id: ShotId; rect: Rect}> = ({t, id, rect}
   const pop = (at: number) => easeOut(clamp((t - at) / 0.25));
   const bubbles: [string, number][] =
     id === 'msg2' ? [['You should check the closet.', cue.closetMsg]] : id === 'final' ? [["I'm sorry, sweetheart.", cue.bubble1], ["You shouldn't have left me alone in the house.", cue.bubble2]] : [];
-  const stamp = id === 'photo1' || id === 'msg2' ? 'Photo · taken 3:07 PM' : 'Photo · taken 11:48 PM';
+  // the first photo was taken last night while he slept; the second one just now, outside the house
+  const stamp = id === 'photo1' || id === 'msg2' ? 'Photo · taken last night, 2:14 AM' : 'Photo · taken 11:48 PM';
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {/* everything outside the photo is the dark app */}
