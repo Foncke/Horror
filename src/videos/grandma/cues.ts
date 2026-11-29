@@ -71,6 +71,24 @@ export const shots: Shot[] = order.map(([id, set, start], i) => ({
 export const shotAt = (t: number) => shots.find((s) => t >= s.start && t < s.end) ?? shots[shots.length - 1];
 export const shotStart = (id: ShotId) => shots.find((s) => s.id === id)!.start;
 
+/** His run: out of the front door, down the garden path, through the gate, onto the street. */
+const RUN_PTS: V3[] = [[-1.2, 0, 0.7], [-1.2, 0, 5.9], [1.0, 0, 7.2]];
+const RUN_LEN = [5.2, Math.hypot(2.2, 1.3)];
+export const RUN_TIME = 2.75; // seconds from the start of the shot until he stops
+export const runAt = (k: number): {pos: V3; dir: number; moving: boolean} => {
+  const d = clamp(k / RUN_TIME) * (RUN_LEN[0] + RUN_LEN[1]);
+  const seg = d < RUN_LEN[0] ? 0 : 1;
+  const u = seg === 0 ? d / RUN_LEN[0] : (d - RUN_LEN[0]) / RUN_LEN[1];
+  const a = RUN_PTS[seg];
+  const b = RUN_PTS[seg + 1];
+  const pos: V3 = [a[0] + (b[0] - a[0]) * u, 0, a[2] + (b[2] - a[2]) * u];
+  // turn smoothly from heading down the path to heading along the street
+  const dir0 = 0;
+  const dir1 = Math.atan2(2.2, 1.3);
+  const turn = clamp((d - (RUN_LEN[0] - 0.6)) / 1.2);
+  return {pos, dir: dir0 + (dir1 - dir0) * (turn * turn * (3 - 2 * turn)), moving: k < RUN_TIME};
+};
+
 /** Shots that are photos on his phone: the 3D scene is frozen and seen through the message app. */
 export const isPhoto = (id: ShotId) => ['photo1', 'msg2', 'photo2', 'final', 'window'].includes(id);
 
@@ -130,9 +148,9 @@ export const cameraAt = (t: number): Cam => {
     case 'funeral':
       return m({pos: [-4.2, 2.2, 7.2], target: [0.2, 0.9, 0], fov: 46}, {pos: [-3.6, 2.0, 6.4], target: [0.2, 0.9, 0], fov: 44}, 0.003);
     case 'buzz':
-      return m({pos: add(FUN.himHead, [0.6, 0.0, -1.5]), target: add(FUN.himHead, [0, -0.3, 0]), fov: 42}, {pos: add(FUN.himHead, [0.5, -0.02, -1.25]), target: add(FUN.himHead, [0, -0.3, 0]), fov: 40}, 0.003);
+      return m({pos: add(FUN.himHead, [-0.45, -0.1, -1.7]), target: add(FUN.himHead, [-0.12, -0.42, 0]), fov: 44}, {pos: add(FUN.himHead, [-0.4, -0.12, -1.45]), target: add(FUN.himHead, [-0.12, -0.42, 0]), fov: 42}, 0.003);
     case 'face':
-      return m({pos: add(FUN.himHead, [0.15, -0.1, -1.3]), target: add(FUN.himHead, [0, -0.08, 0]), fov: 40}, {pos: add(FUN.himHead, [0.1, -0.1, -1.0]), target: add(FUN.himHead, [0, -0.07, 0]), fov: 37}, 0.002);
+      return m({pos: add(FUN.himHead, [0.15, -0.12, -1.75]), target: add(FUN.himHead, [0, -0.12, 0]), fov: 40}, {pos: add(FUN.himHead, [0.1, -0.12, -1.45]), target: add(FUN.himHead, [0, -0.1, 0]), fov: 38}, 0.002);
     case 'dead':
       // the portrait by the empty grave, after everyone has gone
       return m({pos: add(FUN.portrait, [-0.5, 0.05, 2.0]), target: FUN.portrait, fov: 34}, {pos: add(FUN.portrait, [-0.35, 0.03, 1.45]), target: FUN.portrait, fov: 32}, 0.002, easeInOut);
@@ -145,9 +163,9 @@ export const cameraAt = (t: number): Cam => {
       return m({pos: [0.32, 1.62, 0.32], target: [0.15, 0.94, 0.92], fov: 34}, {pos: [0.3, 1.55, 0.4], target: [0.15, 0.94, 0.92], fov: 31}, 0.0015);
     case 'stare':
       // behind him, the closet doors ahead
-      return m({pos: [-0.9, 1.6, -1.6], target: add(ROOM.closet, [0, 0.0, 0]), fov: 46}, {pos: [-0.8, 1.58, -1.35], target: add(ROOM.closet, [0, 0.0, 0]), fov: 44}, 0.003);
+      return m({pos: [-1.25, 1.65, -1.3], target: add(ROOM.closet, [0, 0.1, 0]), fov: 46}, {pos: [-1.15, 1.62, -1.05], target: add(ROOM.closet, [0, 0.1, 0]), fov: 43}, 0.003);
     case 'locked':
-      return m({pos: add(ROOM.himHead, [0.15, -0.02, 1.25]), target: add(ROOM.himHead, [0, -0.06, 0]), fov: 40}, {pos: add(ROOM.himHead, [0.1, -0.02, 1.0]), target: add(ROOM.himHead, [0, -0.05, 0]), fov: 37}, 0.002);
+      return m({pos: add(ROOM.himHead, [0.15, -0.1, 1.7]), target: add(ROOM.himHead, [0, -0.1, 0]), fov: 40}, {pos: add(ROOM.himHead, [0.1, -0.1, 1.4]), target: add(ROOM.himHead, [0, -0.09, 0]), fov: 38}, 0.002);
     case 'ajar':
       return m({pos: [-0.5, 1.45, 0.0], target: [0.66, 1.1, 2.0], fov: 44}, {pos: [-0.15, 1.42, 0.55], target: [0.66, 1.15, 2.0], fov: 38}, 0.002, easeInOut);
     case 'breath':
@@ -156,14 +174,22 @@ export const cameraAt = (t: number): Cam => {
     case 'police':
       return m({pos: [7.5, 1.7, 11.5], target: [0.5, 2.2, 0], fov: 46}, {pos: [7.0, 1.65, 10.4], target: [0.5, 2.2, 0], fov: 44}, 0.003);
     case 'run':
-      return m({pos: [-3.4, 1.5, 9.6], target: [-0.6, 1.3, 2.6], fov: 50}, {pos: [-3.2, 1.45, 9.2], target: [0.2, 1.2, 5.2], fov: 50}, 0.005);
+      {
+        // from the street, following him down the path and through the gate
+        const r = runAt(t - s.start);
+        const tgt: V3 = [r.pos[0] * 0.8, 1.15, r.pos[2] - 0.6];
+        return m({pos: [-4.2, 1.6, 11.0], target: tgt, fov: 46}, {pos: [-3.9, 1.55, 10.6], target: tgt, fov: 46}, 0.005);
+      }
     case 'photo2':
     case 'final':
       return {...PHOTO2, pos: at('house', PHOTO2.pos), target: at('house', PHOTO2.target), near: 0.05, far: 120};
     case 'window': {
       // pinch-zoom into the photo: same viewpoint, closing in on the bedroom window
-      const e = easeInOut(clamp((t - s.start - 0.3) / 3.2));
-      const tgt = mix3(PHOTO2.target, add(HOUSE.window, [0.24, -0.05, 0]), e);
+      // aim at the window first, then close in, so nothing else drifts through the frame
+      const aim = easeInOut(clamp((t - s.start) / 0.6));
+      const z = clamp((t - s.start - 0.2) / 2.8);
+      const e = 1 - Math.pow(1 - z, 2.2);
+      const tgt = mix3(PHOTO2.target, add(HOUSE.window, [0.24, -0.05, 0]), aim);
       return {pos: at('house', PHOTO2.pos), target: at('house', tgt), fov: lerp(44, 5.5, e), near: 0.05, far: 120};
     }
     case 'alone':
@@ -173,7 +199,8 @@ export const cameraAt = (t: number): Cam => {
     case 'ring':
       return m({pos: add(HOUSE.street, [0.0, 1.4, 2.5]), target: add(HOUSE.street, [0, 1.3, 0]), fov: 44}, {pos: add(HOUSE.street, [0.0, 1.4, 2.4]), target: add(HOUSE.street, [0, 1.3, 0]), fov: 44}, 0.001);
     case 'answer':
-      return m({pos: add(HOUSE.street, [0.5, 1.5, 1.4]), target: add(HOUSE.street, [0, 1.45, 0]), fov: 40}, {pos: add(HOUSE.street, [0.42, 1.5, 1.15]), target: add(HOUSE.street, [0, 1.45, 0]), fov: 37}, 0.002);
+      // he answers: the phone in his hand, its light on his face
+      return m({pos: add(HOUSE.street, [0.35, 1.45, 1.9]), target: add(HOUSE.street, [0.05, 1.2, 0]), fov: 42}, {pos: add(HOUSE.street, [0.3, 1.43, 1.65]), target: add(HOUSE.street, [0.05, 1.22, 0]), fov: 40}, 0.002);
     case 'upstairs':
     case 'black':
       // from the street, slowly up into her window

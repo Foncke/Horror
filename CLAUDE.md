@@ -138,3 +138,7 @@ door ajar, the glint of her glasses inside). The photo shots (`isPhoto`) are fro
 app: the canvas is scaled into the photo's rectangle and the app is drawn around it. In the street photo she is
 already in the window (a detail for rewatches); the window shot pinch-zooms into it. Backgrounds and fog are set on
 the scene (`Sky`), because `<color attach>` inside a group does nothing. Cut to black after her last word.
+Owner's fixes (2026-11-29): she is a ghost, so she never holds a phone; the fence has a gateway where the garden path
+meets it, and his run (`runAt`) goes down the path, through the gate and onto the street. He holds his phone facing
+him (its light on his face); he answers the call looking at it. Review every shot with contact sheets
+(2 frames per second) before uploading.

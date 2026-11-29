@@ -355,7 +355,10 @@ const drawGranny = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h:
 
 /** The framed photo of the grandmother on an easel at the funeral. */
 export const portraitTexture = () =>
-  canvasTexture('granny-portrait', 512, 640, (ctx, w, h) => {
+  canvasTexture('granny-portrait2', 1024, 1280, (ctx) => {
+    ctx.scale(2, 2);
+    const w = 512;
+    const h = 640;
     ctx.fillStyle = '#2a1c13';
     ctx.fillRect(0, 0, w, h);
     const g = ctx.createLinearGradient(0, 0, 0, h);

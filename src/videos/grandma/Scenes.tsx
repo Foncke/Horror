@@ -5,7 +5,7 @@ import {Character} from '../../three/Character';
 import {Box, Spot, glow, std, woodTrim} from '../../three/Common';
 import {FaceKind, portraitTexture} from '../../three/textures';
 import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
-import {FUN, HOUSE, ORIGIN, ROOM, SetId, ShotId, cue, isPhoto, shotStart} from './cues';
+import {FUN, HOUSE, ORIGIN, ROOM, SetId, ShotId, cue, isPhoto, runAt, shotStart} from './cues';
 
 type V3 = [number, number, number];
 
@@ -128,7 +128,7 @@ const Funeral: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
           <group position={FUN.him} rotation={[0, Math.PI, 0]}>
             <Character outfit="suit" face={shot === 'face' ? 'fear' : shot === 'buzz' && looking > 0.5 ? 'stare' : 'tired'} faceHi armR={lerp(0, -1.25, looking)} headPitch={lerp(0.3, 0.55, looking)} breathe={t * 0.5} />
             {looking > 0 && (
-              <group position={[0.25, 0.97, 0.45]} rotation={[-1.25 + Math.PI / 2, Math.PI, 0]} scale={looking}>
+              <group position={[0.23, 1.04, 0.47]} rotation={[-2.0, 0, 0]} scale={1.5 * looking}>
                 <Phone glowAmt={0.5} />
               </group>
             )}
@@ -213,14 +213,13 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   let himRot = 0;
   let walk = 0;
   if (shot === 'run') {
-    const u = clamp(k / 2.6);
-    himPos = [lerp(-1.2, 0.8, u), 0, lerp(0.6, 6.6, u)];
-    himRot = Math.atan2(2.0, 6.0);
-    walk = k * 13;
+    const r = runAt(k);
+    himPos = r.pos;
+    himRot = r.dir;
+    walk = r.moving ? k * 13 : 0;
   }
   if (shot === 'alone') himRot = lerp(0, Math.PI * 0.9, easeInOut(clamp((k - 0.4) / 0.9)));
   const showHim = ['run', 'photo2', 'final', 'window', 'alone', 'ring', 'answer'].includes(shot);
-  const phoneUp = shot === 'answer' ? easeInOut(clamp((k - 0.1) / 0.6)) : 0;
 
   return (
     <group>
@@ -247,6 +246,9 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.01, 2.6]} receiveShadow material={std('#5a5650', 0.95)}>
         <planeGeometry args={[1.0, 5.2]} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.2, 0.012, 5.25]} receiveShadow material={std('#5a5650', 0.95)}>
+        <planeGeometry args={[1.0, 0.6]} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3.6, 0.01, 3.0]} receiveShadow material={std('#3e3c3a', 0.95)}>
         <planeGeometry args={[2.6, 6.0]} />
@@ -293,22 +295,12 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
                 outfit="grandma"
                 face="grannyDead"
                 faceHi
-                armR={liveGranny ? -1.2 : -0.1}
-                armROut={0}
+                armR={-0.1}
                 armL={-0.1}
                 headRoll={0.1 + (liveGranny ? twitch(t) : 0)}
                 headPitch={liveGranny ? 0.22 : 0.08}
                 breathe={liveGranny ? t * 0.3 : 0}
               />
-              {liveGranny && (
-                <>
-                  {/* her phone, held up in front of her, its light on her face from below */}
-                  <group position={[0.25, 0.98, 0.46]} rotation={[-1.25 + Math.PI / 2, 0, 0]}>
-                    <Phone glowAmt={0.35} />
-                  </group>
-                  <pointLight position={[0.15, 1.1, 0.42]} intensity={0.12} distance={0.8} decay={2} color="#cfe0ff" />
-                </>
-              )}
               {/* a faint cold light on her face from inside the room */}
               <pointLight position={[0, 1.7, 0.6]} intensity={photoGranny ? 0.5 : 0.25} distance={1.6} decay={2} color="#b8c4e8" />
             </group>
@@ -316,10 +308,14 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         }
       />
       {/* garden fence, street light, police car */}
-      {Array.from({length: 17}, (_, i) => (
-        <Box key={i} size={[0.07, 0.9, 0.07]} position={[-8 + i, 0.45, 5.0]} material={std('#d8d4cc', 0.7)} />
+      {/* picket fence with an open gateway where the garden path meets it (x -1.7 .. -0.7) */}
+      {[-8, -7, -6, -5, -4, -3, -2, -1.75, -0.65, 0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (
+        <Box key={x} size={[x === -1.75 || x === -0.65 ? 0.11 : 0.07, x === -1.75 || x === -0.65 ? 1.05 : 0.9, x === -1.75 || x === -0.65 ? 0.11 : 0.07]} position={[x, x === -1.75 || x === -0.65 ? 0.525 : 0.45, 5.0]} material={std('#d8d4cc', 0.7)} />
       ))}
-      <Box size={[16, 0.06, 0.05]} position={[0, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[6.25, 0.06, 0.05]} position={[-4.875, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[8.65, 0.06, 0.05]} position={[3.675, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[6.25, 0.06, 0.05]} position={[-4.875, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[8.65, 0.06, 0.05]} position={[3.675, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
       <mesh position={[-4.4, 2.3, 6.4]} material={std('#2a2a2e', 0.5, 0.6)}>
         <cylinderGeometry args={[0.06, 0.08, 4.6, 12]} />
       </mesh>
@@ -361,15 +357,17 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
             walk={walk}
             stride={walk ? 0.75 : 0}
             hunch={walk ? 0.15 : 0}
-            armR={shot === 'ring' ? -1.2 : lerp(0, -2.45, phoneUp)}
-            armROut={0.25 * phoneUp}
-            headPitch={shot === 'ring' ? 0.45 : 0}
+            armR={shot === 'ring' || shot === 'answer' ? -1.2 : 0}
+            headPitch={shot === 'ring' || shot === 'answer' ? 0.4 : 0}
             breathe={t * 0.9}
           />
-          {(shot === 'ring' || phoneUp > 0) && (
-            <group position={shot === 'ring' ? [0.25, 0.97, 0.45] : [0.2, 1.48, 0.1]} rotation={shot === 'ring' ? [-1.25 + Math.PI / 2, 0, 0] : [0, 1.25, 0]}>
-              <Phone glowAmt={0.8} />
-            </group>
+          {(shot === 'ring' || shot === 'answer') && (
+            <>
+              <group position={[0.23, 1.04, 0.47]} rotation={[-2.0, 0, 0]} scale={1.5}>
+                <Phone glowAmt={0.45} />
+              </group>
+              <pointLight position={[0.18, 1.12, 0.36]} intensity={0.12} distance={0.8} decay={2} color="#cfe0ff" />
+            </>
           )}
         </group>
       )}
@@ -399,7 +397,7 @@ const Room: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* the photo's flash, from inside the closet */}
       {photo && <Spot position={[0.55, 1.55, 1.8]} target={[-1.0, 0.7, -1.5]} angle={0.55} penumbra={0.6} intensity={9} color="#f2f5ff" distance={6} decay={1.4} shadow />}
       {/* a police flashlight sweeping the room */}
-      {searchBeam && <Spot position={[-0.6, 1.5, -0.6]} target={[ROOM.lock[0] + beamSweep, 1.05, 2.0]} angle={0.18} penumbra={0.5} intensity={10} color="#eef3ff" distance={6} decay={1.4} />}
+      {searchBeam && <Spot position={[-0.6, 1.5, -0.6]} target={[ROOM.lock[0] + beamSweep, 1.05, 2.0]} angle={0.2} penumbra={0.8} intensity={3.5} color="#eef3ff" distance={6} decay={1.4} />}
       {['ajar', 'breath', 'stare'].includes(shot) && <Spot position={[-0.3, 2.3, 0.2]} target={[0.6, 1.0, 2.0]} angle={0.5} penumbra={1} intensity={3.5} color="#8fa2d4" distance={5} decay={1.3} />}
       {shot === 'key' && <Spot position={[0.5, 1.6, 0.4]} target={[0.15, 0.95, 0.92]} angle={0.3} penumbra={1} intensity={1.4} color="#eef3ff" distance={3} decay={1.4} />}
       {/* a cold key on his face in the close-ups */}
@@ -450,8 +448,8 @@ const Room: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* what is in the closet: two small round glints, the light on a pair of glasses */}
       {glint > 0 &&
         [-1, 1].map((s) => (
-          <mesh key={s} position={[0.8 + s * 0.05, 1.42, 2.2]} rotation={[0, -0.5, 0]} material={glow('#cfc9b8', 0.32 * glint)}>
-            <torusGeometry args={[0.022, 0.0028, 8, 24]} />
+          <mesh key={s} position={[0.8 + s * 0.05, 1.42, 2.2]} rotation={[0, Math.PI - 0.5, 0]} material={std('#d8d2c2', 1, 0, {emissive: new THREE.Color('#d8d2c2'), emissiveIntensity: 0.75 * glint, transparent: true, opacity: 0.9 * glint})}>
+            <circleGeometry args={[0.015, 20]} />
           </mesh>
         ))}
       {/* window */}
@@ -477,7 +475,7 @@ const Room: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       <Box size={[0.42, 0.5, 0.38]} position={[-0.1, 0.25, -1.75]} material={woodTrim()} />
       {/* the one asleep in his bed (only in the photo) */}
       {photo && (
-        <group position={[ROOM.sleeper[0], ROOM.sleeper[1] - 1.48 * Math.cos(-Math.PI / 2 + 0.2), ROOM.sleeper[2] - 1.48 * Math.sin(-Math.PI / 2 + 0.2)]} rotation={[-Math.PI / 2 + 0.2, 0, 0]}>
+        <group position={[ROOM.sleeper[0], ROOM.sleeper[1] - 1.48 * Math.cos(-Math.PI / 2 + 0.42), ROOM.sleeper[2] - 1.48 * Math.sin(-Math.PI / 2 + 0.42)]} rotation={[-Math.PI / 2 + 0.42, 0, 0]}>
           <Character outfit="suit" face="sleepwalk" faceHi headOnly shadows={false} />
         </group>
       )}
