@@ -988,3 +988,198 @@ export const drawCard = (ctx: CanvasRenderingContext2D, w: number, h: number, ch
     ctx.fillRect(x0 + ctx.measureText(line).width + 6, y - 40, 26, 48);
   }
 };
+
+// ------------------------------------------------------------------ Inside My Walls
+const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+/** Faded damask-like wallpaper: soft vertical stripes with a small repeating motif. */
+export const damaskTexture = () =>
+  canvasTexture(
+    'walls-damask',
+    512,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#7d8478';
+      ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 64) {
+        ctx.fillStyle = 'rgba(40,46,38,0.18)';
+        ctx.fillRect(x, 0, 6, h);
+        ctx.fillStyle = 'rgba(255,250,230,0.06)';
+        ctx.fillRect(x + 30, 0, 3, h);
+      }
+      ctx.fillStyle = 'rgba(48,54,44,0.22)';
+      for (let y = 32; y < h; y += 128) {
+        for (let x = 32; x < w; x += 64) {
+          const yy = y + ((x / 64) % 2) * 64;
+          ctx.beginPath();
+          ctx.ellipse(x, yy, 9, 15, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(x - 12, yy + 10, 5, 8, -0.6, 0, Math.PI * 2);
+          ctx.ellipse(x + 12, yy + 10, 5, 8, 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      // age: a few faint water stains
+      const r = seeded(5);
+      for (let i = 0; i < 6; i++) {
+        const g = ctx.createRadialGradient(r() * w, r() * h, 4, r() * w, r() * h, 60 + r() * 60);
+        g.addColorStop(0, 'rgba(70,60,30,0.10)');
+        g.addColorStop(1, 'rgba(70,60,30,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+    },
+    {repeat: [3, 1.4]},
+  );
+
+/** Wooden floor boards. */
+export const boardsTexture = () =>
+  canvasTexture(
+    'walls-boards',
+    512,
+    512,
+    (ctx, w, h) => {
+      const r = seeded(9);
+      const bh = 64;
+      for (let y = 0; y < h; y += bh) {
+        let x = -r() * 200;
+        while (x < w) {
+          const len = 180 + r() * 220;
+          const l = 38 + r() * 14;
+          ctx.fillStyle = `hsl(25, 35%, ${l}%)`;
+          ctx.fillRect(x, y, len, bh);
+          ctx.strokeStyle = 'rgba(30,18,10,0.15)';
+          for (let k = 0; k < 6; k++) {
+            ctx.beginPath();
+            const yy = y + 6 + r() * (bh - 12);
+            ctx.moveTo(x, yy);
+            ctx.bezierCurveTo(x + len * 0.3, yy + (r() - 0.5) * 8, x + len * 0.7, yy + (r() - 0.5) * 8, x + len, yy);
+            ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(20,12,6,0.55)';
+          ctx.fillRect(x, y, 2, bh);
+          x += len;
+        }
+        ctx.fillStyle = 'rgba(20,12,6,0.6)';
+        ctx.fillRect(0, y, w, 2);
+      }
+    },
+    {repeat: [3, 3]},
+  );
+
+/** Old red brick for the outside of the building. */
+export const brickTexture = () =>
+  canvasTexture(
+    'walls-brick',
+    512,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#4a4440';
+      ctx.fillRect(0, 0, w, h);
+      const r = seeded(3);
+      const bw = 64;
+      const bh = 26;
+      for (let row = 0; row * bh < h; row++) {
+        const off = row % 2 ? bw / 2 : 0;
+        for (let x = -off; x < w; x += bw) {
+          const l = 22 + r() * 12;
+          ctx.fillStyle = `hsl(${8 + r() * 10}, 38%, ${l}%)`;
+          ctx.fillRect(x + 2, row * bh + 2, bw - 4, bh - 4);
+        }
+      }
+    },
+    {repeat: [6, 10]},
+  );
+
+/** A distant night city for the bedroom window: dark towers with a few lit windows. */
+export const cityTexture = () =>
+  canvasTexture('walls-city', 512, 512, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#0b1020');
+    g.addColorStop(1, '#2a2440');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    const r = seeded(21);
+    let x = 0;
+    while (x < w) {
+      const bw = 40 + r() * 70;
+      const top = h * (0.35 + r() * 0.4);
+      ctx.fillStyle = '#07080d';
+      ctx.fillRect(x, top, bw, h - top);
+      for (let yy = top + 8; yy < h - 6; yy += 14) {
+        for (let xx = x + 6; xx < x + bw - 6; xx += 12) {
+          if (r() > 0.82) {
+            ctx.fillStyle = r() > 0.5 ? 'rgba(255,205,140,0.9)' : 'rgba(190,210,255,0.7)';
+            ctx.fillRect(xx, yy, 5, 7);
+          }
+        }
+      }
+      x += bw + 4;
+    }
+  });
+
+/** A photo pinned up in the hidden room: her asleep, taken with a flash in the dark. */
+export const sleepPhotoTexture = (variant: number) =>
+  canvasTexture(`walls-sleep-${variant}`, 256, 300, (ctx, w, h) => {
+    const r = seeded(31 + variant * 7);
+    ctx.fillStyle = '#efeadf';
+    ctx.fillRect(0, 0, w, h);
+    const pw = w - 24;
+    const ph = pw;
+    ctx.save();
+    ctx.translate(12, 12);
+    ctx.fillStyle = '#0d0e12';
+    ctx.fillRect(0, 0, pw, ph);
+    // flash falloff
+    const g = ctx.createRadialGradient(pw * 0.5, ph * 0.55, 10, pw * 0.5, ph * 0.55, pw * 0.75);
+    g.addColorStop(0, 'rgba(200,205,220,0.55)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, pw, ph);
+    // pillow, her head and hair, the duvet
+    const tilt = (r() - 0.5) * 0.5;
+    ctx.translate(pw / 2, ph / 2);
+    ctx.rotate(tilt);
+    ctx.fillStyle = '#d9d6cf';
+    ctx.beginPath();
+    ctx.ellipse(0, -30, 80, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3a2518';
+    ctx.beginPath();
+    ctx.ellipse(0, -28, 46, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e9e3d8';
+    ctx.beginPath();
+    ctx.arc(0, -18, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 3;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(s * 11, -18, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#4b5a72';
+    ctx.fillRect(-100, 10, 200, 120);
+    ctx.restore();
+    // a scrawled number in the margin
+    ctx.fillStyle = 'rgba(40,30,30,0.8)';
+    ctx.font = '400 26px "Special Elite"';
+    ctx.fillText(`#${12 + variant * 17}`, 16, h - 16);
+  });
+
+/** Label for the empty food cans. */
+export const canTexture = (variant: number) =>
+  canvasTexture(`walls-can-${variant}`, 256, 128, (ctx, w, h) => {
+    const cols = ['#a8322a', '#3f6b3a', '#c49a2c', '#2d4f86'];
+    ctx.fillStyle = cols[variant % cols.length];
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillRect(0, h * 0.35, w, h * 0.3);
+    ctx.fillStyle = '#222';
+    ctx.font = '800 34px Inter';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(['BEANS', 'SOUP', 'CORN', 'PEAS'][variant % 4], w / 2, h / 2);
+  });

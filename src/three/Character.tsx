@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -76,12 +76,20 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   grandma: {skin: '#e9e1d5', body: '#6b5a72', arm: '#6b5a72', legs: '#2f2a33', hands: '#e9e1d5'},
   // her ghost: dressed in black, grey-white skin
   grandmaGhost: {skin: '#c4c1ba', body: '#0e0d11', arm: '#0e0d11', legs: '#0a090c', hands: '#b3b0a9'},
+  // Inside My Walls: her (a grey sleep shirt, dark leggings) and two police officers in navy
+  tenant: {skin: '#efe6dc', body: '#8a8f99', arm: '#8a8f99', legs: '#2c2f38', hands: '#efe6dc'},
+  officer: {skin: '#ebe2d6', body: '#18233b', arm: '#18233b', legs: '#121a2c', hands: '#ebe2d6'},
+  officer2: {skin: '#b88a66', body: '#18233b', arm: '#18233b', legs: '#121a2c', hands: '#b88a66'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
-const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true, sis: true};
+const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true, sis: true, tenant: true};
+/** Grown women: long hair, but no hair bow. */
+const NO_BOW: Partial<Record<Outfit, boolean>> = {tenant: true};
+/** Police officers: cap, badge, shoulder radio, duty belt. */
+const POLICE: Partial<Record<Outfit, boolean>> = {officer: true, officer2: true};
 
 type Props = Pose & {
   outfit: Outfit;
@@ -142,6 +150,31 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
           {!headOnly && <mesh geometry={geo.torso} material={cloth(o.body)} position={[0, 0.36, 0]} scale={[1, 1 + breathe, 0.82]} castShadow={cast} />}
           {outfit === 'bellhop' &&
             [0.5, 0.38, 0.26].map((y) => <mesh key={y} geometry={geo.button} material={gold()} position={[0, y, 0.165]} />)}
+          {POLICE[outfit] && !headOnly && (
+            <group>
+              {/* badge */}
+              <mesh material={gold()} position={[-0.09, 0.5, 0.158]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.03, 0.03, 0.008, 6]} />
+              </mesh>
+              {/* shoulder radio */}
+              <mesh material={vinyl('#0c0c0e', 0.5)} position={[0.12, 0.56, 0.14]} castShadow={cast}>
+                <boxGeometry args={[0.05, 0.08, 0.03]} />
+              </mesh>
+              <mesh material={vinyl('#0c0c0e', 0.5)} position={[0.135, 0.63, 0.14]}>
+                <cylinderGeometry args={[0.005, 0.005, 0.06, 6]} />
+              </mesh>
+              {/* duty belt with a holster and a pouch */}
+              <mesh material={vinyl('#0b0b0d', 0.45)} position={[0, 0.06, 0]} scale={[1, 1, 0.84]}>
+                <torusGeometry args={[0.2, 0.025, 8, 32]} />
+              </mesh>
+              <mesh material={vinyl('#0b0b0d', 0.45)} position={[0.21, 0.0, 0.05]} castShadow={cast}>
+                <boxGeometry args={[0.05, 0.13, 0.07]} />
+              </mesh>
+              <mesh material={gold()} position={[0, 0.06, 0.168]}>
+                <boxGeometry args={[0.04, 0.03, 0.01]} />
+              </mesh>
+            </group>
+          )}
           {/* arms */}
           {!headOnly && [-1, 1].map((s) => {
             const base = s === -1 ? (pose.armL ?? 0) : (pose.armR ?? 0);
@@ -190,7 +223,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                   <mesh key={s} geometry={geo.hairLock} material={cloth(HAIR[outfit]!)} position={[s * 0.182, -0.15, -0.005]} rotation={[0.08, 0, s * 0.1]} castShadow={cast} />
                 ))}
                 {/* a pink bow */}
-                {!HIKING[outfit] && <group position={[0.145, 0.185, 0.06]} rotation={[0.2, 0.5, -0.7]}>
+                {!HIKING[outfit] && !NO_BOW[outfit] && <group position={[0.145, 0.185, 0.06]} rotation={[0.2, 0.5, -0.7]}>
                   {[-1, 1].map((s) => (
                     <mesh key={s} geometry={geo.bow} material={cloth('#ff8fb8')} position={[s * 0.034, 0, 0]} rotation={[0, 0, s * 0.35]} scale={[0.036, 0.026, 0.014]} />
                   ))}
@@ -198,10 +231,11 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                 </group>}
               </group>
             )}
-            {(outfit === 'clerk' || outfit === 'cop') && (
-              <group>
-                <mesh geometry={geo.capCrown} material={cloth(outfit === 'cop' ? '#141a2a' : '#14201b')} position={[0, 0, 0]} castShadow={cast} />
-                <mesh geometry={geo.capBrim} material={cloth(outfit === 'cop' ? '#0d1220' : '#0f1814')} position={[0, -0.02, 0.06]} scale={[1.05, 1, 1.55]} />
+            {(outfit === 'clerk' || outfit === 'cop' || POLICE[outfit]) && (
+              <group position={[0, POLICE[outfit] ? 0.04 : 0, POLICE[outfit] ? -0.015 : 0]}>
+                <mesh geometry={geo.capCrown} material={cloth(outfit === 'clerk' ? '#14201b' : '#141a2a')} position={[0, 0, 0]} castShadow={cast} />
+                <mesh geometry={geo.capBrim} material={cloth(outfit === 'clerk' ? '#0f1814' : '#0d1220')} position={[0, -0.02, 0.06]} scale={[1.05, 1, 1.55]} />
+                {POLICE[outfit] && <mesh geometry={geo.button} material={gold()} position={[0, 0.17, 0.2]} scale={[1.3, 1.5, 0.6]} />}
               </group>
             )}
             {(outfit === 'grandma' || outfit === 'grandmaGhost') && (

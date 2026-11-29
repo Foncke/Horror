@@ -150,3 +150,18 @@ The fence also has an opening for the driveway, and the police car is parked ins
 Closet breathing (`breath_cycle` in mix.py): a long hissing inhale with a thin rising wheeze, a catch, then a rattling
 exhale with irregular vocal fry, in a small closet reverb; from "I stood in my bedroom" until he runs, faint (-34 dB)
 to close (-26 dB), dipping under each word. Measure an effect's own level by rendering the mix with and without it.
+
+## "Inside My Walls" (ninth video) is finished and rendered
+`projects/walls/` (script with my accepted fixes, Lauren's voice, mix.py, guide.md = owner's sound/edit guide),
+`src/videos/walls/`, composition `InsideMyWalls`. `npm run walls:render` → `out/InsideMyWalls.mp4` (77.3 s, 4,638 frames,
+24.0 Mbps, 234 MB); uploaded as `renders/InsideMyWalls.mp4`. Voice: "Lauren - Mystery Storytelling Voice" reads every
+line (the officers' too); only "Welcome home." is processed (distorted whisper after the cut to black, owner's guide).
+NOTE: the officer says "Sir…" but the narrator is a woman — should be "Ma'am…"; the owner was asked for a re-take of
+that line (it can be spliced like Still Upstairs' `FIX_LINES`). Toy look, detailed: outfits `tenant` (long hair, no bow;
+`NO_BOW`), `officer`/`officer2` (`POLICE`: cap raised clear of the eyes, badge, shoulder radio, duty belt); textures
+`damaskTexture`, `boardsTexture`, `brickTexture`, `cityTexture`, `sleepPhotoTexture`, `canTexture`. Sets (`Apartment.tsx`):
+bedroom with the hidden room behind the left wall (hole from `cue.breach`; studs cut out of the hole; photos, cans,
+candles, bulb, mattress), moving-in day, hallway, kitchen (cupboards open by themselves), the building outside.
+The old photo is the 3D scene from inside the wall shown through an instant-photo frame (`PHOTO_RECT`), then it flips
+to "Oct 14, 2015". An eye shows behind the vent slats for 0.7 s on "walls". Police lights pulse smoothly (never hard
+red/blue toggles: the frame scan flags those), faint once the room light is on.

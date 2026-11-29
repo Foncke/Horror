@@ -32,6 +32,9 @@
     "grandma:voice": "python3 projects/grandma/join_voices.py",
     "grandma:mix": "python3 projects/grandma/mix.py",
     "grandma:render": "remotion render StillUpstairs out/StillUpstairs.mp4",
+    "walls:align": "python3 tools/align.py projects/walls/voice.mp3 projects/walls/script.txt projects/walls/timings.json",
+    "walls:mix": "python3 projects/walls/mix.py",
+    "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },
   "dependencies": {
