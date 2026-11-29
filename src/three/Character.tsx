@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -74,8 +74,10 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   mourner2: {skin: '#e6e1d8', body: '#24222a', arm: '#24222a', legs: '#121216', hands: '#e6e1d8'},
   cop: {skin: '#ebe7df', body: '#1e2a44', arm: '#1e2a44', legs: '#161e30', hands: '#ebe7df'},
   grandma: {skin: '#e9e1d5', body: '#6b5a72', arm: '#6b5a72', legs: '#2f2a33', hands: '#e9e1d5'},
+  // her ghost: dressed in black, grey-white skin
+  grandmaGhost: {skin: '#c4c1ba', body: '#0e0d11', arm: '#0e0d11', legs: '#0a090c', hands: '#b3b0a9'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -202,10 +204,10 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                 <mesh geometry={geo.capBrim} material={cloth(outfit === 'cop' ? '#0d1220' : '#0f1814')} position={[0, -0.02, 0.06]} scale={[1.05, 1, 1.55]} />
               </group>
             )}
-            {outfit === 'grandma' && (
+            {(outfit === 'grandma' || outfit === 'grandmaGhost') && (
               <group>
                 {/* a grey bun, and round glasses */}
-                <mesh geometry={geo.bow} material={cloth(HAIR.grandma!)} position={[0, 0.16, -0.12]} scale={[0.085, 0.075, 0.08]} castShadow={cast} />
+                <mesh geometry={geo.bow} material={cloth(HAIR[outfit]!)} position={[0, 0.16, -0.12]} scale={[0.085, 0.075, 0.08]} castShadow={cast} />
                 {[-1, 1].map((s) => (
                   <mesh key={s} material={gold()} position={[s * 0.056, 0.0, 0.2]} rotation={[0, s * 0.27, 0]}>
                     <torusGeometry args={[0.036, 0.0045, 8, 32]} />

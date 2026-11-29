@@ -347,6 +347,15 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         </>
       )}
 
+      {/* for 0.6 s: her, in black, just inside the gate behind him, head tilted, dead eyes on us */}
+      {shot === 'alone' && t >= cue.ghostOn && t < cue.ghostOff && (
+        <>
+          <group position={[-1.2, 0, 4.55]} rotation={[0, 0.62, 0]} scale={0.97}>
+            <Character outfit="grandmaGhost" face="grannyDead" faceHi headRoll={0.38} headPitch={0.04} armL={0.05} armR={0.05} />
+          </group>
+          <Spot position={[0.2, 2.6, 7.2]} target={[-1.2, 1.35, 4.55]} angle={0.16} penumbra={1} intensity={9} color="#c6d2ee" distance={7} decay={1.3} />
+        </>
+      )}
       {/* him */}
       {showHim && (
         <group position={himPos} rotation={[0, himRot, 0]}>

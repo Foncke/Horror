@@ -24,6 +24,9 @@ export const cue = {
   bubble2: L(24) - 0.08,
   ring: L(25),
   answered: W(27, 'answered'),
+  // her ghost, there for 0.6 s at the gate behind him on "But I was alone on the street."
+  ghostOn: W(18, 'alone') - 0.05,
+  ghostOff: W(18, 'alone') + 0.55,
   final: LE(29),
   end: LE(29) + 1.8, // cut to black after her last word
 };

@@ -144,3 +144,5 @@ him (its light on his face); he answers the call looking at it. Review every sho
 (2 frames per second) before uploading.
 Line 2 is "Taken last night." (owner's choice, so the photo of him asleep makes sense); only that line comes from Jack's
 re-recorded take (`fix/jack_fix.mp3`, `FIX_LINES` in join_voices.py). The closet handle and lock sit on the door leaf.
+Hidden scare for replays: for 0.6 s on "alone" (`cue.ghostOn/ghostOff`) her ghost (`grandmaGhost`: black clothes,
+grey-white skin, dead eyes, head tilted) stands in the open gateway behind him, then vanishes.
