@@ -1,5 +1,5 @@
 {
- "duration": 76.121,
+ "duration": 76.161,
  "lines": [
   {
    "text": "For six months, I thought I was going crazy\u2026",
@@ -87,44 +87,44 @@
    "end": 54.48
   },
   {
-   "text": "\"Sir\u2026 who took this picture?\"",
-   "start": 55.025,
-   "end": 56.95
+   "text": "\"Ma'am\u2026 who took this picture?\"",
+   "start": 55.039,
+   "end": 56.99
   },
   {
    "text": "It showed me standing in my bedroom\u2026",
-   "start": 57.425,
-   "end": 60.01
+   "start": 57.465,
+   "end": 60.05
   },
   {
    "text": "Taking a picture of the hidden room.",
-   "start": 60.265,
-   "end": 62.48
+   "start": 60.305,
+   "end": 62.52
   },
   {
    "text": "I told him I'd never seen that room before.",
-   "start": 62.905,
-   "end": 65.48
+   "start": 62.945,
+   "end": 65.52
   },
   {
    "text": "Then another officer whispered:",
-   "start": 66.22,
-   "end": 68.13
+   "start": 66.26,
+   "end": 68.17
   },
   {
    "text": "\"That's impossible. Look at the date on the back.\"",
-   "start": 68.46,
-   "end": 71.39
+   "start": 68.5,
+   "end": 71.43
   },
   {
    "text": "It was taken eleven years ago.",
-   "start": 71.82,
-   "end": 74.27
+   "start": 71.86,
+   "end": 74.31
   },
   {
    "text": "\"Welcome home.\"",
-   "start": 74.94,
-   "end": 75.89
+   "start": 74.98,
+   "end": 75.93
   }
  ],
  "words": [
@@ -831,298 +831,298 @@
    "end": 54.48
   },
   {
-   "text": "\"Sir\u2026",
+   "text": "\"Ma'am\u2026",
    "line": 17,
-   "start": 55.025,
-   "end": 55.48
+   "start": 55.039,
+   "end": 55.52
   },
   {
    "text": "who",
    "line": 17,
-   "start": 55.705,
-   "end": 56.065
+   "start": 55.745,
+   "end": 56.105
   },
   {
    "text": "took",
    "line": 17,
-   "start": 56.065,
-   "end": 56.345
+   "start": 56.105,
+   "end": 56.385
   },
   {
    "text": "this",
    "line": 17,
-   "start": 56.345,
-   "end": 56.625
+   "start": 56.385,
+   "end": 56.665
   },
   {
    "text": "picture?\"",
    "line": 17,
-   "start": 56.625,
-   "end": 56.95
+   "start": 56.665,
+   "end": 56.99
   },
   {
    "text": "It",
    "line": 18,
-   "start": 57.425,
-   "end": 57.785
+   "start": 57.465,
+   "end": 57.825
   },
   {
    "text": "showed",
    "line": 18,
-   "start": 57.785,
-   "end": 58.305
+   "start": 57.825,
+   "end": 58.345
   },
   {
    "text": "me",
    "line": 18,
-   "start": 58.305,
-   "end": 58.665
+   "start": 58.345,
+   "end": 58.705
   },
   {
    "text": "standing",
    "line": 18,
-   "start": 58.665,
-   "end": 59.185
+   "start": 58.705,
+   "end": 59.225
   },
   {
    "text": "in",
    "line": 18,
-   "start": 59.185,
-   "end": 59.345
+   "start": 59.225,
+   "end": 59.385
   },
   {
    "text": "my",
    "line": 18,
-   "start": 59.345,
-   "end": 59.545
+   "start": 59.385,
+   "end": 59.585
   },
   {
    "text": "bedroom\u2026",
    "line": 18,
-   "start": 59.545,
-   "end": 60.01
+   "start": 59.585,
+   "end": 60.05
   },
   {
    "text": "Taking",
    "line": 19,
-   "start": 60.265,
-   "end": 60.745
+   "start": 60.305,
+   "end": 60.785
   },
   {
    "text": "a",
    "line": 19,
-   "start": 60.745,
-   "end": 60.945
+   "start": 60.785,
+   "end": 60.985
   },
   {
    "text": "picture",
    "line": 19,
-   "start": 60.945,
-   "end": 61.425
+   "start": 60.985,
+   "end": 61.465
   },
   {
    "text": "of",
    "line": 19,
-   "start": 61.425,
-   "end": 61.545
+   "start": 61.465,
+   "end": 61.585
   },
   {
    "text": "the",
    "line": 19,
-   "start": 61.545,
-   "end": 61.745
+   "start": 61.585,
+   "end": 61.785
   },
   {
    "text": "hidden",
    "line": 19,
-   "start": 61.745,
-   "end": 62.265
+   "start": 61.785,
+   "end": 62.305
   },
   {
    "text": "room.",
    "line": 19,
-   "start": 62.265,
-   "end": 62.48
+   "start": 62.305,
+   "end": 62.52
   },
   {
    "text": "I",
    "line": 20,
-   "start": 62.905,
-   "end": 63.225
+   "start": 62.945,
+   "end": 63.265
   },
   {
    "text": "told",
    "line": 20,
-   "start": 63.225,
-   "end": 63.545
+   "start": 63.265,
+   "end": 63.585
   },
   {
    "text": "him",
    "line": 20,
-   "start": 63.545,
-   "end": 63.745
+   "start": 63.585,
+   "end": 63.785
   },
   {
    "text": "I'd",
    "line": 20,
-   "start": 63.745,
-   "end": 64.065
+   "start": 63.785,
+   "end": 64.105
   },
   {
    "text": "never",
    "line": 20,
-   "start": 64.065,
-   "end": 64.345
+   "start": 64.105,
+   "end": 64.385
   },
   {
    "text": "seen",
    "line": 20,
-   "start": 64.345,
-   "end": 64.665
+   "start": 64.385,
+   "end": 64.705
   },
   {
    "text": "that",
    "line": 20,
-   "start": 64.665,
-   "end": 64.905
+   "start": 64.705,
+   "end": 64.945
   },
   {
    "text": "room",
    "line": 20,
-   "start": 64.905,
-   "end": 65.265
+   "start": 64.945,
+   "end": 65.305
   },
   {
    "text": "before.",
    "line": 20,
-   "start": 65.265,
-   "end": 65.48
+   "start": 65.305,
+   "end": 65.52
   },
   {
    "text": "Then",
    "line": 21,
-   "start": 66.22,
-   "end": 66.62
+   "start": 66.26,
+   "end": 66.66
   },
   {
    "text": "another",
    "line": 21,
-   "start": 66.62,
-   "end": 67.1
+   "start": 66.66,
+   "end": 67.14
   },
   {
    "text": "officer",
    "line": 21,
-   "start": 67.1,
-   "end": 67.7
+   "start": 67.14,
+   "end": 67.74
   },
   {
    "text": "whispered:",
    "line": 21,
-   "start": 67.7,
-   "end": 68.13
+   "start": 67.74,
+   "end": 68.17
   },
   {
    "text": "\"That's",
    "line": 22,
-   "start": 68.46,
-   "end": 68.9
+   "start": 68.5,
+   "end": 68.94
   },
   {
    "text": "impossible.",
    "line": 22,
-   "start": 68.9,
-   "end": 69.59
+   "start": 68.94,
+   "end": 69.63
   },
   {
    "text": "Look",
    "line": 22,
-   "start": 69.9,
-   "end": 70.14
+   "start": 69.94,
+   "end": 70.18
   },
   {
    "text": "at",
    "line": 22,
-   "start": 70.14,
-   "end": 70.3
+   "start": 70.18,
+   "end": 70.34
   },
   {
    "text": "the",
    "line": 22,
-   "start": 70.3,
-   "end": 70.46
+   "start": 70.34,
+   "end": 70.5
   },
   {
    "text": "date",
    "line": 22,
-   "start": 70.46,
-   "end": 70.78
+   "start": 70.5,
+   "end": 70.82
   },
   {
    "text": "on",
    "line": 22,
-   "start": 70.78,
-   "end": 70.94
+   "start": 70.82,
+   "end": 70.98
   },
   {
    "text": "the",
    "line": 22,
-   "start": 70.94,
-   "end": 71.18
+   "start": 70.98,
+   "end": 71.22
   },
   {
    "text": "back.\"",
    "line": 22,
-   "start": 71.18,
-   "end": 71.39
+   "start": 71.22,
+   "end": 71.43
   },
   {
    "text": "It",
    "line": 23,
-   "start": 71.82,
-   "end": 72.14
+   "start": 71.86,
+   "end": 72.18
   },
   {
    "text": "was",
    "line": 23,
-   "start": 72.14,
-   "end": 72.42
+   "start": 72.18,
+   "end": 72.46
   },
   {
    "text": "taken",
    "line": 23,
-   "start": 72.42,
-   "end": 72.98
+   "start": 72.46,
+   "end": 73.02
   },
   {
    "text": "eleven",
    "line": 23,
-   "start": 72.98,
-   "end": 73.7
+   "start": 73.02,
+   "end": 73.74
   },
   {
    "text": "years",
    "line": 23,
-   "start": 73.7,
-   "end": 74.06
+   "start": 73.74,
+   "end": 74.1
   },
   {
    "text": "ago.",
    "line": 23,
-   "start": 74.06,
-   "end": 74.27
+   "start": 74.1,
+   "end": 74.31
   },
   {
    "text": "\"Welcome",
    "line": 24,
-   "start": 74.94,
-   "end": 75.66
+   "start": 74.98,
+   "end": 75.7
   },
   {
    "text": "home.\"",
    "line": 24,
-   "start": 75.66,
-   "end": 75.89
+   "start": 75.7,
+   "end": 75.93
   }
  ]
 }

@@ -153,11 +153,11 @@ to close (-26 dB), dipping under each word. Measure an effect's own level by ren
 
 ## "Inside My Walls" (ninth video) is finished and rendered
 `projects/walls/` (script with my accepted fixes, Lauren's voice, mix.py, guide.md = owner's sound/edit guide),
-`src/videos/walls/`, composition `InsideMyWalls`. `npm run walls:render` → `out/InsideMyWalls.mp4` (77.3 s, 4,638 frames,
+`src/videos/walls/`, composition `InsideMyWalls`. `npm run walls:render` → `out/InsideMyWalls.mp4` (77.3 s, 4,640 frames,
 24.0 Mbps, 234 MB); uploaded as `renders/InsideMyWalls.mp4`. Voice: "Lauren - Mystery Storytelling Voice" reads every
 line (the officers' too); only "Welcome home." is processed (distorted whisper after the cut to black, owner's guide).
-NOTE: the officer says "Sir…" but the narrator is a woman — should be "Ma'am…"; the owner was asked for a re-take of
-that line (it can be spliced like Still Upstairs' `FIX_LINES`). Toy look, detailed: outfits `tenant` (long hair, no bow;
+The officer says "Ma'am…": the owner's one-word re-take (`fix/lauren_fix.mp3`) replaces "Sir…" via `splice_maam.py`
+(cut in the silence either side; writes `voice.wav` + shifted `timings.json`; `fix/timings_original.json` is the original). Toy look, detailed: outfits `tenant` (long hair, no bow;
 `NO_BOW`), `officer`/`officer2` (`POLICE`: cap raised clear of the eyes, badge, shoulder radio, duty belt); textures
 `damaskTexture`, `boardsTexture`, `brickTexture`, `cityTexture`, `sleepPhotoTexture`, `canTexture`. Sets (`Apartment.tsx`):
 bedroom with the hidden room behind the left wall (hole from `cue.breach`; studs cut out of the hole; photos, cans,

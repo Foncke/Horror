@@ -1,0 +1,1128 @@
+{
+ "duration": 76.161,
+ "lines": [
+  {
+   "text": "For six months, I thought I was going crazy\u2026",
+   "start": 0.0,
+   "end": 3.19
+  },
+  {
+   "text": "Until I discovered someone had been living inside my walls.",
+   "start": 3.68,
+   "end": 8.23
+  },
+  {
+   "text": "I'd only moved in six months ago.",
+   "start": 8.56,
+   "end": 10.84
+  },
+  {
+   "text": "Every night, I'd hear footsteps above my bedroom.",
+   "start": 11.52,
+   "end": 14.74
+  },
+  {
+   "text": "I'd hear my kitchen cupboards opening.",
+   "start": 15.385,
+   "end": 17.38
+  },
+  {
+   "text": "Sometimes, I'd even hear someone whispering my name.",
+   "start": 17.945,
+   "end": 21.79
+  },
+  {
+   "text": "But I lived alone\u2026 on the top floor.",
+   "start": 22.345,
+   "end": 25.56
+  },
+  {
+   "text": "One night, I heard three knocks coming from inside my bedroom wall.",
+   "start": 26.305,
+   "end": 30.905
+  },
+  {
+   "text": "I knocked back.",
+   "start": 31.577,
+   "end": 32.34
+  },
+  {
+   "text": "Three seconds later\u2026",
+   "start": 32.857,
+   "end": 34.25
+  },
+  {
+   "text": "Something knocked back.",
+   "start": 34.777,
+   "end": 36.19
+  },
+  {
+   "text": "I called the police.",
+   "start": 36.537,
+   "end": 38.08
+  },
+  {
+   "text": "They opened the wall and found a tiny hidden room.",
+   "start": 38.377,
+   "end": 41.69
+  },
+  {
+   "text": "Inside were empty food cans, photographs of me sleeping\u2026",
+   "start": 42.297,
+   "end": 46.6
+  },
+  {
+   "text": "And a mattress.",
+   "start": 47.097,
+   "end": 48.51
+  },
+  {
+   "text": "But the police suddenly went silent.",
+   "start": 49.225,
+   "end": 51.28
+  },
+  {
+   "text": "One officer picked up a photograph and asked:",
+   "start": 51.865,
+   "end": 54.48
+  },
+  {
+   "text": "\"Ma'am\u2026 who took this picture?\"",
+   "start": 54.985,
+   "end": 56.99
+  },
+  {
+   "text": "It showed me standing in my bedroom\u2026",
+   "start": 57.465,
+   "end": 60.05
+  },
+  {
+   "text": "Taking a picture of the hidden room.",
+   "start": 60.305,
+   "end": 62.52
+  },
+  {
+   "text": "I told him I'd never seen that room before.",
+   "start": 62.945,
+   "end": 65.52
+  },
+  {
+   "text": "Then another officer whispered:",
+   "start": 66.26,
+   "end": 68.17
+  },
+  {
+   "text": "\"That's impossible. Look at the date on the back.\"",
+   "start": 68.5,
+   "end": 71.43
+  },
+  {
+   "text": "It was taken eleven years ago.",
+   "start": 71.86,
+   "end": 74.31
+  },
+  {
+   "text": "\"Welcome home.\"",
+   "start": 74.94,
+   "end": 75.93
+  }
+ ],
+ "words": [
+  {
+   "text": "For",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "six",
+   "line": 0,
+   "start": 0.32,
+   "end": 0.72
+  },
+  {
+   "text": "months,",
+   "line": 0,
+   "start": 0.72,
+   "end": 1.28
+  },
+  {
+   "text": "I",
+   "line": 0,
+   "start": 1.28,
+   "end": 1.56
+  },
+  {
+   "text": "thought",
+   "line": 0,
+   "start": 1.56,
+   "end": 1.8
+  },
+  {
+   "text": "I",
+   "line": 0,
+   "start": 1.8,
+   "end": 1.96
+  },
+  {
+   "text": "was",
+   "line": 0,
+   "start": 1.96,
+   "end": 2.16
+  },
+  {
+   "text": "going",
+   "line": 0,
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "crazy\u2026",
+   "line": 0,
+   "start": 2.56,
+   "end": 3.19
+  },
+  {
+   "text": "Until",
+   "line": 1,
+   "start": 3.68,
+   "end": 4.2
+  },
+  {
+   "text": "I",
+   "line": 1,
+   "start": 4.2,
+   "end": 4.56
+  },
+  {
+   "text": "discovered",
+   "line": 1,
+   "start": 4.56,
+   "end": 5.28
+  },
+  {
+   "text": "someone",
+   "line": 1,
+   "start": 5.28,
+   "end": 5.84
+  },
+  {
+   "text": "had",
+   "line": 1,
+   "start": 5.84,
+   "end": 6.04
+  },
+  {
+   "text": "been",
+   "line": 1,
+   "start": 6.04,
+   "end": 6.28
+  },
+  {
+   "text": "living",
+   "line": 1,
+   "start": 6.28,
+   "end": 6.76
+  },
+  {
+   "text": "inside",
+   "line": 1,
+   "start": 6.76,
+   "end": 7.36
+  },
+  {
+   "text": "my",
+   "line": 1,
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "walls.",
+   "line": 1,
+   "start": 7.68,
+   "end": 8.23
+  },
+  {
+   "text": "I'd",
+   "line": 2,
+   "start": 8.56,
+   "end": 9.0
+  },
+  {
+   "text": "only",
+   "line": 2,
+   "start": 9.0,
+   "end": 9.28
+  },
+  {
+   "text": "moved",
+   "line": 2,
+   "start": 9.28,
+   "end": 9.64
+  },
+  {
+   "text": "in",
+   "line": 2,
+   "start": 9.64,
+   "end": 9.92
+  },
+  {
+   "text": "six",
+   "line": 2,
+   "start": 9.92,
+   "end": 10.28
+  },
+  {
+   "text": "months",
+   "line": 2,
+   "start": 10.28,
+   "end": 10.68
+  },
+  {
+   "text": "ago.",
+   "line": 2,
+   "start": 10.68,
+   "end": 10.84
+  },
+  {
+   "text": "Every",
+   "line": 3,
+   "start": 11.52,
+   "end": 12.08
+  },
+  {
+   "text": "night,",
+   "line": 3,
+   "start": 12.08,
+   "end": 12.4
+  },
+  {
+   "text": "I'd",
+   "line": 3,
+   "start": 12.4,
+   "end": 12.52
+  },
+  {
+   "text": "hear",
+   "line": 3,
+   "start": 12.84,
+   "end": 13.12
+  },
+  {
+   "text": "footsteps",
+   "line": 3,
+   "start": 13.12,
+   "end": 13.84
+  },
+  {
+   "text": "above",
+   "line": 3,
+   "start": 13.84,
+   "end": 14.16
+  },
+  {
+   "text": "my",
+   "line": 3,
+   "start": 14.16,
+   "end": 14.36
+  },
+  {
+   "text": "bedroom.",
+   "line": 3,
+   "start": 14.36,
+   "end": 14.74
+  },
+  {
+   "text": "I'd",
+   "line": 4,
+   "start": 15.385,
+   "end": 15.625
+  },
+  {
+   "text": "hear",
+   "line": 4,
+   "start": 15.625,
+   "end": 15.825
+  },
+  {
+   "text": "my",
+   "line": 4,
+   "start": 15.825,
+   "end": 16.025
+  },
+  {
+   "text": "kitchen",
+   "line": 4,
+   "start": 16.025,
+   "end": 16.425
+  },
+  {
+   "text": "cupboards",
+   "line": 4,
+   "start": 16.425,
+   "end": 17.065
+  },
+  {
+   "text": "opening.",
+   "line": 4,
+   "start": 17.065,
+   "end": 17.38
+  },
+  {
+   "text": "Sometimes,",
+   "line": 5,
+   "start": 17.945,
+   "end": 18.98
+  },
+  {
+   "text": "I'd",
+   "line": 5,
+   "start": 18.985,
+   "end": 19.545
+  },
+  {
+   "text": "even",
+   "line": 5,
+   "start": 19.545,
+   "end": 19.865
+  },
+  {
+   "text": "hear",
+   "line": 5,
+   "start": 19.865,
+   "end": 20.185
+  },
+  {
+   "text": "someone",
+   "line": 5,
+   "start": 20.185,
+   "end": 20.665
+  },
+  {
+   "text": "whispering",
+   "line": 5,
+   "start": 20.665,
+   "end": 21.305
+  },
+  {
+   "text": "my",
+   "line": 5,
+   "start": 21.305,
+   "end": 21.625
+  },
+  {
+   "text": "name.",
+   "line": 5,
+   "start": 21.625,
+   "end": 21.79
+  },
+  {
+   "text": "But",
+   "line": 6,
+   "start": 22.345,
+   "end": 22.785
+  },
+  {
+   "text": "I",
+   "line": 6,
+   "start": 22.785,
+   "end": 23.145
+  },
+  {
+   "text": "lived",
+   "line": 6,
+   "start": 23.145,
+   "end": 23.625
+  },
+  {
+   "text": "alone\u2026",
+   "line": 6,
+   "start": 23.625,
+   "end": 24.12
+  },
+  {
+   "text": "on",
+   "line": 6,
+   "start": 24.425,
+   "end": 24.585
+  },
+  {
+   "text": "the",
+   "line": 6,
+   "start": 24.585,
+   "end": 24.785
+  },
+  {
+   "text": "top",
+   "line": 6,
+   "start": 24.785,
+   "end": 25.225
+  },
+  {
+   "text": "floor.",
+   "line": 6,
+   "start": 25.225,
+   "end": 25.56
+  },
+  {
+   "text": "One",
+   "line": 7,
+   "start": 26.305,
+   "end": 26.825
+  },
+  {
+   "text": "night,",
+   "line": 7,
+   "start": 26.825,
+   "end": 27.22
+  },
+  {
+   "text": "I",
+   "line": 7,
+   "start": 27.225,
+   "end": 27.545
+  },
+  {
+   "text": "heard",
+   "line": 7,
+   "start": 27.545,
+   "end": 27.945
+  },
+  {
+   "text": "three",
+   "line": 7,
+   "start": 27.945,
+   "end": 28.265
+  },
+  {
+   "text": "knocks",
+   "line": 7,
+   "start": 28.265,
+   "end": 28.865
+  },
+  {
+   "text": "coming",
+   "line": 7,
+   "start": 28.865,
+   "end": 29.225
+  },
+  {
+   "text": "from",
+   "line": 7,
+   "start": 29.225,
+   "end": 29.425
+  },
+  {
+   "text": "inside",
+   "line": 7,
+   "start": 29.425,
+   "end": 29.945
+  },
+  {
+   "text": "my",
+   "line": 7,
+   "start": 29.945,
+   "end": 30.145
+  },
+  {
+   "text": "bedroom",
+   "line": 7,
+   "start": 30.145,
+   "end": 30.785
+  },
+  {
+   "text": "wall.",
+   "line": 7,
+   "start": 30.785,
+   "end": 30.905
+  },
+  {
+   "text": "I",
+   "line": 8,
+   "start": 31.577,
+   "end": 31.737
+  },
+  {
+   "text": "knocked",
+   "line": 8,
+   "start": 31.737,
+   "end": 32.217
+  },
+  {
+   "text": "back.",
+   "line": 8,
+   "start": 32.217,
+   "end": 32.34
+  },
+  {
+   "text": "Three",
+   "line": 9,
+   "start": 32.857,
+   "end": 33.257
+  },
+  {
+   "text": "seconds",
+   "line": 9,
+   "start": 33.257,
+   "end": 33.977
+  },
+  {
+   "text": "later\u2026",
+   "line": 9,
+   "start": 33.977,
+   "end": 34.25
+  },
+  {
+   "text": "Something",
+   "line": 10,
+   "start": 34.777,
+   "end": 35.417
+  },
+  {
+   "text": "knocked",
+   "line": 10,
+   "start": 35.417,
+   "end": 35.977
+  },
+  {
+   "text": "back.",
+   "line": 10,
+   "start": 35.977,
+   "end": 36.19
+  },
+  {
+   "text": "I",
+   "line": 11,
+   "start": 36.537,
+   "end": 36.937
+  },
+  {
+   "text": "called",
+   "line": 11,
+   "start": 36.937,
+   "end": 37.377
+  },
+  {
+   "text": "the",
+   "line": 11,
+   "start": 37.377,
+   "end": 37.577
+  },
+  {
+   "text": "police.",
+   "line": 11,
+   "start": 37.577,
+   "end": 38.08
+  },
+  {
+   "text": "They",
+   "line": 12,
+   "start": 38.377,
+   "end": 38.697
+  },
+  {
+   "text": "opened",
+   "line": 12,
+   "start": 38.697,
+   "end": 39.097
+  },
+  {
+   "text": "the",
+   "line": 12,
+   "start": 39.097,
+   "end": 39.297
+  },
+  {
+   "text": "wall",
+   "line": 12,
+   "start": 39.297,
+   "end": 39.617
+  },
+  {
+   "text": "and",
+   "line": 12,
+   "start": 39.617,
+   "end": 39.857
+  },
+  {
+   "text": "found",
+   "line": 12,
+   "start": 39.857,
+   "end": 40.137
+  },
+  {
+   "text": "a",
+   "line": 12,
+   "start": 40.137,
+   "end": 40.297
+  },
+  {
+   "text": "tiny",
+   "line": 12,
+   "start": 40.297,
+   "end": 40.857
+  },
+  {
+   "text": "hidden",
+   "line": 12,
+   "start": 40.857,
+   "end": 41.457
+  },
+  {
+   "text": "room.",
+   "line": 12,
+   "start": 41.457,
+   "end": 41.69
+  },
+  {
+   "text": "Inside",
+   "line": 13,
+   "start": 42.297,
+   "end": 43.057
+  },
+  {
+   "text": "were",
+   "line": 13,
+   "start": 43.057,
+   "end": 43.337
+  },
+  {
+   "text": "empty",
+   "line": 13,
+   "start": 43.337,
+   "end": 43.817
+  },
+  {
+   "text": "food",
+   "line": 13,
+   "start": 43.817,
+   "end": 44.217
+  },
+  {
+   "text": "cans,",
+   "line": 13,
+   "start": 44.217,
+   "end": 44.6
+  },
+  {
+   "text": "photographs",
+   "line": 13,
+   "start": 44.737,
+   "end": 45.617
+  },
+  {
+   "text": "of",
+   "line": 13,
+   "start": 45.617,
+   "end": 45.777
+  },
+  {
+   "text": "me",
+   "line": 13,
+   "start": 45.777,
+   "end": 46.057
+  },
+  {
+   "text": "sleeping\u2026",
+   "line": 13,
+   "start": 46.057,
+   "end": 46.6
+  },
+  {
+   "text": "And",
+   "line": 14,
+   "start": 47.097,
+   "end": 47.47
+  },
+  {
+   "text": "a",
+   "line": 14,
+   "start": 47.497,
+   "end": 47.817
+  },
+  {
+   "text": "mattress.",
+   "line": 14,
+   "start": 47.817,
+   "end": 48.51
+  },
+  {
+   "text": "But",
+   "line": 15,
+   "start": 49.225,
+   "end": 49.345
+  },
+  {
+   "text": "the",
+   "line": 15,
+   "start": 49.345,
+   "end": 49.545
+  },
+  {
+   "text": "police",
+   "line": 15,
+   "start": 49.545,
+   "end": 50.105
+  },
+  {
+   "text": "suddenly",
+   "line": 15,
+   "start": 50.105,
+   "end": 50.585
+  },
+  {
+   "text": "went",
+   "line": 15,
+   "start": 50.585,
+   "end": 50.945
+  },
+  {
+   "text": "silent.",
+   "line": 15,
+   "start": 50.945,
+   "end": 51.28
+  },
+  {
+   "text": "One",
+   "line": 16,
+   "start": 51.865,
+   "end": 52.225
+  },
+  {
+   "text": "officer",
+   "line": 16,
+   "start": 52.225,
+   "end": 52.825
+  },
+  {
+   "text": "picked",
+   "line": 16,
+   "start": 52.825,
+   "end": 53.145
+  },
+  {
+   "text": "up",
+   "line": 16,
+   "start": 53.145,
+   "end": 53.265
+  },
+  {
+   "text": "a",
+   "line": 16,
+   "start": 53.265,
+   "end": 53.385
+  },
+  {
+   "text": "photograph",
+   "line": 16,
+   "start": 53.385,
+   "end": 54.105
+  },
+  {
+   "text": "and",
+   "line": 16,
+   "start": 54.105,
+   "end": 54.345
+  },
+  {
+   "text": "asked:",
+   "line": 16,
+   "start": 54.345,
+   "end": 54.48
+  },
+  {
+   "text": "\"Ma'am\u2026",
+   "line": 17,
+   "start": 54.985,
+   "end": 55.38
+  },
+  {
+   "text": "who",
+   "line": 17,
+   "start": 55.785,
+   "end": 56.105
+  },
+  {
+   "text": "took",
+   "line": 17,
+   "start": 56.105,
+   "end": 56.385
+  },
+  {
+   "text": "this",
+   "line": 17,
+   "start": 56.385,
+   "end": 56.665
+  },
+  {
+   "text": "picture?\"",
+   "line": 17,
+   "start": 56.665,
+   "end": 56.99
+  },
+  {
+   "text": "It",
+   "line": 18,
+   "start": 57.465,
+   "end": 57.865
+  },
+  {
+   "text": "showed",
+   "line": 18,
+   "start": 57.865,
+   "end": 58.345
+  },
+  {
+   "text": "me",
+   "line": 18,
+   "start": 58.345,
+   "end": 58.745
+  },
+  {
+   "text": "standing",
+   "line": 18,
+   "start": 58.745,
+   "end": 59.225
+  },
+  {
+   "text": "in",
+   "line": 18,
+   "start": 59.225,
+   "end": 59.385
+  },
+  {
+   "text": "my",
+   "line": 18,
+   "start": 59.385,
+   "end": 59.585
+  },
+  {
+   "text": "bedroom\u2026",
+   "line": 18,
+   "start": 59.585,
+   "end": 60.05
+  },
+  {
+   "text": "Taking",
+   "line": 19,
+   "start": 60.305,
+   "end": 60.825
+  },
+  {
+   "text": "a",
+   "line": 19,
+   "start": 60.825,
+   "end": 60.985
+  },
+  {
+   "text": "picture",
+   "line": 19,
+   "start": 60.985,
+   "end": 61.465
+  },
+  {
+   "text": "of",
+   "line": 19,
+   "start": 61.465,
+   "end": 61.585
+  },
+  {
+   "text": "the",
+   "line": 19,
+   "start": 61.585,
+   "end": 61.785
+  },
+  {
+   "text": "hidden",
+   "line": 19,
+   "start": 61.785,
+   "end": 62.305
+  },
+  {
+   "text": "room.",
+   "line": 19,
+   "start": 62.305,
+   "end": 62.52
+  },
+  {
+   "text": "I",
+   "line": 20,
+   "start": 62.945,
+   "end": 63.265
+  },
+  {
+   "text": "told",
+   "line": 20,
+   "start": 63.265,
+   "end": 63.585
+  },
+  {
+   "text": "him",
+   "line": 20,
+   "start": 63.585,
+   "end": 63.785
+  },
+  {
+   "text": "I'd",
+   "line": 20,
+   "start": 63.785,
+   "end": 64.105
+  },
+  {
+   "text": "never",
+   "line": 20,
+   "start": 64.105,
+   "end": 64.425
+  },
+  {
+   "text": "seen",
+   "line": 20,
+   "start": 64.425,
+   "end": 64.705
+  },
+  {
+   "text": "that",
+   "line": 20,
+   "start": 64.705,
+   "end": 64.945
+  },
+  {
+   "text": "room",
+   "line": 20,
+   "start": 64.945,
+   "end": 65.305
+  },
+  {
+   "text": "before.",
+   "line": 20,
+   "start": 65.305,
+   "end": 65.52
+  },
+  {
+   "text": "Then",
+   "line": 21,
+   "start": 66.26,
+   "end": 66.66
+  },
+  {
+   "text": "another",
+   "line": 21,
+   "start": 66.66,
+   "end": 67.14
+  },
+  {
+   "text": "officer",
+   "line": 21,
+   "start": 67.14,
+   "end": 67.74
+  },
+  {
+   "text": "whispered:",
+   "line": 21,
+   "start": 67.74,
+   "end": 68.17
+  },
+  {
+   "text": "\"That's",
+   "line": 22,
+   "start": 68.5,
+   "end": 68.94
+  },
+  {
+   "text": "impossible.",
+   "line": 22,
+   "start": 68.94,
+   "end": 69.63
+  },
+  {
+   "text": "Look",
+   "line": 22,
+   "start": 69.94,
+   "end": 70.18
+  },
+  {
+   "text": "at",
+   "line": 22,
+   "start": 70.18,
+   "end": 70.34
+  },
+  {
+   "text": "the",
+   "line": 22,
+   "start": 70.34,
+   "end": 70.5
+  },
+  {
+   "text": "date",
+   "line": 22,
+   "start": 70.5,
+   "end": 70.86
+  },
+  {
+   "text": "on",
+   "line": 22,
+   "start": 70.86,
+   "end": 70.98
+  },
+  {
+   "text": "the",
+   "line": 22,
+   "start": 70.98,
+   "end": 71.22
+  },
+  {
+   "text": "back.\"",
+   "line": 22,
+   "start": 71.22,
+   "end": 71.43
+  },
+  {
+   "text": "It",
+   "line": 23,
+   "start": 71.86,
+   "end": 72.18
+  },
+  {
+   "text": "was",
+   "line": 23,
+   "start": 72.18,
+   "end": 72.46
+  },
+  {
+   "text": "taken",
+   "line": 23,
+   "start": 72.46,
+   "end": 73.02
+  },
+  {
+   "text": "eleven",
+   "line": 23,
+   "start": 73.02,
+   "end": 73.74
+  },
+  {
+   "text": "years",
+   "line": 23,
+   "start": 73.74,
+   "end": 74.1
+  },
+  {
+   "text": "ago.",
+   "line": 23,
+   "start": 74.1,
+   "end": 74.31
+  },
+  {
+   "text": "\"Welcome",
+   "line": 24,
+   "start": 74.94,
+   "end": 75.7
+  },
+  {
+   "text": "home.\"",
+   "line": 24,
+   "start": 75.7,
+   "end": 75.93
+  }
+ ]
+}
