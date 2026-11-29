@@ -25,7 +25,9 @@ export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 
   // 17 Seconds: the narrator and the thing behind him
   | 'stare' | 'tired' | 'smirk' | 'fear' | 'leaner' | 'leanerTeeth'
   // Under My Bed: the little sister
-  | 'sisScared' | 'sisWhisper' | 'sisCry' | 'sisScream' | 'sisSmile';
+  | 'sisScared' | 'sisWhisper' | 'sisCry' | 'sisScream' | 'sisSmile'
+  // Still Upstairs: the grandmother
+  | 'grannySmile' | 'grannyDead';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -258,7 +260,168 @@ export const faceTexture = (kind: FaceKind, girly = false) =>
     if (girly) drawGirly(kind, ctx, w, h);
   });
 
-const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile'];
+const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead'];
+/** Still Upstairs: the grandmother's faces. Glasses are separate meshes (Character, outfit 'grandma'). */
+const drawGranny = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const eyeY = h * 0.5;
+  const ink = '#1a1514';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const dead = kind === 'grannyDead';
+  // soft wrinkles: forehead and smile lines
+  ctx.strokeStyle = dead ? 'rgba(60,50,55,0.35)' : 'rgba(120,85,70,0.35)';
+  ctx.lineWidth = 5;
+  for (const y of [eyeY - 120, eyeY - 100]) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 70, y);
+    ctx.quadraticCurveTo(cx, y - 8, cx + 70, y);
+    ctx.stroke();
+  }
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + s * 70, eyeY + 70);
+    ctx.quadraticCurveTo(cx + s * 92, eyeY + 120, cx + s * 74, eyeY + 160);
+    ctx.stroke();
+  }
+  if (!dead) {
+    for (const s of [-1, 1]) {
+      const g = ctx.createRadialGradient(cx + s * 160, eyeY + 70, 4, cx + s * 160, eyeY + 70, 56);
+      g.addColorStop(0, 'rgba(240,120,120,0.35)');
+      g.addColorStop(1, 'rgba(240,120,120,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 160, eyeY + 70, 60, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 105;
+    if (dead) {
+      // grey sunken sockets, milky eyes with a pinprick pupil
+      const g = ctx.createRadialGradient(ex, eyeY, 20, ex, eyeY, 80);
+      g.addColorStop(0, 'rgba(40,34,40,0.75)');
+      g.addColorStop(1, 'rgba(40,34,40,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY, 82, 76, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e9e6dc';
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY, 30, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0a0808';
+      ctx.beginPath();
+      ctx.arc(ex + s * -3, eyeY + 2, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY, 30, 24, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      // closed, smiling eyes
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(ex, eyeY + 10, 26, 1.15 * Math.PI, 1.85 * Math.PI);
+      ctx.stroke();
+    }
+  }
+  // brows: thin and grey
+  ctx.strokeStyle = 'rgba(110,105,100,0.9)';
+  ctx.lineWidth = 8;
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + s * 66, eyeY - 66);
+    ctx.lineTo(cx + s * 138, eyeY - (dead ? 60 : 72));
+    ctx.stroke();
+  }
+  // mouth
+  ctx.strokeStyle = dead ? '#2a1214' : ink;
+  ctx.lineWidth = dead ? 7 : 9;
+  ctx.beginPath();
+  if (dead) {
+    // a thin smile that goes a little too far
+    ctx.moveTo(cx - 120, eyeY + 108);
+    ctx.quadraticCurveTo(cx, eyeY + 170, cx + 120, eyeY + 108);
+  } else {
+    ctx.moveTo(cx - 48, eyeY + 118);
+    ctx.quadraticCurveTo(cx, eyeY + 150, cx + 48, eyeY + 118);
+  }
+  ctx.stroke();
+};
+
+/** The framed photo of the grandmother on an easel at the funeral. */
+export const portraitTexture = () =>
+  canvasTexture('granny-portrait', 512, 640, (ctx, w, h) => {
+    ctx.fillStyle = '#2a1c13';
+    ctx.fillRect(0, 0, w, h);
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#9fa9b3');
+    g.addColorStop(1, '#5d6670');
+    ctx.fillStyle = g;
+    ctx.fillRect(34, 34, w - 68, h - 68);
+    const cx = w / 2;
+    // shoulders in a lilac cardigan
+    ctx.fillStyle = '#6b5a72';
+    ctx.beginPath();
+    ctx.ellipse(cx, h - 34, 190, 150, 0, Math.PI, 0);
+    ctx.fill();
+    // grey hair and bun
+    ctx.fillStyle = '#cfcac2';
+    ctx.beginPath();
+    ctx.arc(cx, 150, 52, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, 285, 132, Math.PI, 0);
+    ctx.fill();
+    // face
+    ctx.fillStyle = '#ece4d8';
+    ctx.beginPath();
+    ctx.arc(cx, 300, 122, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#cfcac2';
+    ctx.beginPath();
+    ctx.ellipse(cx, 212, 118, 46, 0, Math.PI, 0);
+    ctx.fill();
+    // glasses, smiling eyes, smile, cheeks
+    ctx.strokeStyle = '#3a2c22';
+    ctx.lineWidth = 6;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(cx + s * 46, 300, 30, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(cx + s * 46, 306, 13, 1.15 * Math.PI, 1.85 * Math.PI);
+      ctx.stroke();
+      const c = ctx.createRadialGradient(cx + s * 72, 346, 2, cx + s * 72, 346, 26);
+      c.addColorStop(0, 'rgba(240,120,120,0.45)');
+      c.addColorStop(1, 'rgba(240,120,120,0)');
+      ctx.fillStyle = c;
+      ctx.fillRect(cx + s * 72 - 30, 316, 60, 60);
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - 16, 300);
+    ctx.lineTo(cx + 16, 300);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 30, 360);
+    ctx.quadraticCurveTo(cx, 382, cx + 30, 360);
+    ctx.stroke();
+    // a black mourning ribbon across the corner
+    ctx.fillStyle = '#050505';
+    ctx.beginPath();
+    ctx.moveTo(w - 150, 0);
+    ctx.lineTo(w - 90, 0);
+    ctx.lineTo(w, 90);
+    ctx.lineTo(w, 150);
+    ctx.closePath();
+    ctx.fill();
+  });
+
 /** Under My Bed: the little sister's faces (lashes and blush drawn in; the smiling one has neither). */
 const drawSis = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.clearRect(0, 0, w, h);
@@ -463,6 +626,7 @@ export const phoneScreenUB = (mode: string) =>
 /** 17 Seconds faces, drawn in the same 1024x512 layout as drawFace. */
 const drawFace17 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   if (kind.startsWith('sis')) return drawSis(kind, ctx, w, h);
+  if (kind.startsWith('granny')) return drawGranny(kind, ctx, w, h);
   ctx.clearRect(0, 0, w, h);
   const cx = w / 2;
   const eyeY = h * 0.5;

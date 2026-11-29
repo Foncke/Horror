@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -68,8 +68,14 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   // Under My Bed: the brother (blue hoodie) and his little sister (yellow pajamas)
   brother: {skin: '#ebe7df', body: '#3e5068', arm: '#3e5068', legs: '#2b2f36', hands: '#ebe7df'},
   sis: {skin: '#ebe7df', body: '#e2bd5f', arm: '#e2bd5f', legs: '#d2a84c', hands: '#ebe7df'},
+  // Still Upstairs: the grandson in a black funeral suit, mourners, a police officer, the grandmother
+  suit: {skin: '#ebe7df', body: '#1d1f25', arm: '#1d1f25', legs: '#16171b', hands: '#ebe7df'},
+  mourner: {skin: '#e6e1d8', body: '#141519', arm: '#141519', legs: '#101114', hands: '#e6e1d8'},
+  mourner2: {skin: '#e6e1d8', body: '#24222a', arm: '#24222a', legs: '#121216', hands: '#e6e1d8'},
+  cop: {skin: '#ebe7df', body: '#1e2a44', arm: '#1e2a44', legs: '#161e30', hands: '#ebe7df'},
+  grandma: {skin: '#e9e1d5', body: '#6b5a72', arm: '#6b5a72', legs: '#2f2a33', hands: '#e9e1d5'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -190,10 +196,24 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                 </group>}
               </group>
             )}
-            {outfit === 'clerk' && (
+            {(outfit === 'clerk' || outfit === 'cop') && (
               <group>
-                <mesh geometry={geo.capCrown} material={cloth('#14201b')} position={[0, 0, 0]} castShadow={cast} />
-                <mesh geometry={geo.capBrim} material={cloth('#0f1814')} position={[0, -0.02, 0.06]} scale={[1.05, 1, 1.55]} />
+                <mesh geometry={geo.capCrown} material={cloth(outfit === 'cop' ? '#141a2a' : '#14201b')} position={[0, 0, 0]} castShadow={cast} />
+                <mesh geometry={geo.capBrim} material={cloth(outfit === 'cop' ? '#0d1220' : '#0f1814')} position={[0, -0.02, 0.06]} scale={[1.05, 1, 1.55]} />
+              </group>
+            )}
+            {outfit === 'grandma' && (
+              <group>
+                {/* a grey bun, and round glasses */}
+                <mesh geometry={geo.bow} material={cloth(HAIR.grandma!)} position={[0, 0.16, -0.12]} scale={[0.085, 0.075, 0.08]} castShadow={cast} />
+                {[-1, 1].map((s) => (
+                  <mesh key={s} material={gold()} position={[s * 0.056, 0.0, 0.2]} rotation={[0, s * 0.27, 0]}>
+                    <torusGeometry args={[0.036, 0.0045, 8, 32]} />
+                  </mesh>
+                ))}
+                <mesh material={gold()} position={[0, 0.006, 0.212]} rotation={[0, 0, Math.PI / 2]}>
+                  <cylinderGeometry args={[0.003, 0.003, 0.04, 8]} />
+                </mesh>
               </group>
             )}
             {HIKING[outfit] && (

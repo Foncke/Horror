@@ -1,0 +1,1219 @@
+{
+ "duration": 76.513,
+ "lines": [
+  {
+   "text": "At my grandmother's funeral, I received a photo from an unknown number.",
+   "start": 0.0,
+   "end": 4.47
+  },
+  {
+   "text": "It was a picture of me... asleep in my bed.",
+   "start": 4.88,
+   "end": 8.41
+  },
+  {
+   "text": "Taken five minutes ago.",
+   "start": 9.0,
+   "end": 10.72
+  },
+  {
+   "text": "I drove home and called the police.",
+   "start": 11.24,
+   "end": 13.59
+  },
+  {
+   "text": "They searched every room...",
+   "start": 13.92,
+   "end": 15.6
+  },
+  {
+   "text": "except my closet.",
+   "start": 16.0,
+   "end": 17.36
+  },
+  {
+   "text": "It was locked, and the only key was in my pocket.",
+   "start": 17.519,
+   "end": 21.35
+  },
+  {
+   "text": "Then another message arrived.",
+   "start": 21.879,
+   "end": 23.92
+  },
+  {
+   "text": "\"You should check the closet.\"",
+   "start": 24.399,
+   "end": 26.01
+  },
+  {
+   "text": "I stood in my bedroom, staring at the closet door.",
+   "start": 26.479,
+   "end": 29.94
+  },
+  {
+   "text": "I knew I had locked it before the funeral.",
+   "start": 30.359,
+   "end": 32.97
+  },
+  {
+   "text": "But now...",
+   "start": 33.359,
+   "end": 34.13
+  },
+  {
+   "text": "it was slightly open.",
+   "start": 34.561,
+   "end": 35.9
+  },
+  {
+   "text": "And something inside was breathing.",
+   "start": 36.201,
+   "end": 38.88
+  },
+  {
+   "text": "I ran outside.",
+   "start": 39.281,
+   "end": 40.64
+  },
+  {
+   "text": "My phone buzzed again.",
+   "start": 40.881,
+   "end": 42.49
+  },
+  {
+   "text": "Another photo.",
+   "start": 42.881,
+   "end": 43.85
+  },
+  {
+   "text": "This time, it showed me standing in front of my house.",
+   "start": 44.161,
+   "end": 47.42
+  },
+  {
+   "text": "But I was alone on the street.",
+   "start": 47.641,
+   "end": 49.44
+  },
+  {
+   "text": "And behind me, in my bedroom window...",
+   "start": 49.801,
+   "end": 52.37
+  },
+  {
+   "text": "my grandmother was watching.",
+   "start": 52.758,
+   "end": 54.54
+  },
+  {
+   "text": "My grandmother had been dead for three days.",
+   "start": 55.078,
+   "end": 58.22
+  },
+  {
+   "text": "Then a final message arrived:",
+   "start": 58.718,
+   "end": 60.83
+  },
+  {
+   "text": "\"I'm sorry, sweetheart.\"",
+   "start": 61.238,
+   "end": 62.81
+  },
+  {
+   "text": "\"You shouldn't have left me alone in the house.\"",
+   "start": 63.158,
+   "end": 65.58
+  },
+  {
+   "text": "Suddenly, my phone rang.",
+   "start": 66.198,
+   "end": 67.89
+  },
+  {
+   "text": "It was my grandmother's number.",
+   "start": 68.099,
+   "end": 69.83
+  },
+  {
+   "text": "I answered.",
+   "start": 70.179,
+   "end": 70.92
+  },
+  {
+   "text": "And a voice whispered...",
+   "start": 71.139,
+   "end": 72.58
+  },
+  {
+   "text": "\"Why did you bury me... if I'm still upstairs?\"",
+   "start": 72.899,
+   "end": 76.05
+  }
+ ],
+ "words": [
+  {
+   "text": "At",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "my",
+   "line": 0,
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "grandmother's",
+   "line": 0,
+   "start": 0.32,
+   "end": 1.08
+  },
+  {
+   "text": "funeral,",
+   "line": 0,
+   "start": 1.08,
+   "end": 1.67
+  },
+  {
+   "text": "I",
+   "line": 0,
+   "start": 1.76,
+   "end": 2.0
+  },
+  {
+   "text": "received",
+   "line": 0,
+   "start": 2.0,
+   "end": 2.48
+  },
+  {
+   "text": "a",
+   "line": 0,
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "text": "photo",
+   "line": 0,
+   "start": 2.64,
+   "end": 3.16
+  },
+  {
+   "text": "from",
+   "line": 0,
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "text": "an",
+   "line": 0,
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "unknown",
+   "line": 0,
+   "start": 3.52,
+   "end": 4.12
+  },
+  {
+   "text": "number.",
+   "line": 0,
+   "start": 4.12,
+   "end": 4.47
+  },
+  {
+   "text": "It",
+   "line": 1,
+   "start": 4.88,
+   "end": 5.2
+  },
+  {
+   "text": "was",
+   "line": 1,
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "a",
+   "line": 1,
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "picture",
+   "line": 1,
+   "start": 5.6,
+   "end": 6.08
+  },
+  {
+   "text": "of",
+   "line": 1,
+   "start": 6.08,
+   "end": 6.32
+  },
+  {
+   "text": "me...",
+   "line": 1,
+   "start": 6.32,
+   "end": 6.53
+  },
+  {
+   "text": "asleep",
+   "line": 1,
+   "start": 6.96,
+   "end": 7.72
+  },
+  {
+   "text": "in",
+   "line": 1,
+   "start": 7.72,
+   "end": 7.92
+  },
+  {
+   "text": "my",
+   "line": 1,
+   "start": 7.92,
+   "end": 8.24
+  },
+  {
+   "text": "bed.",
+   "line": 1,
+   "start": 8.24,
+   "end": 8.41
+  },
+  {
+   "text": "Taken",
+   "line": 2,
+   "start": 9.0,
+   "end": 9.56
+  },
+  {
+   "text": "five",
+   "line": 2,
+   "start": 9.56,
+   "end": 10.0
+  },
+  {
+   "text": "minutes",
+   "line": 2,
+   "start": 10.0,
+   "end": 10.52
+  },
+  {
+   "text": "ago.",
+   "line": 2,
+   "start": 10.52,
+   "end": 10.72
+  },
+  {
+   "text": "I",
+   "line": 3,
+   "start": 11.24,
+   "end": 11.6
+  },
+  {
+   "text": "drove",
+   "line": 3,
+   "start": 11.6,
+   "end": 12.08
+  },
+  {
+   "text": "home",
+   "line": 3,
+   "start": 12.08,
+   "end": 12.4
+  },
+  {
+   "text": "and",
+   "line": 3,
+   "start": 12.4,
+   "end": 12.64
+  },
+  {
+   "text": "called",
+   "line": 3,
+   "start": 12.64,
+   "end": 13.0
+  },
+  {
+   "text": "the",
+   "line": 3,
+   "start": 13.0,
+   "end": 13.16
+  },
+  {
+   "text": "police.",
+   "line": 3,
+   "start": 13.16,
+   "end": 13.59
+  },
+  {
+   "text": "They",
+   "line": 4,
+   "start": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "searched",
+   "line": 4,
+   "start": 14.24,
+   "end": 14.84
+  },
+  {
+   "text": "every",
+   "line": 4,
+   "start": 14.84,
+   "end": 15.36
+  },
+  {
+   "text": "room...",
+   "line": 4,
+   "start": 15.36,
+   "end": 15.6
+  },
+  {
+   "text": "except",
+   "line": 5,
+   "start": 16.0,
+   "end": 16.64
+  },
+  {
+   "text": "my",
+   "line": 5,
+   "start": 16.64,
+   "end": 16.92
+  },
+  {
+   "text": "closet.",
+   "line": 5,
+   "start": 16.92,
+   "end": 17.36
+  },
+  {
+   "text": "It",
+   "line": 6,
+   "start": 17.519,
+   "end": 17.999
+  },
+  {
+   "text": "was",
+   "line": 6,
+   "start": 17.999,
+   "end": 18.359
+  },
+  {
+   "text": "locked,",
+   "line": 6,
+   "start": 18.359,
+   "end": 18.73
+  },
+  {
+   "text": "and",
+   "line": 6,
+   "start": 18.959,
+   "end": 19.199
+  },
+  {
+   "text": "the",
+   "line": 6,
+   "start": 19.199,
+   "end": 19.439
+  },
+  {
+   "text": "only",
+   "line": 6,
+   "start": 19.439,
+   "end": 19.83
+  },
+  {
+   "text": "key",
+   "line": 6,
+   "start": 19.839,
+   "end": 20.319
+  },
+  {
+   "text": "was",
+   "line": 6,
+   "start": 20.319,
+   "end": 20.599
+  },
+  {
+   "text": "in",
+   "line": 6,
+   "start": 20.599,
+   "end": 20.759
+  },
+  {
+   "text": "my",
+   "line": 6,
+   "start": 20.759,
+   "end": 21.039
+  },
+  {
+   "text": "pocket.",
+   "line": 6,
+   "start": 21.039,
+   "end": 21.35
+  },
+  {
+   "text": "Then",
+   "line": 7,
+   "start": 21.879,
+   "end": 22.479
+  },
+  {
+   "text": "another",
+   "line": 7,
+   "start": 22.479,
+   "end": 22.999
+  },
+  {
+   "text": "message",
+   "line": 7,
+   "start": 22.999,
+   "end": 23.599
+  },
+  {
+   "text": "arrived.",
+   "line": 7,
+   "start": 23.599,
+   "end": 23.92
+  },
+  {
+   "text": "\"You",
+   "line": 8,
+   "start": 24.399,
+   "end": 24.719
+  },
+  {
+   "text": "should",
+   "line": 8,
+   "start": 24.719,
+   "end": 25.039
+  },
+  {
+   "text": "check",
+   "line": 8,
+   "start": 25.039,
+   "end": 25.399
+  },
+  {
+   "text": "the",
+   "line": 8,
+   "start": 25.399,
+   "end": 25.599
+  },
+  {
+   "text": "closet.\"",
+   "line": 8,
+   "start": 25.599,
+   "end": 26.01
+  },
+  {
+   "text": "I",
+   "line": 9,
+   "start": 26.479,
+   "end": 26.879
+  },
+  {
+   "text": "stood",
+   "line": 9,
+   "start": 26.879,
+   "end": 27.199
+  },
+  {
+   "text": "in",
+   "line": 9,
+   "start": 27.199,
+   "end": 27.399
+  },
+  {
+   "text": "my",
+   "line": 9,
+   "start": 27.399,
+   "end": 27.599
+  },
+  {
+   "text": "bedroom,",
+   "line": 9,
+   "start": 27.599,
+   "end": 28.279
+  },
+  {
+   "text": "staring",
+   "line": 9,
+   "start": 28.279,
+   "end": 28.799
+  },
+  {
+   "text": "at",
+   "line": 9,
+   "start": 28.799,
+   "end": 28.959
+  },
+  {
+   "text": "the",
+   "line": 9,
+   "start": 28.959,
+   "end": 29.119
+  },
+  {
+   "text": "closet",
+   "line": 9,
+   "start": 29.119,
+   "end": 29.679
+  },
+  {
+   "text": "door.",
+   "line": 9,
+   "start": 29.679,
+   "end": 29.94
+  },
+  {
+   "text": "I",
+   "line": 10,
+   "start": 30.359,
+   "end": 30.639
+  },
+  {
+   "text": "knew",
+   "line": 10,
+   "start": 30.639,
+   "end": 31.039
+  },
+  {
+   "text": "I",
+   "line": 10,
+   "start": 31.039,
+   "end": 31.279
+  },
+  {
+   "text": "had",
+   "line": 10,
+   "start": 31.279,
+   "end": 31.439
+  },
+  {
+   "text": "locked",
+   "line": 10,
+   "start": 31.439,
+   "end": 31.839
+  },
+  {
+   "text": "it",
+   "line": 10,
+   "start": 31.839,
+   "end": 32.039
+  },
+  {
+   "text": "before",
+   "line": 10,
+   "start": 32.039,
+   "end": 32.359
+  },
+  {
+   "text": "the",
+   "line": 10,
+   "start": 32.359,
+   "end": 32.559
+  },
+  {
+   "text": "funeral.",
+   "line": 10,
+   "start": 32.559,
+   "end": 32.97
+  },
+  {
+   "text": "But",
+   "line": 11,
+   "start": 33.359,
+   "end": 33.759
+  },
+  {
+   "text": "now...",
+   "line": 11,
+   "start": 33.759,
+   "end": 34.13
+  },
+  {
+   "text": "it",
+   "line": 12,
+   "start": 34.561,
+   "end": 34.721
+  },
+  {
+   "text": "was",
+   "line": 12,
+   "start": 34.721,
+   "end": 34.961
+  },
+  {
+   "text": "slightly",
+   "line": 12,
+   "start": 34.961,
+   "end": 35.601
+  },
+  {
+   "text": "open.",
+   "line": 12,
+   "start": 35.601,
+   "end": 35.9
+  },
+  {
+   "text": "And",
+   "line": 13,
+   "start": 36.201,
+   "end": 36.601
+  },
+  {
+   "text": "something",
+   "line": 13,
+   "start": 36.601,
+   "end": 37.161
+  },
+  {
+   "text": "inside",
+   "line": 13,
+   "start": 37.161,
+   "end": 37.86
+  },
+  {
+   "text": "was",
+   "line": 13,
+   "start": 37.921,
+   "end": 38.321
+  },
+  {
+   "text": "breathing.",
+   "line": 13,
+   "start": 38.321,
+   "end": 38.88
+  },
+  {
+   "text": "I",
+   "line": 14,
+   "start": 39.281,
+   "end": 39.641
+  },
+  {
+   "text": "ran",
+   "line": 14,
+   "start": 39.641,
+   "end": 40.081
+  },
+  {
+   "text": "outside.",
+   "line": 14,
+   "start": 40.081,
+   "end": 40.64
+  },
+  {
+   "text": "My",
+   "line": 15,
+   "start": 40.881,
+   "end": 41.161
+  },
+  {
+   "text": "phone",
+   "line": 15,
+   "start": 41.161,
+   "end": 41.681
+  },
+  {
+   "text": "buzzed",
+   "line": 15,
+   "start": 41.681,
+   "end": 42.201
+  },
+  {
+   "text": "again.",
+   "line": 15,
+   "start": 42.201,
+   "end": 42.49
+  },
+  {
+   "text": "Another",
+   "line": 16,
+   "start": 42.881,
+   "end": 43.441
+  },
+  {
+   "text": "photo.",
+   "line": 16,
+   "start": 43.441,
+   "end": 43.85
+  },
+  {
+   "text": "This",
+   "line": 17,
+   "start": 44.161,
+   "end": 44.601
+  },
+  {
+   "text": "time,",
+   "line": 17,
+   "start": 44.601,
+   "end": 44.961
+  },
+  {
+   "text": "it",
+   "line": 17,
+   "start": 44.961,
+   "end": 45.201
+  },
+  {
+   "text": "showed",
+   "line": 17,
+   "start": 45.201,
+   "end": 45.601
+  },
+  {
+   "text": "me",
+   "line": 17,
+   "start": 45.601,
+   "end": 45.841
+  },
+  {
+   "text": "standing",
+   "line": 17,
+   "start": 45.841,
+   "end": 46.241
+  },
+  {
+   "text": "in",
+   "line": 17,
+   "start": 46.241,
+   "end": 46.441
+  },
+  {
+   "text": "front",
+   "line": 17,
+   "start": 46.441,
+   "end": 46.761
+  },
+  {
+   "text": "of",
+   "line": 17,
+   "start": 46.761,
+   "end": 46.921
+  },
+  {
+   "text": "my",
+   "line": 17,
+   "start": 46.921,
+   "end": 47.161
+  },
+  {
+   "text": "house.",
+   "line": 17,
+   "start": 47.161,
+   "end": 47.42
+  },
+  {
+   "text": "But",
+   "line": 18,
+   "start": 47.641,
+   "end": 47.921
+  },
+  {
+   "text": "I",
+   "line": 18,
+   "start": 47.921,
+   "end": 48.121
+  },
+  {
+   "text": "was",
+   "line": 18,
+   "start": 48.121,
+   "end": 48.321
+  },
+  {
+   "text": "alone",
+   "line": 18,
+   "start": 48.321,
+   "end": 48.881
+  },
+  {
+   "text": "on",
+   "line": 18,
+   "start": 48.881,
+   "end": 49.001
+  },
+  {
+   "text": "the",
+   "line": 18,
+   "start": 49.001,
+   "end": 49.201
+  },
+  {
+   "text": "street.",
+   "line": 18,
+   "start": 49.201,
+   "end": 49.44
+  },
+  {
+   "text": "And",
+   "line": 19,
+   "start": 49.801,
+   "end": 50.081
+  },
+  {
+   "text": "behind",
+   "line": 19,
+   "start": 50.081,
+   "end": 50.641
+  },
+  {
+   "text": "me,",
+   "line": 19,
+   "start": 50.641,
+   "end": 50.82
+  },
+  {
+   "text": "in",
+   "line": 19,
+   "start": 50.998,
+   "end": 51.158
+  },
+  {
+   "text": "my",
+   "line": 19,
+   "start": 51.158,
+   "end": 51.318
+  },
+  {
+   "text": "bedroom",
+   "line": 19,
+   "start": 51.318,
+   "end": 51.958
+  },
+  {
+   "text": "window...",
+   "line": 19,
+   "start": 51.958,
+   "end": 52.37
+  },
+  {
+   "text": "my",
+   "line": 20,
+   "start": 52.758,
+   "end": 53.078
+  },
+  {
+   "text": "grandmother",
+   "line": 20,
+   "start": 53.078,
+   "end": 53.878
+  },
+  {
+   "text": "was",
+   "line": 20,
+   "start": 53.878,
+   "end": 54.198
+  },
+  {
+   "text": "watching.",
+   "line": 20,
+   "start": 54.198,
+   "end": 54.54
+  },
+  {
+   "text": "My",
+   "line": 21,
+   "start": 55.078,
+   "end": 55.478
+  },
+  {
+   "text": "grandmother",
+   "line": 21,
+   "start": 55.478,
+   "end": 56.318
+  },
+  {
+   "text": "had",
+   "line": 21,
+   "start": 56.318,
+   "end": 56.518
+  },
+  {
+   "text": "been",
+   "line": 21,
+   "start": 56.518,
+   "end": 56.758
+  },
+  {
+   "text": "dead",
+   "line": 21,
+   "start": 56.758,
+   "end": 57.158
+  },
+  {
+   "text": "for",
+   "line": 21,
+   "start": 57.158,
+   "end": 57.31
+  },
+  {
+   "text": "three",
+   "line": 21,
+   "start": 57.438,
+   "end": 57.878
+  },
+  {
+   "text": "days.",
+   "line": 21,
+   "start": 57.878,
+   "end": 58.22
+  },
+  {
+   "text": "Then",
+   "line": 22,
+   "start": 58.718,
+   "end": 59.158
+  },
+  {
+   "text": "a",
+   "line": 22,
+   "start": 59.158,
+   "end": 59.398
+  },
+  {
+   "text": "final",
+   "line": 22,
+   "start": 59.398,
+   "end": 59.52
+  },
+  {
+   "text": "message",
+   "line": 22,
+   "start": 59.998,
+   "end": 60.518
+  },
+  {
+   "text": "arrived:",
+   "line": 22,
+   "start": 60.518,
+   "end": 60.83
+  },
+  {
+   "text": "\"I'm",
+   "line": 23,
+   "start": 61.238,
+   "end": 61.718
+  },
+  {
+   "text": "sorry,",
+   "line": 23,
+   "start": 61.718,
+   "end": 62.198
+  },
+  {
+   "text": "sweetheart.\"",
+   "line": 23,
+   "start": 62.198,
+   "end": 62.81
+  },
+  {
+   "text": "\"You",
+   "line": 24,
+   "start": 63.158,
+   "end": 63.438
+  },
+  {
+   "text": "shouldn't",
+   "line": 24,
+   "start": 63.438,
+   "end": 63.878
+  },
+  {
+   "text": "have",
+   "line": 24,
+   "start": 63.878,
+   "end": 64.038
+  },
+  {
+   "text": "left",
+   "line": 24,
+   "start": 64.038,
+   "end": 64.318
+  },
+  {
+   "text": "me",
+   "line": 24,
+   "start": 64.318,
+   "end": 64.518
+  },
+  {
+   "text": "alone",
+   "line": 24,
+   "start": 64.518,
+   "end": 64.998
+  },
+  {
+   "text": "in",
+   "line": 24,
+   "start": 64.998,
+   "end": 65.118
+  },
+  {
+   "text": "the",
+   "line": 24,
+   "start": 65.118,
+   "end": 65.318
+  },
+  {
+   "text": "house.\"",
+   "line": 24,
+   "start": 65.318,
+   "end": 65.58
+  },
+  {
+   "text": "Suddenly,",
+   "line": 25,
+   "start": 66.198,
+   "end": 66.918
+  },
+  {
+   "text": "my",
+   "line": 25,
+   "start": 66.918,
+   "end": 67.158
+  },
+  {
+   "text": "phone",
+   "line": 25,
+   "start": 67.158,
+   "end": 67.638
+  },
+  {
+   "text": "rang.",
+   "line": 25,
+   "start": 67.638,
+   "end": 67.89
+  },
+  {
+   "text": "It",
+   "line": 26,
+   "start": 68.099,
+   "end": 68.299
+  },
+  {
+   "text": "was",
+   "line": 26,
+   "start": 68.299,
+   "end": 68.499
+  },
+  {
+   "text": "my",
+   "line": 26,
+   "start": 68.499,
+   "end": 68.739
+  },
+  {
+   "text": "grandmother's",
+   "line": 26,
+   "start": 68.739,
+   "end": 69.539
+  },
+  {
+   "text": "number.",
+   "line": 26,
+   "start": 69.539,
+   "end": 69.83
+  },
+  {
+   "text": "I",
+   "line": 27,
+   "start": 70.179,
+   "end": 70.499
+  },
+  {
+   "text": "answered.",
+   "line": 27,
+   "start": 70.499,
+   "end": 70.92
+  },
+  {
+   "text": "And",
+   "line": 28,
+   "start": 71.139,
+   "end": 71.419
+  },
+  {
+   "text": "a",
+   "line": 28,
+   "start": 71.419,
+   "end": 71.699
+  },
+  {
+   "text": "voice",
+   "line": 28,
+   "start": 71.699,
+   "end": 72.099
+  },
+  {
+   "text": "whispered...",
+   "line": 28,
+   "start": 72.099,
+   "end": 72.58
+  },
+  {
+   "text": "\"Why",
+   "line": 29,
+   "start": 72.899,
+   "end": 73.179
+  },
+  {
+   "text": "did",
+   "line": 29,
+   "start": 73.179,
+   "end": 73.419
+  },
+  {
+   "text": "you",
+   "line": 29,
+   "start": 73.419,
+   "end": 73.699
+  },
+  {
+   "text": "bury",
+   "line": 29,
+   "start": 73.699,
+   "end": 74.099
+  },
+  {
+   "text": "me...",
+   "line": 29,
+   "start": 74.099,
+   "end": 74.219
+  },
+  {
+   "text": "if",
+   "line": 29,
+   "start": 74.499,
+   "end": 74.739
+  },
+  {
+   "text": "I'm",
+   "line": 29,
+   "start": 74.739,
+   "end": 75.139
+  },
+  {
+   "text": "still",
+   "line": 29,
+   "start": 75.139,
+   "end": 75.459
+  },
+  {
+   "text": "upstairs?\"",
+   "line": 29,
+   "start": 75.459,
+   "end": 76.05
+  }
+ ]
+}

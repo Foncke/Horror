@@ -123,3 +123,18 @@ in one scene and only the active one is drawn (`House.tsx`): his room, the upsta
 with the stairs. The owner's brief: dark ambient music with a heartbeat, a new image every 3–5 s, white captions with
 the important words in red, and a completely black screen after "WHO WAS IN MY ROOM?" (held 2.2 s while one hit rings out).
 Captions are hidden while Mom's messages are on the phone screen.
+
+## "Still Upstairs" (eighth video) is finished and rendered
+`projects/grandma/` (script tightened from the owner's draft, two ElevenLabs takes, join_voices.py, mix.py, guide.md
+with the owner's sound design), `src/videos/grandma/`, composition `StillUpstairs`. `npm run grandma:render` →
+`out/StillUpstairs.mp4` (72.3 s, 4,337 frames, 24.0 Mbps, 219 MB); uploaded as `renders/StillUpstairs.mp4`.
+Voices: "Jack - Deep Dark Horror Narrator" narrates; "Grandma Oxley" speaks only lines 23, 24 and 29. Both takes read
+the whole script and are joined like Under My Bed, with 0.3 s of silence added at each change of voice. Only her last
+line is processed in mix.py (phone line + light saturation + echo), as the owner's brief asked for a distorted whisper.
+Toy look of 3 A.M.: outfits `suit`, `mourner`/`mourner2`, `cop` (cap) and `grandma` (grey bun, round gold glasses),
+faces `grannySmile`/`grannyDead`, and her funeral portrait (`portraitTexture`). Sets in `Scenes.tsx`: funeral, house from
+the street (the front wall has real window holes so she can be seen in his bedroom window), and his bedroom (closet
+door ajar, the glint of her glasses inside). The photo shots (`isPhoto`) are frozen 3D scenes shown inside the message
+app: the canvas is scaled into the photo's rectangle and the app is drawn around it. In the street photo she is
+already in the window (a detail for rewatches); the window shot pinch-zooms into it. Backgrounds and fog are set on
+the scene (`Sky`), because `<color attach>` inside a group does nothing. Cut to black after her last word.

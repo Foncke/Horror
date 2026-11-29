@@ -29,6 +29,9 @@
     "sister:voice": "python3 projects/sister/join_voices.py",
     "sister:mix": "python3 projects/sister/mix.py",
     "sister:render": "remotion render UnderMyBed out/UnderMyBed.mp4",
+    "grandma:voice": "python3 projects/grandma/join_voices.py",
+    "grandma:mix": "python3 projects/grandma/mix.py",
+    "grandma:render": "remotion render StillUpstairs out/StillUpstairs.mp4",
     "stills": "node tools/stills.mjs"
   },
   "dependencies": {
