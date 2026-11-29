@@ -3,7 +3,7 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {Character} from '../../three/Character';
 import {Box, Spot, glow, std, woodTrim} from '../../three/Common';
-import {FaceKind, boardsTexture, brickTexture, canTexture, canvasTexture, cityTexture, damaskTexture, sleepPhotoTexture} from '../../three/textures';
+import {FaceKind, boardsTexture, brickTexture, canTexture, canvasTexture, cityTexture, damaskTexture, paintingTexture, sleepPhotoTexture} from '../../three/textures';
 import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
 import {BED, ORIGIN, SetId, ShotId, cue, isPhoto, shotStart, wallOpen} from './cues';
 
@@ -68,14 +68,15 @@ const Trims: React.FC<{len: number; h: number; position: V3; rotationY?: number}
 );
 
 /** A framed picture (local +z faces out). */
-const Frame: React.FC<{position: V3; rotationY?: number; w?: number; h?: number; art?: string; tilt?: number}> = ({position, rotationY = 0, w = 0.42, h = 0.32, art = '#5a6b74', tilt = 0}) => (
+const Frame: React.FC<{position: V3; rotationY?: number; w?: number; h?: number; art?: number; tilt?: number}> = ({position, rotationY = 0, w = 0.42, h = 0.32, art = 0, tilt = 0}) => (
   <group position={position} rotation={[0, rotationY, tilt]}>
-    <Box size={[w + 0.05, h + 0.05, 0.025]} material={std('#2c1f15', 0.5)} cast={false} />
-    <mesh position={[0, 0, 0.014]} material={std(art, 0.8)}>
-      <planeGeometry args={[w - 0.04, h - 0.04]} />
+    <Box size={[w + 0.05, h + 0.05, 0.025]} material={std('#3a2a1c', 0.45)} cast={false} />
+    <mesh position={[0, 0, 0.0135]} material={std('#e8e2d4', 0.8)}>
+      <planeGeometry args={[w - 0.01, h - 0.01]} />
     </mesh>
-    <mesh position={[0, -h * 0.12, 0.015]} material={std('#2b3a31', 0.9)}>
-      <planeGeometry args={[w - 0.04, h * 0.35]} />
+    <mesh position={[0, 0, 0.0145]}>
+      <planeGeometry args={[w - 0.07, h - 0.07]} />
+      <meshStandardMaterial map={paintingTexture(art)} roughness={0.7} />
     </mesh>
   </group>
 );
@@ -244,7 +245,7 @@ const HiddenRoom: React.FC<{t: number; shot: ShotId; taken: boolean}> = ({t, sho
             <circleGeometry args={[r, 24]} />
           </mesh>
         ))}
-        <mesh position={[0.05, 0.1, -0.35]} scale={[0.38, 0.07, 0.5]} rotation={[0, 0.2, 0]} material={std('#4b4a55', 1)}>
+        <mesh position={[0.08, 0.09, -0.4]} scale={[0.3, 0.05, 0.36]} rotation={[0, 0.35, 0]} material={std('#5b5a66', 1)}>
           <sphereGeometry args={[1, 24, 16]} />
         </mesh>
         <mesh position={[0, 0.09, 0.62]} scale={[0.26, 0.06, 0.14]} material={std('#9a9286', 1)}>
@@ -316,7 +317,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* police lights through the window */}
       {police && <Spot position={[2.4, 1.6, -0.3]} target={[-2.0, 1.4, 0.2]} angle={0.7} penumbra={0.9} intensity={lightsUp ? 2.2 : 9} color={'#' + policeCol.getHexString()} distance={9} decay={1.2} />}
       {/* the ceiling light, once the police are in */}
-      {lightsUp && <pointLight position={[0, 2.5, 0]} intensity={3.2} distance={7} decay={1.5} color="#ffd6a0" castShadow />}
+      {lightsUp && <pointLight position={[0, 2.5, 0]} intensity={2.4} distance={7} decay={1.5} color="#ffd6a0" castShadow />}
       {/* officers' flashlights, into the hole */}
       {beams && (
         <>
@@ -331,7 +332,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* the old photo's flash: hers, pointed at the hole */}
       {photo && <pointLight position={[-0.1, 1.6, 0.05]} intensity={0.7} distance={4} decay={1.6} color="#fff6e6" />}
       {photo && <Spot position={[-2.6, 1.4, 0.12]} target={[-0.45, 1.35, 0.08]} angle={0.3} penumbra={0.9} intensity={2.6} color="#fff3e0" distance={6} decay={1.4} />}
-      {['knockback', 'something'].includes(shot) && <Spot position={[-2.0, 2.2, 0.7]} target={[-1.62, 1.42, -0.45]} angle={0.4} penumbra={1} intensity={5} color="#9fb2e2" distance={4} decay={1.4} />}
+      {['knockback', 'something'].includes(shot) && <Spot position={[-1.9, 2.25, -1.7]} target={[-1.62, 1.4, -0.45]} angle={0.45} penumbra={1} intensity={6} color="#9fb2e2" distance={4} decay={1.4} />}
       {shot === 'mattress' && <Spot position={[-1.95, 1.65, 0.05]} target={[BED.mattress[0], 0.1, BED.mattress[2]]} angle={0.32} penumbra={0.7} intensity={6} color="#eef3ff" distance={4} decay={1.4} />}
       {['knocks', 'wall'].includes(shot) && <Spot position={[0.6, 2.4, 0.4]} target={[-2.1, 1.7, -0.3]} angle={0.55} penumbra={1} intensity={3.5} color="#9fb2e2" distance={5} decay={1.4} />}
       {/* close key on her face in the bed shots */}
@@ -361,7 +362,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         </mesh>
       </group>
       {/* ceiling fixture */}
-      <mesh position={[0, H - 0.08, 0]} material={lightsUp ? glow('#fff0d8', 1.6) : std('#e8e2d6', 0.4, 0, {transparent: true, opacity: 0.85})}>
+      <mesh position={[0, H - 0.08, 0]} material={lightsUp ? glow('#fff0d8', 0.7) : std('#e8e2d6', 0.4, 0, {transparent: true, opacity: 0.85})}>
         <sphereGeometry args={[0.16, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
       </mesh>
       {/* window with the city beyond, curtains, sill, radiator */}
@@ -447,13 +448,13 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
           </mesh>
         ))}
       </group>
-      <Frame position={[0.5, 1.75, -D / 2 + 0.02]} w={0.8} h={0.5} art="#6d7f8a" />
-      <Frame position={[1.65, 1.6, -D / 2 + 0.02]} w={0.3} h={0.4} art="#8a6d5a" />
+      <Frame position={[0.5, 1.75, -D / 2 + 0.02]} w={0.8} h={0.5} art={2} />
+      <Frame position={[1.65, 1.6, -D / 2 + 0.02]} w={0.3} h={0.4} art={1} />
       {/* the picture on the left wall that jumps when something knocks */}
       <group position={[BED.frame[0] + 0.012 + jolt * 0.015, BED.frame[1] + jolt * 0.012, BED.frame[2]]} rotation={[0, Math.PI / 2, jolt * 0.05]}>
-        <Frame position={[0, 0, 0]} w={0.36} h={0.46} art="#7a6a5a" tilt={0.03} />
+        <Frame position={[0, 0, 0]} w={0.36} h={0.46} art={0} tilt={0.03} />
       </group>
-      <Frame position={[-2.08, 1.55, -1.75]} rotationY={Math.PI / 2} w={0.3} h={0.3} art="#56677a" />
+      <Frame position={[-2.08, 1.55, -1.75]} rotationY={Math.PI / 2} w={0.3} h={0.3} art={3} />
 
       <HiddenRoom t={t} shot={shot} taken={t > cue.pickup + 1.2} />
       {/* the air vent near the ceiling, and for a moment, an eye behind its slats */}
@@ -481,11 +482,22 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* her: in bed, at the wall, on the phone, watching the police */}
       {inBed && (
         <group position={[BED.pillowHead[0], BED.pillowHead[1] - 1.48 * Math.cos(-Math.PI / 2 + 0.25), BED.pillowHead[2] - 1.48 * Math.sin(-Math.PI / 2 + 0.25)]} rotation={[-Math.PI / 2 + 0.25, 0, 0]}>
-          <Character outfit="tenant" face={face} faceHi headOnly shadows={false} />
+          <Character outfit="tenant" face={face} faceHi headOnly noLongHair shadows={false} />
+          {/* her hair, over the top of her head and down to the hairline above her brows */}
+          <mesh position={[0, 1.48, 0]} rotation={[0.12, 0, 0]} material={std('#553624', 0.85)}>
+            <sphereGeometry args={[0.218, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.355]} />
+          </mesh>
+        </group>
+      )}
+      {inBed && (
+        <group>
+          <mesh position={[BED.pillowHead[0], BED.pillowHead[1] - 0.11, BED.pillowHead[2] - 0.15]} rotation={[-0.25, 0, 0]} scale={[0.44, 0.06, 0.26]} material={std('#553624', 0.85)}>
+            <sphereGeometry args={[1, 32, 16]} />
+          </mesh>
         </group>
       )}
       {['knockback', 'something'].includes(shot) && (
-        <group position={[-1.55, 0, -0.45]} rotation={[0, -Math.PI / 2 + 0.25, 0]}>
+        <group position={[-1.66, 0, -0.45]} rotation={[0, -Math.PI / 2 + 0.12, 0]}>
           <Character outfit="tenant" face={shot === 'something' ? 'sisScared' : 'sisWhisper'} faceHi armR={-1.35 - 0.12 * herKnock} armL={-0.1} headPitch={0.05} breathe={t * 0.9} />
         </group>
       )}
@@ -562,7 +574,7 @@ const Living: React.FC<{t: number}> = ({t}) => (
   <group>
     <Sky color="#cfd8e2" fog="#cfd8e2" density={0.015} />
     <hemisphereLight args={['#f2efe8', '#6b5a48', 1.3]} />
-    <Spot position={[3.5, 3.2, -1.0]} target={[-0.5, 0, 0.5]} angle={0.7} penumbra={0.6} intensity={45} color="#fff1d6" distance={12} decay={1.1} shadow />
+    <Spot position={[3.5, 3.2, -1.0]} target={[0.6, 0, -1.2]} angle={0.55} penumbra={0.7} intensity={32} color="#fff1d6" distance={12} decay={1.1} shadow />
     <Floor w={6} d={6} />
     <Paper w={6} h={H} position={[0, H / 2, -3]} />
     <Trims len={6} h={H} position={[0, 0, -3]} />
@@ -651,9 +663,9 @@ const Hall: React.FC<{t: number}> = ({t}) => {
         <Box size={[0.66, 0.04, 0.12]} position={[0, -0.36, 0.04]} material={mats.trim()} />
       </group>
       {/* framed photos, a coat rack with coats, a console with keys, a swaying ceiling lamp (footsteps above) */}
-      <Frame position={[-0.68, 1.55, 0.4]} rotationY={Math.PI / 2} w={0.32} h={0.42} art="#6b5a4a" />
-      <Frame position={[-0.68, 1.6, -2.4]} rotationY={Math.PI / 2} w={0.4} h={0.3} art="#4f6070" />
-      <Frame position={[0.68, 1.5, -0.9]} rotationY={-Math.PI / 2} w={0.3} h={0.3} art="#7a6a5a" />
+      <Frame position={[-0.68, 1.55, 0.4]} rotationY={Math.PI / 2} w={0.32} h={0.42} art={1} />
+      <Frame position={[-0.68, 1.6, -2.4]} rotationY={Math.PI / 2} w={0.4} h={0.3} art={2} />
+      <Frame position={[0.68, 1.5, -0.9]} rotationY={-Math.PI / 2} w={0.3} h={0.3} art={3} />
       <group position={[0.5, 0, 2.6]}>
         <mesh position={[0, 0.9, 0]} material={woodTrim()}>
           <cylinderGeometry args={[0.02, 0.025, 1.8, 10]} />
@@ -689,7 +701,8 @@ const Kitchen: React.FC<{t: number}> = ({t}) => {
     <group>
       <Sky color="#020203" fog="#05060a" density={0.05} />
       <hemisphereLight args={['#2c3550', '#0b0908', 0.35]} />
-      <Spot position={[1.8, 2.0, 0.6]} target={[-0.5, 1.2, -1.3]} angle={0.7} penumbra={0.9} intensity={9} color="#7d90c8" distance={7} decay={1.3} shadow />
+      <Spot position={[1.8, 2.0, 0.6]} target={[-1.2, 1.6, -1.3]} angle={0.7} penumbra={0.9} intensity={16} color="#7d90c8" distance={7} decay={1.2} shadow />
+      <pointLight position={[-1.6, 1.9, -0.7]} intensity={0.9} distance={2} decay={1.8} color="#8a9cc8" />
       {/* the cold light of the open fridge? no: only the moon and the microwave clock */}
       <Floor w={4} d={4} />
       <Paper w={4} h={H} position={[0, H / 2, -1.5]} />
@@ -803,6 +816,7 @@ const Exterior: React.FC = () => {
       </mesh>
       {Array.from({length: floors}, (_, f) =>
         [-3, -1, 1.4, 3.2].map((x, i) => {
+          if (f === 0 && Math.abs(x) < 1.6) return null; // the entrance is here
           const top = f === floors - 1;
           const lit = top ? i === 2 : hash(f * 4 + i) > 0.7;
           return (
@@ -830,8 +844,16 @@ const Exterior: React.FC = () => {
         <cylinderGeometry args={[0.025, 0.025, 2.4, 8]} />
       </mesh>
       {/* entrance with a lit glass door, a street lamp, a parked car */}
-      <Box size={[1.6, 2.4, 0.1]} position={[0, 1.2, 0.03]} material={glow('#e8c890', 0.35)} />
-      <Box size={[1.9, 0.12, 0.6]} position={[0, 2.55, 0.3]} material={std('#2a2523', 0.8)} />
+      {/* entrance: a lit glass double door in a dark frame, a step, a canopy on brackets, a lamp */}
+      <Box size={[1.5, 2.3, 0.04]} position={[0, 1.15 + 0.15, 0.02]} material={glow('#e3c48e', 0.32)} />
+      {[-0.77, 0.77].map((x) => <Box key={x} size={[0.08, 2.4, 0.1]} position={[x, 1.2 + 0.15, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />)}
+      <Box size={[1.62, 0.08, 0.1]} position={[0, 2.42 + 0.15, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />
+      <Box size={[0.04, 2.3, 0.06]} position={[0, 1.15 + 0.15, 0.06]} material={std('#1b1c1f', 0.4, 0.4)} />
+      {[-0.1, 0.1].map((x) => <Box key={x} size={[0.02, 0.35, 0.03]} position={[x, 1.25, 0.1]} material={std('#b0a68e', 0.3, 0.8)} />)}
+      <Box size={[2.0, 0.15, 0.7]} position={[0, 0.075, 0.35]} material={std('#6a655e', 0.9)} />
+      <Box size={[2.1, 0.1, 0.8]} position={[0, 2.85, 0.42]} material={std('#2a2523', 0.8)} />
+      {[-0.95, 0.95].map((x) => <mesh key={x} position={[x, 2.7, 0.2]} rotation={[-0.8, 0, 0]} material={std('#1b1c1f', 0.5, 0.5)}><boxGeometry args={[0.04, 0.04, 0.5]} /></mesh>)}
+      <mesh position={[1.05, 2.1, 0.12]} material={glow('#ffd9a0', 1.6)}><sphereGeometry args={[0.07, 12, 10]} /></mesh>
       <mesh position={[4.5, 2.3, 6.5]} material={std('#2a2a2e', 0.5, 0.6)}>
         <cylinderGeometry args={[0.06, 0.08, 4.6, 12]} />
       </mesh>

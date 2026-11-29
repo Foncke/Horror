@@ -1183,3 +1183,96 @@ export const canTexture = (variant: number) =>
     ctx.textBaseline = 'middle';
     ctx.fillText(['BEANS', 'SOUP', 'CORN', 'PEAS'][variant % 4], w / 2, h / 2);
   });
+
+/** Small paintings for the picture frames: 0 landscape, 1 portrait, 2 seascape, 3 flowers. */
+export const paintingTexture = (variant: number) =>
+  canvasTexture(`walls-painting-${variant}`, 256, 320, (ctx, w, h) => {
+    const r = seeded(51 + variant * 13);
+    if (variant === 1) {
+      ctx.fillStyle = '#3d3a33';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#2a2018';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.95, w * 0.42, h * 0.32, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#d8c3a8';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.42, 58, 72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4a3122';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.32, 66, 52, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#222';
+      ctx.fillRect(w / 2 - 28, h * 0.42, 12, 6);
+      ctx.fillRect(w / 2 + 16, h * 0.42, 12, 6);
+      return;
+    }
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.6);
+    sky.addColorStop(0, variant === 2 ? '#7d93a8' : '#9aa8b0');
+    sky.addColorStop(1, variant === 2 ? '#c9b998' : '#d9cfb4');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    if (variant === 3) {
+      ctx.fillStyle = '#4a4036';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 14; i++) {
+        ctx.fillStyle = ['#a8323a', '#d9b44a', '#e6e0d0', '#8a3a6a'][i % 4];
+        ctx.beginPath();
+        ctx.arc(60 + r() * 140, 60 + r() * 150, 14 + r() * 14, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#6b5a48';
+      ctx.fillRect(80, 220, 96, 80);
+      return;
+    }
+    if (variant === 2) {
+      ctx.fillStyle = '#3d5a6e';
+      ctx.fillRect(0, h * 0.55, w, h * 0.45);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      for (let i = 0; i < 9; i++) {
+        ctx.beginPath();
+        const y = h * 0.6 + i * 14;
+        ctx.moveTo(0, y);
+        ctx.quadraticCurveTo(w / 2, y + (r() - 0.5) * 10, w, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#e6dcc6';
+      ctx.beginPath();
+      ctx.moveTo(150, h * 0.55);
+      ctx.lineTo(170, h * 0.32);
+      ctx.lineTo(190, h * 0.55);
+      ctx.fill();
+      return;
+    }
+    // landscape: hills, a path, trees
+    ctx.fillStyle = '#5d6b48';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.55);
+    ctx.quadraticCurveTo(w * 0.4, h * 0.42, w, h * 0.58);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.fill();
+    ctx.fillStyle = '#46553a';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.7);
+    ctx.quadraticCurveTo(w * 0.6, h * 0.6, w, h * 0.75);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.fill();
+    ctx.fillStyle = '#b8a77e';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.45, h);
+    ctx.quadraticCurveTo(w * 0.55, h * 0.75, w * 0.62, h * 0.62);
+    ctx.lineTo(w * 0.66, h * 0.62);
+    ctx.quadraticCurveTo(w * 0.62, h * 0.8, w * 0.6, h);
+    ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const x = 30 + r() * 200;
+      const y = h * (0.5 + r() * 0.15);
+      ctx.fillStyle = '#2f3b28';
+      ctx.beginPath();
+      ctx.ellipse(x, y, 14, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });

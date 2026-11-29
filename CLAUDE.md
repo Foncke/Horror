@@ -165,3 +165,6 @@ candles, bulb, mattress), moving-in day, hallway, kitchen (cupboards open by the
 The old photo is the 3D scene from inside the wall shown through an instant-photo frame (`PHOTO_RECT`), then it flips
 to "Oct 14, 2015". An eye shows behind the vent slats for 0.7 s on "walls". Police lights pulse smoothly (never hard
 red/blue toggles: the frame scan flags those), faint once the room light is on.
+The building's entrance is a glass double door (no windows beside it on the ground floor). Frames show real
+paintings (`paintingTexture`). Lying in bed she uses `noLongHair` (long hair would hang toward her feet) with her
+hair as a cap over her head and spread on the pillow. Knock shots are framed along the wall so her knuckles touch it.

@@ -103,9 +103,11 @@ type Props = Pose & {
   headOnly?: boolean;
   /** face texture at double resolution (extreme close-ups) */
   faceHi?: boolean;
+  /** leave the long hair off (lying down: it is drawn spread on the pillow instead) */
+  noLongHair?: boolean;
 };
 
-export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, ...pose}) => {
+export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, noLongHair = false, ...pose}) => {
   const o = OUTFIT[outfit];
   const walk = pose.walk ?? 0;
   const stride = pose.stride ?? (walk ? 0.45 : 0);
@@ -215,7 +217,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
             {HAIR[outfit] && (
               <mesh geometry={geo.capCrown} material={cloth(HAIR[outfit]!)} position={[0, 0.03, -0.035]} rotation={[GIRLY[outfit] ? -0.45 : -0.62, 0, 0]} scale={[1.03, 1.0, 1.05]} castShadow={cast} />
             )}
-            {GIRLY[outfit] && (
+            {GIRLY[outfit] && !noLongHair && (
               <group>
                 {/* long hair down the back, locks framing the face */}
                 <mesh geometry={geo.hairBack} material={cloth(HAIR[outfit]!)} position={[0, -0.13, -0.07]} scale={[1.1, 1, 0.62]} castShadow={cast} />

@@ -137,9 +137,9 @@ export const cameraAt = (t: number): Cam => {
     case 'knockback':
       // she stands at the wall and knocks: from behind her shoulder
       // from the side: her knuckles on the wallpaper
-      return m({pos: [-1.95, 1.55, 0.8], target: [-1.62, 1.38, -0.5], fov: 46}, {pos: [-1.95, 1.55, 0.65], target: [-1.62, 1.38, -0.5], fov: 43}, 0.002);
+      return m({pos: [-1.92, 1.5, -1.95], target: [-1.8, 1.3, -0.4], fov: 46}, {pos: [-1.92, 1.5, -1.8], target: [-1.8, 1.3, -0.4], fov: 43}, 0.002);
     case 'something':
-      return m({pos: [-1.96, 1.5, 0.45], target: [-1.6, 1.45, -0.45], fov: 40}, {pos: [-1.96, 1.5, 0.35], target: [-1.6, 1.45, -0.45], fov: 37}, 0.004);
+      return m({pos: [-1.93, 1.5, -1.6], target: [-1.65, 1.42, -0.42], fov: 40}, {pos: [-1.93, 1.5, -1.5], target: [-1.65, 1.42, -0.42], fov: 37}, 0.004);
     case 'police':
       // her on the phone in the dark, red and blue through the window
       return m({pos: add(BED.herHead, [-1.0, 0.05, -1.75]), target: add(BED.herHead, [0, -0.2, 0]), fov: 42}, {pos: add(BED.herHead, [-0.9, 0.05, -1.55]), target: add(BED.herHead, [0, -0.2, 0]), fov: 40}, 0.002);
@@ -150,7 +150,7 @@ export const cameraAt = (t: number): Cam => {
       return m({pos: [-2.25, 1.45, 0.45], target: [-3.28, 1.4, -0.35], fov: 52}, {pos: [-2.3, 1.42, 0.35], target: [-3.28, 1.35, 0.55], fov: 48}, 0.004, easeInOut);
     case 'mattress':
       // down through the hole onto the mattress, in a flashlight beam
-      return m({pos: [-1.9, 1.75, 0.05], target: add(BED.mattress, [0, 0.0, 0.1]), fov: 46}, {pos: [-1.95, 1.7, 0.0], target: add(BED.mattress, [0, 0.0, 0.0]), fov: 42}, 0.004);
+      return m({pos: [-1.9, 1.85, 0.05], target: add(BED.mattress, [0, 0.0, 0.1]), fov: 56}, {pos: [-1.95, 1.8, 0.0], target: add(BED.mattress, [0, 0.0, 0.0]), fov: 52}, 0.004);
     case 'silent':
       // from inside the wall: the two officers staring in, behind their own flashlights
       return m({pos: [-2.2, 1.45, -0.05], target: [-1.1, 1.5, 0.0], fov: 72}, {pos: [-2.2, 1.45, -0.05], target: [-1.1, 1.5, 0.0], fov: 64}, 0.002);
@@ -183,7 +183,7 @@ export const cameraAt = (t: number): Cam => {
       return m({pos: [0.1, 1.5, 3.4], target: [0, 1.3, -4.0], fov: 48}, {pos: [0.05, 1.48, 2.2], target: [0, 1.3, -4.0], fov: 40}, 0.002, easeInOut);
     // ---------------------------------------------------------------- kitchen
     case 'cupboards':
-      return m({pos: [0.9, 1.5, 1.6], target: [-0.3, 1.6, -1.15], fov: 44}, {pos: [0.75, 1.5, 1.35], target: [-0.3, 1.6, -1.15], fov: 40}, 0.002);
+      return m({pos: [0.3, 1.5, 1.6], target: [-1.3, 1.65, -1.15], fov: 44}, {pos: [0.2, 1.5, 1.35], target: [-1.35, 1.7, -1.15], fov: 40}, 0.002);
     // ---------------------------------------------------------------- the building at night, up to the top floor
     case 'topfloor':
       return m({pos: [3.0, 1.6, 16.0], target: [1.4, 4.0, 0], fov: 50}, {pos: [3.0, 1.6, 16.0], target: [1.4, 13.2, 0], fov: 42}, 0.002, easeInOut);
