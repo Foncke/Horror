@@ -162,6 +162,8 @@ const HouseWindow: React.FC<{position: V3; lit?: number; inside?: React.ReactNod
   </group>
 );
 
+/** Thicker posts either side of the garden gate and of the driveway opening. */
+const GATE_POSTS = [-1.75, -0.65, 2.3, 4.9];
 const WINDOWS: [number, number][] = [[1.8, 1.45], [-3.0, 1.45], [-2.0, 4.1], [1.6, 4.1]];
 const facadeGeo = (() => {
   const s = new THREE.Shape([new THREE.Vector2(-4, 0), new THREE.Vector2(4, 0), new THREE.Vector2(4, 5.4), new THREE.Vector2(-4, 5.4)]);
@@ -235,7 +237,7 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* police lights */}
       {police && (
         <>
-          <pointLight position={[3.6, 1.7, 3.6]} intensity={9} distance={9} decay={1.4} color={flashBlue ? '#2a5cff' : '#ff2020'} />
+          <pointLight position={[3.6, 1.7, 2.9]} intensity={9} distance={9} decay={1.4} color={flashBlue ? '#2a5cff' : '#ff2020'} />
           <pointLight position={[1.8, 1.5, -1.0]} intensity={2.2} distance={3} decay={1.8} color="#dfe6ff" />
         </>
       )}
@@ -309,13 +311,15 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       />
       {/* garden fence, street light, police car */}
       {/* picket fence with an open gateway where the garden path meets it (x -1.7 .. -0.7) */}
-      {[-8, -7, -6, -5, -4, -3, -2, -1.75, -0.65, 0, 1, 2, 3, 4, 5, 6, 7, 8].map((x) => (
-        <Box key={x} size={[x === -1.75 || x === -0.65 ? 0.11 : 0.07, x === -1.75 || x === -0.65 ? 1.05 : 0.9, x === -1.75 || x === -0.65 ? 0.11 : 0.07]} position={[x, x === -1.75 || x === -0.65 ? 0.525 : 0.45, 5.0]} material={std('#d8d4cc', 0.7)} />
+      {[-8, -7, -6, -5, -4, -3, -2, -1.75, -0.65, 0, 1, 2, 2.3, 4.9, 6, 7, 8].map((x) => (
+        <Box key={x} size={[GATE_POSTS.includes(x) ? 0.11 : 0.07, GATE_POSTS.includes(x) ? 1.05 : 0.9, GATE_POSTS.includes(x) ? 0.11 : 0.07]} position={[x, GATE_POSTS.includes(x) ? 0.525 : 0.45, 5.0]} material={std('#d8d4cc', 0.7)} />
       ))}
       <Box size={[6.25, 0.06, 0.05]} position={[-4.875, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
-      <Box size={[8.65, 0.06, 0.05]} position={[3.675, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[2.95, 0.06, 0.05]} position={[0.825, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[3.1, 0.06, 0.05]} position={[6.45, 0.75, 5.0]} material={std('#d8d4cc', 0.7)} />
       <Box size={[6.25, 0.06, 0.05]} position={[-4.875, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
-      <Box size={[8.65, 0.06, 0.05]} position={[3.675, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[2.95, 0.06, 0.05]} position={[0.825, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
+      <Box size={[3.1, 0.06, 0.05]} position={[6.45, 0.3, 5.0]} material={std('#d8d4cc', 0.7)} />
       <mesh position={[-4.4, 2.3, 6.4]} material={std('#2a2a2e', 0.5, 0.6)}>
         <cylinderGeometry args={[0.06, 0.08, 4.6, 12]} />
       </mesh>
@@ -323,7 +327,7 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         <sphereGeometry args={[0.14, 16, 12]} />
       </mesh>
       {police && (
-        <group position={[3.6, 0, 3.4]} rotation={[0, 0.05, 0]}>
+        <group position={[3.6, 0, 2.7]} rotation={[0, 0, 0]}>
           <Box size={[1.8, 0.7, 4.2]} position={[0, 0.6, 0]} material={std('#e8e6e1', 0.4, 0.2)} />
           <Box size={[1.6, 0.55, 2.0]} position={[0, 1.2, -0.2]} material={std('#15171c', 0.2, 0.3)} />
           <Box size={[1.82, 0.25, 1.6]} position={[0, 0.65, 0.4]} material={std('#121418', 0.4)} />

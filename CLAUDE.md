@@ -146,3 +146,7 @@ Line 2 is "Taken last night." (owner's choice, so the photo of him asleep makes 
 re-recorded take (`fix/jack_fix.mp3`, `FIX_LINES` in join_voices.py). The closet handle and lock sit on the door leaf.
 Hidden scare for replays: for 0.6 s on "alone" (`cue.ghostOn/ghostOff`) her ghost (`grandmaGhost`: black clothes,
 grey-white skin, dead eyes, head tilted) stands in the open gateway behind him, then vanishes.
+The fence also has an opening for the driveway, and the police car is parked inside it (never across the fence line).
+Closet breathing (`breath_cycle` in mix.py): a long hissing inhale with a thin rising wheeze, a catch, then a rattling
+exhale with irregular vocal fry, in a small closet reverb; from "I stood in my bedroom" until he runs, faint (-34 dB)
+to close (-26 dB), dipping under each word. Measure an effect's own level by rendering the mix with and without it.

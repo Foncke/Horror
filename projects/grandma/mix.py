@@ -106,19 +106,61 @@ def old_ring(d=1.6):
     return fade(norm(bandpass(bell * hammer, 300, 4000)), 0.01, 0.08)
 
 
-def breath_loop(start, end, rate=0.32):
-    """Slow breathing from the closet, getting louder."""
+def _formants(x, bands):
+    """Sum of band-passed copies of x: a rough vocal-tract shape for air moving through a mouth and throat."""
+    return sum(g * bandpass(x, lo, hi) for lo, hi, g in bands)
+
+
+def breath_cycle(d_in, d_out, rough=1.0):
+    """One slow, wet breath from something old in the dark: a long hissing inhale with a thin wheeze,
+    a short catch, then a rattling exhale through a dry throat."""
+    gap = 0.12
+    n_in, n_gap, n_out = int(d_in * SR), int(gap * SR), int(d_out * SR)
+    # inhale: air through teeth and nose, getting tighter, a faint wheezing whistle that rises
+    t = np.arange(n_in) / SR
+    air = _formants(rng.standard_normal(n_in), [(450, 1100, 0.55), (1600, 3400, 0.45), (4000, 7000, 0.12)])
+    f = 1650 + 260 * (t / d_in) ** 1.5
+    wheeze = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * lowpass(rng.standard_normal(n_in), 6) * 8).clip(0, 1)
+    env_in = np.sin(np.pi * 0.5 * t / d_in) ** 1.6 * (1 - np.exp(-(d_in - t) * 25))
+    inhale = norm(air) * env_in + 0.06 * rough * wheeze * env_in ** 2
+    # exhale: lower, breathier, with vocal fry rattling in the throat (irregular low pulses)
+    t = np.arange(n_out) / SR
+    air = _formants(rng.standard_normal(n_out), [(220, 700, 0.75), (800, 1900, 0.35), (2400, 4200, 0.12)])
+    fry = np.zeros(n_out)
+    k = int(0.15 * SR)
+    while k < n_out - 400:
+        p = np.exp(-np.arange(300) / 40.0) * (0.6 + 0.4 * rng.random())
+        fry[k:k + 300] += p
+        k += int(SR / (30 + 22 * rng.random()))  # 30-52 Hz, never steady
+    fry = bandpass(fry, 90, 1400)
+    env_out = (1 - np.exp(-t * 18)) * np.exp(-t / (d_out * 0.55))
+    exhale = (norm(air) * 0.8 + norm(fry) * 0.55 * rough) * env_out
+    x = np.concatenate([inhale, np.zeros(n_gap), exhale])
+    return fade(norm(x), 0.02, 0.15)
+
+
+def closet_room(x, mix=0.3):
+    """A small, close reverb: the inside of a closet full of clothes."""
+    ir_t = np.arange(int(0.35 * SR)) / SR
+    ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t * 14)
+    ir = lowpass(ir, 3500)
+    wet = np.convolve(x, ir)[: len(x)]
+    return (1 - mix) * x + mix * norm(wet, np.max(np.abs(x)))
+
+
+def breath_loop(start, end):
+    """Breathing from the closet: barely there when he walks in, louder and closer until he runs."""
     out = np.zeros(N)
     k = start
     i = 0
-    while k < end:
-        d = 1 / rate
-        t = t_axis(d * 0.9)
-        inhale = t < d * 0.4
-        x = bandpass(rng.standard_normal(len(t)), 300 if inhale.any() else 200, 2600)
-        shape = np.where(inhale, np.sin(np.pi * t / (d * 0.8)) ** 2, np.clip(np.sin(np.pi * (t - d * 0.4) / (d * 1.0)), 0, None) ** 1.5 * 0.8)
-        place(out, fade(norm(x * shape), 0.05, 0.1) * (0.35 + 0.65 * (k - start) / max(1e-6, end - start)), k)
-        k += d
+    while k < end - 1.0:
+        u = (k - start) / max(1e-6, end - start)
+        d_in = 1.5 + 0.25 * rng.random() - 0.3 * u  # it breathes a little faster as he gets closer
+        d_out = 2.0 + 0.3 * rng.random() - 0.4 * u
+        cyc = closet_room(breath_cycle(d_in, d_out, rough=0.6 + 0.6 * u), 0.35 - 0.2 * u)
+        gain = 0.18 + 0.82 * u ** 1.6
+        place(out, cyc * gain, k)
+        k += d_in + d_out + 0.12 + 0.35 + 0.3 * rng.random()
         i += 1
     return out
 
@@ -159,8 +201,11 @@ fx(sfx.hit(2.0, 70, 40), L(1) - 0.05, -14)  # a picture of me asleep
 fx(sfx.far(siren(2.4), 0.6), L(3) + 0.6, -20, -0.3)
 fx(pop(), L(8) - 0.12, -20)  # "You should check the closet."
 fx(sfx.creak(1.6), W(12, "slightly") - 0.3, -16, 0.3)
-breath = breath_loop(L(13) - 1.6, L(14) - 0.1)
-fx(breath, 0, -16, 0.35)
+# from the moment he stands in his bedroom until he runs: slow breathing in the closet, getting louder
+breath = breath_loop(L(9) - 0.3, L(14))
+# it sinks under each spoken word and fills the pauses between them
+breath *= 1 - 0.6 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+fx(breath, 0, -9, 0.3)
 fx(sfx.footsteps([0, 0.17, 0.34, 0.51, 0.68, 0.85, 1.02], 1.4), L(14) + 0.05, -12)
 for k in range(2):
     fx(vibrate(), W(15, "buzzed") + k * 0.55, -14, 0.2)
