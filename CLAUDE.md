@@ -168,3 +168,10 @@ red/blue toggles: the frame scan flags those), faint once the room light is on.
 The building's entrance is a glass double door (no windows beside it on the ground floor). Frames show real
 paintings (`paintingTexture`). Lying in bed she uses `noLongHair` (long hair would hang toward her feet) with her
 hair as a cap over her head and spread on the pillow. Knock shots are framed along the wall so her knuckles touch it.
+Owner's fixes (2026-11-30): the breach is three sledgehammer blows (`STRIKES` in cues.ts, matched by `sledge()` in
+mix.py): the hole area is a grid of plaster tiles knocked out blow by blow (`tiles`/`chunkAt`), cracks spread in three
+stages (`crackTexture`, mapped across every wall piece), dust is soft sprites (spheres looked like balloons). The photo the
+officer shows her (`heldPhotoTexture`, also the one picked off the wall) is her holding an instant camera to her eye, seen
+past the edge of the hole; no flash bloom (it swallowed her face), no fallen plaster in it. She stands still on moving day.
+The building (`Exterior`): recessed sash windows with lintels, stone base, cornice, fire escape, water tower, neighbours,
+her silhouette in her lit top-floor window. Anything on a facade must sit in front of the brick box's face (z > 0).

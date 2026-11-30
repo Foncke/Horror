@@ -142,6 +142,26 @@ def crowbar(n=4):
     return norm(out)
 
 
+def sledge(final=False):
+    """One sledgehammer blow into lath and plaster: a heavy thud, the crack, then bits falling (and on the
+    last blow the wall caving in)."""
+    d = 2.2 if final else 1.0
+    out = np.zeros(int(d * SR))
+    t = t_axis(0.5)
+    thud = lowpass(rng.standard_normal(len(t)), 600) * np.exp(-t * 18) + np.sin(2 * np.pi * (58 - 20 * t) * t) * np.exp(-t * 14) * 1.4
+    crack = highpass(rng.standard_normal(len(t)), 1800) * np.exp(-t * 45) * 0.6
+    place(out, norm(thud + crack), 0.0)
+    n = 22 if final else 8
+    for j in range(n):
+        tt = t_axis(0.09)
+        at = 0.06 + rng.random() * (1.5 if final else 0.6)
+        place(out, bandpass(rng.standard_normal(len(tt)), 600, 5000) * np.exp(-tt * 45) * (0.35 if final else 0.22), at)
+    if final:
+        tt = t_axis(1.6)
+        place(out, lowpass(rng.standard_normal(len(tt)), 1400) * np.exp(-tt * 3.5) * 0.45, 0.05)
+    return norm(out)
+
+
 def click():
     t = t_axis(0.06)
     return fade(norm(highpass(rng.standard_normal(len(t)), 2500) * np.exp(-t * 300)), 0.0005, 0.01)
@@ -181,7 +201,9 @@ fx(sfx.hit(2.4, 60, 32), back_knock + 0.05, -10)
 fx(sfx.far(sfx.riser(2.0), 0.7), L(11) - 0.2, -24)
 for at in (L(11) + 0.4, L(12) + 1.2, L(13) + 0.3):
     fx(radio(1.4), at, -21, 0.4)
-fx(crowbar(4), breach - 0.2, -9, -0.5)
+# three sledgehammer blows, matching the picture (STRIKES in cues.ts); the third breaks through
+for k, off in enumerate((0.35, 1.0, 1.65)):
+    fx(sledge(final=k == 2), max(0.0, L(12) - 0.12) + off, -6 if k == 2 else -8, -0.5)
 fx(click(), L(13) - 0.1, -18)
 # the photo, then the flip
 fx(sfx.hit(2.6, 64, 34), L(18) - 0.12, -11)

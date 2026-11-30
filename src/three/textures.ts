@@ -1276,3 +1276,153 @@ export const paintingTexture = (variant: number) =>
       ctx.fill();
     }
   });
+
+/**
+ * Cracks in plaster round a sledgehammer impact, in three cumulative stages (1 = first blow, 3 = broken through).
+ * The canvas covers CRACK_AREA (wall-local u along the wall, y up); transparent everywhere but the cracks.
+ */
+export const CRACK_AREA = {u0: -1.1, u1: 1.3, y0: 0.0, y1: 2.6, cu: 0.1, cy: 1.28};
+export const crackTexture = (stage: number) =>
+  canvasTexture(`walls-crack-${stage}`, 960, 1040, (ctx, w, h) => {
+    const A = CRACK_AREA;
+    const px = (u: number) => ((u - A.u0) / (A.u1 - A.u0)) * w;
+    const py = (y: number) => (1 - (y - A.y0) / (A.y1 - A.y0)) * h;
+    const ppm = w / (A.u1 - A.u0); // pixels per metre
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    // a crack: a jagged walk outward that forks; drawn dark with a pale lip on one side
+    const crack = (r: () => number, x: number, y: number, ang: number, len: number, width: number, depth: number) => {
+      const pts: [number, number][] = [[x, y]];
+      let a = ang;
+      let d = 0;
+      while (d < len) {
+        const step = (0.02 + r() * 0.035) * ppm;
+        a += (r() - 0.5) * 0.9;
+        a = ang + Math.max(-0.6, Math.min(0.6, a - ang));
+        x += Math.cos(a) * step;
+        y += Math.sin(a) * step;
+        d += step / ppm;
+        pts.push([x, y]);
+        if (depth > 0 && r() < 0.08) crack(r, x, y, a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6), (len - d) * (0.35 + r() * 0.3), width * 0.6, depth - 1);
+      }
+      for (const [col, off, lw] of [['rgba(255,250,238,0.55)', 1.5, 1.0], ['rgba(22,17,12,0.92)', 0, 1.0]] as [string, number, number][]) {
+        ctx.strokeStyle = col;
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineWidth = Math.max(0.8, width * (1 - i / pts.length) * lw);
+          ctx.beginPath();
+          ctx.moveTo(pts[i - 1][0] + off, pts[i - 1][1] + off);
+          ctx.lineTo(pts[i][0] + off, pts[i][1] + off);
+          ctx.stroke();
+        }
+      }
+    };
+    const cx = px(A.cu);
+    const cy = py(A.cy);
+    const lens = [0.38, 0.75, 1.15];
+    for (let s = 0; s < stage; s++) {
+      const r = seeded(77 + s * 13);
+      const n = [9, 8, 10][s];
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2 + r() * 0.5 + s * 0.3;
+        const start = s === 0 ? 0.02 : lens[s - 1] * (0.4 + r() * 0.4);
+        crack(r, cx + Math.cos(ang) * start * ppm, cy + Math.sin(ang) * start * ppm * 1.3, ang, lens[s] * (0.6 + r() * 0.5) - start * 0.5, 4.5 - s, 2);
+      }
+      // a crushed dent at the blow: grey dust and powdered plaster
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, (0.12 + s * 0.08) * ppm);
+      g.addColorStop(0, 'rgba(70,62,52,0.55)');
+      g.addColorStop(0.5, 'rgba(225,218,204,0.35)');
+      g.addColorStop(1, 'rgba(225,218,204,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, (0.12 + s * 0.08) * ppm, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+/** The instant photo the officer finds: her in her bedroom, camera up, flash firing, seen past the edge of the hole. */
+export const heldPhotoTexture = () =>
+  canvasTexture('walls-held-photo', 256, 300, (ctx, w, h) => {
+    const r = seeded(4242);
+    ctx.fillStyle = '#ece6d8';
+    ctx.fillRect(0, 0, w, h);
+    const pw = w - 24;
+    const ph = pw;
+    ctx.save();
+    ctx.translate(12, 12);
+    ctx.beginPath();
+    ctx.rect(0, 0, pw, ph);
+    ctx.clip();
+    // the dim bedroom
+    ctx.fillStyle = '#17140f';
+    ctx.fillRect(0, 0, pw, ph);
+    ctx.fillStyle = '#211c15';
+    ctx.fillRect(0, ph * 0.72, pw, ph * 0.28);
+    // the window with the city, top right
+    ctx.fillStyle = '#121a2c';
+    ctx.fillRect(pw * 0.62, ph * 0.12, pw * 0.3, ph * 0.38);
+    for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = r() > 0.5 ? 'rgba(255,214,140,0.85)' : 'rgba(200,214,255,0.6)';
+      ctx.fillRect(pw * 0.63 + r() * pw * 0.28, ph * 0.28 + r() * ph * 0.2, 1.6, 1.6);
+    }
+    ctx.strokeStyle = '#4a4236';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(pw * 0.62, ph * 0.12, pw * 0.3, ph * 0.38);
+    // the bed, bottom left
+    ctx.fillStyle = '#2c3550';
+    ctx.fillRect(-4, ph * 0.7, pw * 0.4, ph * 0.12);
+    // her: grey top, brown hair, the camera at her eye
+    const x = pw * 0.5;
+    const y = ph * 0.44;
+    ctx.fillStyle = '#8d8a84';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 72, 36, 58, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8d8a84';
+    ctx.lineWidth = 15;
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(x + s * 30, y + 38);
+      ctx.lineTo(x + s * 14, y + 8);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#4a2f1f';
+    ctx.beginPath();
+    ctx.ellipse(x, y - 6, 36, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(x - 36, y - 6, 72, 50);
+    ctx.fillStyle = '#d9cbb6';
+    ctx.beginPath();
+    ctx.arc(x, y + 2, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1d1d20';
+    ctx.fillRect(x - 22, y - 6, 44, 26);
+    ctx.fillStyle = '#060607';
+    ctx.beginPath();
+    ctx.arc(x - 2, y + 7, 9, 0, Math.PI * 2);
+    ctx.fill();
+    // the flash, blown out
+    const g = ctx.createRadialGradient(x + 12, y - 1, 0, x + 12, y - 1, 70);
+    g.addColorStop(0, 'rgba(255,255,250,1)');
+    g.addColorStop(0.12, 'rgba(255,250,230,0.9)');
+    g.addColorStop(0.4, 'rgba(255,230,180,0.25)');
+    g.addColorStop(1, 'rgba(255,230,180,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, pw, ph);
+    // the ragged edge of the hole, dark, down the left side
+    ctx.fillStyle = '#060504';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    for (let yy = 0; yy <= ph; yy += 8) ctx.lineTo(pw * 0.16 + (r() - 0.5) * 18, yy);
+    ctx.lineTo(0, ph);
+    ctx.fill();
+    // age: faded, warm
+    ctx.fillStyle = 'rgba(120,90,40,0.16)';
+    ctx.fillRect(0, 0, pw, ph);
+    const v = ctx.createRadialGradient(pw / 2, ph / 2, pw * 0.3, pw / 2, ph / 2, pw * 0.75);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, 'rgba(10,6,2,0.55)');
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, pw, ph);
+    ctx.restore();
+  });

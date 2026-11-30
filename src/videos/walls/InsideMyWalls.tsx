@@ -39,9 +39,23 @@ const Polaroid: React.FC<{t: number; start: number}> = ({t, start}) => {
       <div style={{position: 'absolute', left: r.x - 44, top: r.y - 44, width: r.w + 88, height: r.h + 278, boxShadow: '0 30px 90px rgba(0,0,0,0.85), inset 0 0 40px rgba(120,100,60,0.25)', opacity: p}} />
       {/* age: yellowing and a crease over the picture */}
       <div style={{position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, background: 'linear-gradient(135deg, rgba(255,220,140,0.10), rgba(90,60,20,0.18))', mixBlendMode: 'multiply'}} />
-      <div style={{position: 'absolute', left: r.x - 44, top: r.y + r.h * 0.62, width: r.w + 88, height: 3, background: 'rgba(255,255,255,0.22)', transform: 'rotate(-4deg)'}} />
+      <div style={{position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, background: 'rgba(52,44,30,0.22)', mixBlendMode: 'screen'}} />
+      <div style={{position: 'absolute', left: r.x, top: r.y, width: r.w, height: r.h, boxShadow: 'inset 0 0 70px 10px rgba(18,10,2,0.75), inset 0 0 8px 2px rgba(30,20,8,0.8)'}} />
+      {Array.from({length: 26}, (_, i) => {
+        const h = (k: number) => (Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
+        const a = Math.abs(h(1));
+        const b = Math.abs(h(2));
+        const c = Math.abs(h(3));
+        return i < 20 ? (
+          <div key={i} style={{position: 'absolute', left: r.x + a * r.w, top: r.y + b * r.h, width: 2 + c * 3, height: 2 + c * 3, borderRadius: '50%', background: i % 3 ? 'rgba(255,250,235,0.35)' : 'rgba(10,6,2,0.45)'}} />
+        ) : (
+          <div key={i} style={{position: 'absolute', left: r.x + a * r.w * 0.8, top: r.y + b * r.h, width: 40 + c * 90, height: 1, background: 'rgba(255,250,235,0.18)', transform: `rotate(${(a - 0.5) * 70}deg)`}} />
+        );
+      })}
       {/* fingers holding it */}
-      <div style={{position: 'absolute', left: r.x + r.w - 10, top: r.y + r.h + 40, width: 120, height: 150, borderRadius: 60, background: '#d9cbb8', boxShadow: 'inset -14px -10px 30px rgba(0,0,0,0.35)', opacity: p}} />
+      <div style={{position: 'absolute', left: r.x + r.w - 30, top: r.y + r.h + 60, width: 96, height: 210, borderRadius: '48px 48px 30px 30px', background: 'linear-gradient(90deg, #b99c84, #d6bfa8 45%, #a98c74)', transform: 'rotate(-28deg)', transformOrigin: '50% 100%', boxShadow: '0 12px 30px rgba(0,0,0,0.6), inset -10px -6px 20px rgba(0,0,0,0.3)', opacity: p}}>
+        <div style={{position: 'absolute', left: 18, top: 12, width: 60, height: 70, borderRadius: '30px 30px 14px 14px', background: 'linear-gradient(180deg, #ecd9cb, #d8bfae)', boxShadow: 'inset 0 -4px 6px rgba(120,80,60,0.35)'}} />
+      </div>
     </AbsoluteFill>
   );
 };
@@ -113,7 +127,7 @@ export const InsideMyWalls: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {fontsReady && !black && shot.id !== 'date' && (
-        <div style={{position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, overflow: 'hidden', filter: photo ? 'blur(1.1px) contrast(0.92) saturate(0.82)' : undefined}}>
           <div style={{position: 'absolute', left: inner.left, top: inner.top, width, height, transform: `scale(${s})`, transformOrigin: '0 0'}}>
             <ThreeCanvas width={width} height={height} shadows dpr={1} gl={{antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance'}} camera={{fov: 40, near: 0.02, far: 120}}>
               <CameraRig cam={cam} />

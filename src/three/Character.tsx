@@ -12,6 +12,7 @@ export type Pose = {
   armL?: number; // shoulder pitch, - raises forward
   armR?: number;
   armROut?: number;
+  armLOut?: number; // left arm swung in (-) or out (+); 0 = as before
   armLength?: number; // 1 = normal; the mimic's arms hang past its knees
   walk?: number; // walk cycle phase in radians (0 = standing)
   stride?: number;
@@ -180,7 +181,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
           {/* arms */}
           {!headOnly && [-1, 1].map((s) => {
             const base = s === -1 ? (pose.armL ?? 0) : (pose.armR ?? 0);
-            const out = s === 1 ? (pose.armROut ?? 0) : 0;
+            const out = s === 1 ? (pose.armROut ?? 0) : (pose.armLOut ?? 0);
             return (
               <group key={s} position={[s * 0.25, 0.6, 0]} rotation={[base - s * swing * 0.8, 0, s * (0.1 + out)]} scale={[1, pose.armLength ?? 1, 1]}>
                 <mesh geometry={geo.limb} material={cloth(o.arm)} position={[0, -0.25, 0]} castShadow={cast} />

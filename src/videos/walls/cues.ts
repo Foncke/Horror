@@ -9,6 +9,9 @@ const LE = (i: number) => c.line(i).end;
 const W = (li: number, w: string, nth = 0) => c.word(li, w, nth).start;
 const LEAD = 0.12;
 
+/** The three sledgehammer blows on the wall (from the start of the 'breach' shot); the third breaks through. */
+export const STRIKES = [0.35, 1.0, 1.65].map((k) => Math.max(0, L(12) - LEAD) + k);
+
 /** Named moments, all taken from the voiceover. */
 export const cue = {
   knock1: LE(7) + 0.25, // three knocks from inside the wall
@@ -16,7 +19,7 @@ export const cue = {
   herKnock: W(8, 'knocked'),
   backKnock: W(10, 'knocked'),
   sirens: L(11),
-  breach: L(12) + 0.4,
+  breach: STRIKES[2], // the wall is broken open on the third blow
   ventEye: W(1, 'walls') - 0.1, // an eye behind the vent, for 0.7 s
   silent: W(15, 'silent'),
   pickup: W(16, 'picked'),
@@ -72,6 +75,10 @@ export const shotStart = (id: ShotId) => shots.find((s) => s.id === id)!.start;
 
 /** From the moment the police break in, the wall has a hole in it. */
 export const wallOpen = (t: number) => t >= cue.breach;
+/** How many blows have landed by time t (0..3). */
+export const blows = (t: number) => STRIKES.filter((s) => t >= s).length;
+/** Shake after each blow, decaying fast (0..1). */
+export const blowShake = (t: number) => STRIKES.reduce((a, s) => a + (t >= s && t < s + 0.3 ? (1 - (t - s) / 0.3) ** 2 : 0), 0);
 /** The old photo (taken from inside the wall): the bedroom with the wall open, her pointing a camera at it. */
 export const isPhoto = (id: ShotId) => id === 'photo' || id === 'photoZoom';
 
@@ -115,7 +122,7 @@ const move = (set: SetId, from: Cam, to: Cam, u: number, t: number, amp = 0.004,
 };
 
 /** The old photo's viewpoint: from inside the hidden room, through the hole, at her. */
-export const PHOTO: Cam = {pos: [-2.75, 1.32, 0.12], target: [0.0, 1.3, 0.05], fov: 52};
+export const PHOTO: Cam = {pos: [-2.5, 1.42, -0.5], target: [-0.45, 1.36, -0.27], fov: 56, roll: 0.05};
 
 export const cameraAt = (t: number): Cam => {
   const s = shotAt(t);
@@ -143,8 +150,12 @@ export const cameraAt = (t: number): Cam => {
     case 'police':
       // her on the phone in the dark, red and blue through the window
       return m({pos: add(BED.herHead, [-1.0, 0.05, -1.75]), target: add(BED.herHead, [0, -0.2, 0]), fov: 42}, {pos: add(BED.herHead, [-0.9, 0.05, -1.55]), target: add(BED.herHead, [0, -0.2, 0]), fov: 40}, 0.002);
-    case 'breach':
-      return m({pos: [1.0, 1.7, -1.0], target: [-1.9, 1.1, 0.25], fov: 50}, {pos: [0.8, 1.65, -0.85], target: [-1.95, 1.1, 0.25], fov: 46}, 0.004);
+    case 'breach': {
+      // from the side: the officer swings, the wall cracks and caves in
+      const c = m({pos: [-1.5, 1.5, -2.15], target: [-1.68, 1.22, -0.1], fov: 60}, {pos: [-1.55, 1.48, -2.0], target: [-1.72, 1.2, -0.1], fov: 56}, 0.004);
+      const k = blowShake(t) * 0.012;
+      return {...c, pos: add(c.pos, [Math.sin(t * 71) * k, Math.sin(t * 53) * k, 0]), roll: (c.roll ?? 0) + Math.sin(t * 61) * k * 0.6};
+    }
     case 'room':
       // the flashlight goes in: along the photos pinned to the back wall
       return m({pos: [-2.25, 1.45, 0.45], target: [-3.28, 1.4, -0.35], fov: 52}, {pos: [-2.3, 1.42, 0.35], target: [-3.28, 1.35, 0.55], fov: 48}, 0.004, easeInOut);
@@ -160,10 +171,10 @@ export const cameraAt = (t: number): Cam => {
       // over her shoulder: the officer at the hole turns to her with the photo
       return m({pos: [-0.4, 1.4, -1.0], target: [-1.45, 1.48, 0.05], fov: 40}, {pos: [-0.47, 1.4, -0.9], target: [-1.45, 1.48, 0.05], fov: 37}, 0.002);
     case 'photo':
-      return {...PHOTO, pos: at('bed', PHOTO.pos), target: at('bed', PHOTO.target), near: 0.02, far: 60};
+      return {...PHOTO, pos: at('bed', PHOTO.pos), target: at('bed', PHOTO.target), near: 0.01, far: 60};
     case 'photoZoom': {
       const e = easeInOut(clamp((t - s.start - 0.2) / 2.2));
-      return {pos: at('bed', PHOTO.pos), target: at('bed', mix3(PHOTO.target, [-0.45, 1.45, 0.08], e)), fov: lerp(52, 22, e), near: 0.02, far: 60};
+      return {pos: at('bed', PHOTO.pos), target: at('bed', mix3(PHOTO.target, [-0.42, 1.44, -0.3], e)), fov: lerp(56, 22, e), roll: PHOTO.roll, near: 0.01, far: 60};
     }
     case 'never':
       return m({pos: add(BED.herHead, [-1.3, 0.0, -0.65]), target: add(BED.herHead, [0, -0.12, 0]), fov: 40}, {pos: add(BED.herHead, [-1.1, 0.0, -0.55]), target: add(BED.herHead, [0, -0.1, 0]), fov: 38}, 0.0015);

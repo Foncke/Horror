@@ -3,9 +3,9 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {Character} from '../../three/Character';
 import {Box, Spot, glow, std, woodTrim} from '../../three/Common';
-import {FaceKind, boardsTexture, brickTexture, canTexture, canvasTexture, cityTexture, damaskTexture, paintingTexture, sleepPhotoTexture} from '../../three/textures';
+import {CRACK_AREA, FaceKind, boardsTexture, brickTexture, canTexture, canvasTexture, cityTexture, crackTexture, damaskTexture, heldPhotoTexture, paintingTexture, sleepPhotoTexture} from '../../three/textures';
 import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
-import {BED, ORIGIN, SetId, ShotId, cue, isPhoto, shotStart, wallOpen} from './cues';
+import {BED, ORIGIN, STRIKES, SetId, ShotId, blows, cue, isPhoto, shotStart, wallOpen} from './cues';
 
 type V3 = [number, number, number];
 
@@ -28,16 +28,21 @@ const mats = {
   ceiling: () => std('#cfc9bd', 1),
   stud: () => std('#8a6b48', 0.9),
   rough: () => std('#5e5446', 1),
+  edge: () => std('#a39a88', 1),
 };
 
 /** A plane of wallpaper on a wall (local +z faces into the room). */
-const Paper: React.FC<{w: number; h: number; position: V3; rotationY?: number}> = ({w, h, position, rotationY = 0}) => {
+const Paper: React.FC<{w: number; h: number; position: V3; rotationY?: number; origin?: [number, number]}> = ({w, h, position, rotationY = 0, origin}) => {
+  const ou = origin?.[0];
+  const ov = origin?.[1];
   const m = useMemo(() => {
     const tex = damaskTexture().clone();
     tex.needsUpdate = true;
     tex.repeat.set(w / 1.4, h / 1.9);
+    // where the pattern starts, in wall coordinates, so the pieces of a broken wall line up
+    if (ou !== undefined && ov !== undefined) tex.offset.set(ou / 1.4, ov / 1.9);
     return std('#ffffff', 0.92, 0, {map: tex});
-  }, [w, h]);
+  }, [w, h, ou, ov]);
   return (
     <mesh position={position} rotation={[0, rotationY, 0]} material={m} receiveShadow>
       <planeGeometry args={[w, h]} />
@@ -105,25 +110,182 @@ const Lamp: React.FC<{position: V3; on?: number}> = ({position, on = 0}) => (
   </group>
 );
 
+/** A soft, ragged puff of plaster dust. */
+const puffTex = () =>
+  canvasTexture('walls-puff', 128, 128, (ctx, w, h) => {
+    for (let i = 0; i < 7; i++) {
+      const x = w / 2 + Math.cos(i * 2.4) * w * 0.12;
+      const y = h / 2 + Math.sin(i * 2.4) * h * 0.12;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, w * 0.32);
+      g.addColorStop(0, 'rgba(255,255,255,0.32)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+  });
+
+/** A soft white burst for a camera flash. */
+const flashTex = () =>
+  canvasTexture('walls-flash', 256, 256, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.08, 'rgba(255,252,240,0.95)');
+    g.addColorStop(0.25, 'rgba(255,240,210,0.35)');
+    g.addColorStop(1, 'rgba(255,230,190,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // a thin horizontal streak, as old lenses make
+    const s = ctx.createLinearGradient(0, 0, w, 0);
+    s.addColorStop(0, 'rgba(255,245,220,0)');
+    s.addColorStop(0.5, 'rgba(255,245,220,0.5)');
+    s.addColorStop(1, 'rgba(255,245,220,0)');
+    ctx.fillStyle = s;
+    ctx.fillRect(0, h / 2 - 2, w, 4);
+  });
+
 // ================================================================== bedroom + the room inside the wall
 const W = 4.2; // x -2.1 .. 2.1
 const D = 4.6; // z -2.3 .. 2.3
 const H = 2.7;
 const HOLE = {z0: -0.32, z1: 0.52, y0: 0.22, y1: 1.98};
 
-/** The left wall, either whole or with the hole the police broke (wall faces +x into the room). */
-const LeftWall: React.FC<{open: boolean}> = ({open}) => {
+/** Cracks over one rectangle of the left wall (u along the wall, y up), cut from the one big crack picture. */
+const crackMats = new Map<string, THREE.Material>();
+const crackMat = (stage: number, u0: number, u1: number, y0: number, y1: number) => {
+  const key = `${stage}:${u0.toFixed(3)}:${u1.toFixed(3)}:${y0.toFixed(3)}:${y1.toFixed(3)}`;
+  let m = crackMats.get(key);
+  if (!m) {
+    const A = CRACK_AREA;
+    const tex = crackTexture(stage).clone();
+    tex.needsUpdate = true;
+    tex.repeat.set((u1 - u0) / (A.u1 - A.u0), (y1 - y0) / (A.y1 - A.y0));
+    tex.offset.set((u0 - A.u0) / (A.u1 - A.u0), (y0 - A.y0) / (A.y1 - A.y0));
+    m = new THREE.MeshStandardMaterial({map: tex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1});
+    crackMats.set(key, m);
+  }
+  return m;
+};
+
+/** One papered rectangle of the left wall (u along the wall = -z, facing +x), with its share of the cracks. */
+const WallRect: React.FC<{u0: number; u1: number; y0: number; y1: number; crack: number}> = ({u0, u1, y0, y1, crack}) => {
   const x = -W / 2;
-  if (!open)
+  const A = CRACK_AREA;
+  const overlaps = crack > 0 && u1 > A.u0 && u0 < A.u1 && y1 > A.y0 && y0 < A.y1;
+  return (
+    <>
+      <Paper w={u1 - u0} h={y1 - y0} position={[x, (y0 + y1) / 2, -(u0 + u1) / 2]} rotationY={Math.PI / 2} origin={[u0, y0]} />
+      {overlaps && (
+        <mesh position={[x + 0.002, (y0 + y1) / 2, -(u0 + u1) / 2]} rotation={[0, Math.PI / 2, 0]} material={crackMat(crack, u0, u1, y0, y1)}>
+          <planeGeometry args={[u1 - u0, y1 - y0]} />
+        </mesh>
+      )}
+    </>
+  );
+};
+
+// the hole area is split into tiles of plaster that the blows knock out
+const TILE_COLS = 4;
+const TILE_ROWS = 8;
+const tiles = Array.from({length: TILE_COLS * TILE_ROWS}, (_, i) => {
+  const c = i % TILE_COLS;
+  const r = Math.floor(i / TILE_COLS);
+  const tw = (HOLE.z1 - HOLE.z0) / TILE_COLS;
+  const th = (HOLE.y1 - HOLE.y0) / TILE_ROWS;
+  const u0 = HOLE.z0 + c * tw;
+  const y0 = HOLE.y0 + r * th;
+  const uc = u0 + tw / 2;
+  const yc = y0 + th / 2;
+  // which blow knocks it out: the nearest to the impact go first
+  const dn = Math.hypot((uc - CRACK_AREA.cu) / ((HOLE.z1 - HOLE.z0) / 2), (yc - CRACK_AREA.cy) / ((HOLE.y1 - HOLE.y0) / 2));
+  const blow = dn < 0.34 ? 0 : dn < 0.78 ? 1 : 2;
+  return {u0, u1: u0 + tw, y0, y1: y0 + th, uc, yc, tw, th, at: STRIKES[blow] + hash(i * 1.7) * 0.05};
+});
+
+/** Where a knocked-out piece of plaster is, `age` seconds after the blow (it falls, then lies on the floor). */
+const chunkAt = (i: number, age: number, uc: number, yc: number) => {
+  const r1 = hash(i * 3.1);
+  const r2 = hash(i * 5.7);
+  const r3 = hash(i * 7.3);
+  const out = r1 < 0.3; // most fall into the cavity, some into the bedroom
+  const vx = out ? 0.3 + r2 * 0.3 : -(0.12 + r2 * 0.22);
+  const vy = out ? 0.3 + r3 * 0.4 : 0.05 + r3 * 0.2;
+  const vz = (r3 - 0.5) * 0.5;
+  const restY = 0.045;
+  const land = (vy + Math.sqrt(vy * vy + 2 * 4.9 * (yc - restY))) / 9.8;
+  const a = Math.min(age, land);
+  const x = -W / 2 - 0.06 + vx * a;
+  return {
+    pos: [Math.max(-2.33, x), Math.max(restY, yc + vy * a - 4.9 * a * a), -(uc) + vz * a] as V3,
+    rot: [(r2 - 0.5) * 9 * a + (age >= land ? 0 : 0), (r3 - 0.5) * 6 * a, (r1 - 0.5) * 8 * a] as V3,
+    landed: age >= land,
+    out,
+  };
+};
+
+/** The ragged edge of the broken hole: plaster shards, broken lath, a few flaps of torn wallpaper. */
+const RaggedEdge: React.FC = () => {
+  const x = -W / 2;
+  const plaster = useMemo(() => [std('#d9d2c4', 0.95), std('#cdc5b5', 1), std('#e2dccf', 0.9)], []);
+  const lath = useMemo(() => std('#7a5e40', 0.95), []);
+  const paperBack = useMemo(() => std('#cfc6b2', 0.95, 0, {side: THREE.DoubleSide}), []);
+  const shards: {p: V3; s: V3; r: number}[] = [];
+  const laths: {p: V3; l: number}[] = [];
+  // left and right edges (u = z0 / z1), top and bottom (y = y1 / y0)
+  for (let i = 0; i < 16; i++) {
+    const y = lerp(HOLE.y0 + 0.04, HOLE.y1 - 0.04, (i + hash(i * 2.3) * 0.6) / 16);
+    for (const side of [0, 1]) {
+      const u = side === 0 ? HOLE.z0 : HOLE.z1;
+      const into = (side === 0 ? 1 : -1) * (0.015 + hash(i * 4.1 + side) * 0.05);
+      shards.push({p: [x - 0.05, y, -(u + into / 2)], s: [0.1 - hash(i + side) * 0.05, 0.05 + hash(i * 3 + side) * 0.08, Math.abs(into) + 0.03], r: (hash(i * 6 + side) - 0.5) * 1.2});
+      if (i % 2 === 0) {
+        const l = 0.03 + hash(i * 9.1 + side) * 0.11;
+        laths.push({p: [x - 0.105, y + 0.02, -(u + (side === 0 ? 1 : -1) * l / 2)], l});
+      }
+    }
+  }
+  for (let i = 0; i < 7; i++) {
+    const u = lerp(HOLE.z0 + 0.06, HOLE.z1 - 0.06, (i + 0.5) / 7);
+    for (const side of [0, 1]) {
+      const y = side === 0 ? HOLE.y0 : HOLE.y1;
+      const into = (side === 0 ? 1 : -1) * (0.015 + hash(i * 5.3 + side * 7) * 0.05);
+      shards.push({p: [x - 0.05, y + into / 2, -u], s: [0.1 - hash(i * 2 + side) * 0.05, Math.abs(into) + 0.03, 0.06 + hash(i * 8 + side) * 0.08], r: (hash(i * 4 + side) - 0.5) * 1.0});
+    }
+  }
+  return (
+    <group>
+      {shards.map((sh, i) => (
+        <mesh key={`sh${i}`} position={sh.p} rotation={[sh.r, 0, 0]} material={plaster[i % 3]} castShadow receiveShadow>
+          <boxGeometry args={sh.s} />
+        </mesh>
+      ))}
+      {laths.map((l, i) => (
+        <Box key={`la${i}`} size={[0.012, 0.03, l.l]} position={l.p} rotation={[0, 0, (hash(i * 3.3) - 0.5) * 0.2]} material={lath} />
+      ))}
+      {/* torn wallpaper curling away from the edge */}
+      {[[HOLE.z0, 1.55, 1], [HOLE.z1, 0.75, -1], [HOLE.z1, 1.7, -1], [HOLE.z0, 0.5, 1]].map(([u, y, d], i) => (
+        <mesh key={`tp${i}`} position={[x + 0.03, y, -(u + d * 0.03)]} rotation={[0, Math.PI / 2 + d * 0.9, (hash(i) - 0.5) * 0.5]} material={paperBack}>
+          <planeGeometry args={[0.07, 0.11]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** The left wall (faces +x into the room). Whole until the first blow; then cracked, holed, and broken open. */
+const LeftWall: React.FC<{t: number; photo: boolean; shot: ShotId}> = ({t, photo, shot}) => {
+  const x = -W / 2;
+  const n = photo ? 3 : blows(t);
+  const open = photo || wallOpen(t);
+  if (n === 0)
     return (
       <>
-        <Paper w={D} h={H} position={[x, H / 2, 0]} rotationY={Math.PI / 2} />
+        <WallRect u0={-D / 2} u1={D / 2} y0={0} y1={H} crack={0} />
         <Trims len={D} h={H} position={[x, 0, 0]} rotationY={Math.PI / 2} />
       </>
     );
-  // the wall around the hole, in four pieces (z runs along the wall)
+  // the wall round the hole, in four pieces
   const pieces: [number, number, number, number][] = [
-    [-D / 2, HOLE.z0, 0, H], // z0..z1, y0..y1 (left part)
+    [-D / 2, HOLE.z0, 0, H],
     [HOLE.z1, D / 2, 0, H],
     [HOLE.z0, HOLE.z1, 0, HOLE.y0],
     [HOLE.z0, HOLE.z1, HOLE.y1, H],
@@ -131,29 +293,139 @@ const LeftWall: React.FC<{open: boolean}> = ({open}) => {
   return (
     <>
       {pieces.map(([a, b, y0, y1], i) => (
-        <Paper key={i} w={b - a} h={y1 - y0} position={[x, (y0 + y1) / 2, -(a + b) / 2]} rotationY={Math.PI / 2} />
+        <WallRect key={i} u0={a} u1={b} y0={y0} y1={y1} crack={n} />
       ))}
       <Trims len={D / 2 + HOLE.z0} h={H} position={[x, 0, -(-D / 2 + HOLE.z0) / 2]} rotationY={Math.PI / 2} />
       <Trims len={D / 2 - HOLE.z1} h={H} position={[x, 0, -(HOLE.z1 + D / 2) / 2]} rotationY={Math.PI / 2} />
-      {/* the thickness of the broken wall: plaster and lath round the edge of the hole, with ragged chunks */}
-      {[
-        [0.13, HOLE.y1 - HOLE.y0, 0.04, -HOLE.z0 + 0.02, (HOLE.y0 + HOLE.y1) / 2],
-        [0.13, HOLE.y1 - HOLE.y0, 0.04, -HOLE.z1 - 0.02, (HOLE.y0 + HOLE.y1) / 2],
-      ].map(([bx, by, bz, z, y], i) => (
-        <Box key={i} size={[bx, by, bz]} position={[x - 0.06, y, z]} material={mats.plaster()} />
-      ))}
-      <Box size={[0.13, 0.04, HOLE.z1 - HOLE.z0 + 0.08]} position={[x - 0.06, HOLE.y1 + 0.02, -(HOLE.z0 + HOLE.z1) / 2]} material={mats.plaster()} />
-      <Box size={[0.13, 0.04, HOLE.z1 - HOLE.z0 + 0.08]} position={[x - 0.06, HOLE.y0 - 0.02, -(HOLE.z0 + HOLE.z1) / 2]} material={mats.plaster()} />
-      {/* plaster rubble and dust on the floor below the hole */}
-      {Array.from({length: 16}, (_, i) => (
-        <mesh key={`r${i}`} position={[x + 0.12 + hash(i * 1.3) * 0.5, 0.02, -lerp(HOLE.z0 - 0.15, HOLE.z1 + 0.15, hash(i * 2.9))]} rotation={[hash(i) * 3, hash(i * 4) * 3, hash(i * 6) * 3]} material={mats.plaster()}>
-          <boxGeometry args={[0.04 + hash(i * 8) * 0.07, 0.025, 0.04 + hash(i * 9) * 0.06]} />
-        </mesh>
-      ))}
-      <mesh position={[x + 0.4, 0.004, -(HOLE.z0 + HOLE.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} material={std('#d9d2c4', 1, 0, {transparent: true, opacity: 0.35, depthWrite: false})}>
+      {/* the plaster in the hole: whole tiles until their blow, then falling pieces, then rubble */}
+      {tiles.map((tl, i) => {
+        if (!photo && t < tl.at)
+          return (
+            <group key={i}>
+              <WallRect u0={tl.u0} u1={tl.u1} y0={tl.y0} y1={tl.y1} crack={n} />
+              <Box size={[0.11, tl.th, tl.tw]} position={[x - 0.062, tl.yc, -tl.uc]} material={mats.plaster()} cast={false} />
+            </group>
+          );
+        if (photo) return null; // the photo is from long before the police: no fallen plaster
+        const c = chunkAt(i, t - tl.at, tl.uc, tl.yc);
+        // pieces that fall into the cavity drop out of sight behind the foot of the wall (none left on the mattress)
+        if (!c.out && c.pos[1] < HOLE.y0 - 0.06) return null;
+        // the big pieces on the floor are only in the breach itself; later shots look down past them through the hole
+        if (c.landed && !['breach', 'room'].includes(shot)) return null;
+        const sc = 0.55 + hash(i * 2.9) * 0.3;
+        return (
+          <group key={i} position={c.pos} rotation={c.rot} scale={[1, sc, sc]}>
+            <Box size={[0.1, tl.th * 0.9, tl.tw * 0.9]} material={mats.plaster()} />
+            <mesh position={[0.051, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.wallpaper()}>
+              <planeGeometry args={[tl.tw * 0.9, tl.th * 0.9]} />
+            </mesh>
+          </group>
+        );
+      })}
+      {open && <RaggedEdge />}
+      {/* the thickness of the broken wall round the hole */}
+      {open && (
+        <>
+          {[-HOLE.z0 + 0.02, -HOLE.z1 - 0.02].map((z, i) => (
+            <Box key={i} size={[0.12, HOLE.y1 - HOLE.y0, 0.04]} position={[x - 0.07, (HOLE.y0 + HOLE.y1) / 2, z]} material={mats.edge()} />
+          ))}
+          <Box size={[0.12, 0.04, HOLE.z1 - HOLE.z0 + 0.08]} position={[x - 0.07, HOLE.y1 + 0.02, -(HOLE.z0 + HOLE.z1) / 2]} material={mats.edge()} />
+          <Box size={[0.12, 0.04, HOLE.z1 - HOLE.z0 + 0.08]} position={[x - 0.07, HOLE.y0 - 0.02, -(HOLE.z0 + HOLE.z1) / 2]} material={mats.edge()} />
+        </>
+      )}
+      {/* plaster rubble and dust on the floor below the hole, more with each blow */}
+      {Array.from({length: 18}, (_, i) =>
+        i % 3 < n ? (
+          <mesh key={`r${i}`} position={[x + 0.12 + hash(i * 1.3) * 0.45, 0.02, -lerp(HOLE.z0 - 0.15, HOLE.z1 + 0.15, hash(i * 2.9))]} rotation={[hash(i) * 3, hash(i * 4) * 3, hash(i * 6) * 3]} material={mats.plaster()}>
+            <boxGeometry args={[0.04 + hash(i * 8) * 0.07, 0.025, 0.04 + hash(i * 9) * 0.06]} />
+          </mesh>
+        ) : null,
+      )}
+      <mesh position={[x + 0.4, 0.004, -(HOLE.z0 + HOLE.z1) / 2]} rotation={[-Math.PI / 2, 0, 0]} material={std('#d9d2c4', 1, 0, {transparent: true, opacity: 0.12 * n, depthWrite: false})}>
         <circleGeometry args={[0.55, 32]} />
       </mesh>
     </>
+  );
+};
+
+/** Plaster dust bursting out at each blow, and small bits flying into the room. */
+const BreachFx: React.FC<{t: number}> = ({t}) => {
+  const dust = useMemo(() => Array.from({length: 42}, () => new THREE.SpriteMaterial({map: puffTex(), color: new THREE.Color('#6d675c'), transparent: true, depthWrite: false})), []);
+  return (
+    <group>
+      {STRIKES.map((st, k) => {
+        const age = t - st;
+        if (age < 0 || age > 2.4) return null;
+        const big = k === 2 ? 1.6 : 1;
+        return (
+          <group key={k}>
+            {Array.from({length: 14}, (_, i) => {
+              const a = age / 2.4;
+              const ang = (hash(i * 3.7 + k) - 0.5) * 2.4;
+              const dist = (0.15 + hash(i * 1.9 + k) * 0.55) * big * (1 - (1 - Math.min(1, age / 0.9)) ** 3);
+              const r = (0.18 + hash(i * 5.1 + k) * 0.2 + age * 0.35) * big;
+              const m = dust[k * 14 + i];
+              m.opacity = 0.5 * (1 - a) ** 1.6;
+              m.rotation = hash(i * 9.9 + k) * 6 + age * 0.3;
+              return (
+                <sprite key={i} position={[-W / 2 + 0.05 + Math.cos(ang) * dist * 0.8, CRACK_AREA.cy + Math.sin(ang) * dist * 0.6 - age * 0.25, -CRACK_AREA.cu + (hash(i * 7.7 + k) - 0.5) * 0.5 * big]} scale={[r, r, 1]} material={m} />
+              );
+            })}
+            {Array.from({length: 10}, (_, i) => {
+              const vx = 0.6 + hash(i * 2.2 + k * 9) * 1.2;
+              const vy = 0.4 + hash(i * 3.3 + k * 9) * 1.4;
+              const vz = (hash(i * 4.4 + k * 9) - 0.5) * 1.4;
+              const y0 = CRACK_AREA.cy;
+              const land = (vy + Math.sqrt(vy * vy + 2 * 4.9 * (y0 - 0.012))) / 9.8;
+              const a = Math.min(age, land);
+              const sz = 0.015 + hash(i * 6.6 + k) * 0.025;
+              return (
+                <mesh key={`b${i}`} position={[-W / 2 + 0.03 + vx * a, Math.max(0.012, y0 + vy * a - 4.9 * a * a), -CRACK_AREA.cu + vz * a]} rotation={[a * 14, a * 9, 0]} material={mats.plaster()}>
+                  <boxGeometry args={[sz, sz * 0.7, sz]} />
+                </mesh>
+              );
+            })}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/** The swing of the sledgehammer: shoulder pitch of both arms at time t (- raises forward/up). */
+const swingPitch = (t: number) => {
+  const REST = -1.15;
+  const UP = -3.0;
+  const HIT = -1.0;
+  for (const st of STRIKES) {
+    const p = t - st;
+    if (p >= -0.42 && p < -0.1) return lerp(REST, UP, easeInOut((p + 0.42) / 0.32));
+    if (p >= -0.1 && p < 0) return lerp(UP, HIT, ((p + 0.1) / 0.1) ** 2);
+    if (p >= 0 && p < 0.23 && st !== STRIKES[2]) return lerp(HIT, REST, easeInOut(p / 0.23));
+  }
+  if (t >= STRIKES[2]) return lerp(HIT, -0.45, easeInOut(clamp((t - STRIKES[2] - 0.15) / 0.7)));
+  return REST;
+};
+
+/** A sledgehammer gripped in both hands at the end of arms pitched by `b` (in the officer's own frame). */
+const Sledge: React.FC<{b: number}> = ({b}) => {
+  const L = 0.45; // arm reach once the arms are turned in to meet on the handle
+  const hand: V3 = [0, 0.62 + 0.6 - L * Math.cos(b), -L * Math.sin(b)];
+  const bh = b - 1.3; // the handle stands up from the fists
+  const d: V3 = [0, -Math.cos(bh), -Math.sin(bh)];
+  const at = (k: number): V3 => [hand[0] + d[0] * k, hand[1] + d[1] * k, hand[2] + d[2] * k];
+  return (
+    <group>
+      <mesh position={at(0.25)} rotation={[bh, 0, 0]} material={std('#8a6a44', 0.7)} castShadow>
+        <cylinderGeometry args={[0.017, 0.019, 0.7, 12]} />
+      </mesh>
+      <group position={at(0.6)} rotation={[bh, 0, 0]}>
+        <Box size={[0.095, 0.095, 0.26]} material={std('#2b2c30', 0.35, 0.8)} />
+        {[-1, 1].map((e) => (
+          <Box key={e} size={[0.1, 0.1, 0.02]} position={[0, 0, e * 0.13]} material={std('#4a4b50', 0.3, 0.9)} cast={false} />
+        ))}
+      </group>
+    </group>
   );
 };
 
@@ -273,7 +545,7 @@ const HiddenRoom: React.FC<{t: number; shot: ShotId; taken: boolean}> = ({t, sho
           <group key={i} position={pos} rotation={[0, Math.PI / 2 - lift * 0.6, p.r * (1 - lift)]}>
             <mesh>
               <planeGeometry args={[0.13, 0.152]} />
-              <meshStandardMaterial map={sleepPhotoTexture(p.v)} roughness={0.5} />
+              <meshStandardMaterial map={i === 9 ? heldPhotoTexture() : sleepPhotoTexture(p.v)} roughness={0.5} />
             </mesh>
             <mesh position={[0, 0.065, 0.004]} material={std('#b51c1c', 0.4, 0.3)}>
               <sphereGeometry args={[0.007, 8, 6]} />
@@ -295,7 +567,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   const photo = isPhoto(shot);
   const open = photo || wallOpen(t);
   const police = t >= cue.sirens && !photo;
-  const lightsUp = t >= cue.breach && !photo; // the police switch the ceiling light on
+  const lightsUp = t >= shotStart('breach') && !photo; // the police have switched the ceiling light on
   const pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 1.4); // smooth red <-> blue
   const policeCol = new THREE.Color('#ff2424').lerp(new THREE.Color('#2a5cff'), pulse);
   // the picture frame jumps on each knock
@@ -307,7 +579,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   if (shot === 'hook') face = 'sisWhisper';
   if (shot === 'never') face = 'sisScared';
   // flashlights carried by the officers
-  const beams = ['breach', 'room', 'mattress', 'silent', 'pickup', 'sir', 'another', 'date', 'eleven'].includes(shot);
+  const beams = ['room', 'mattress', 'silent', 'pickup', 'sir', 'another', 'date', 'eleven'].includes(shot) || (shot === 'breach' && t >= cue.breach + 0.25);
   return (
     <group>
       <Sky color="#020203" fog="#05060a" density={0.04} />
@@ -327,11 +599,12 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
           <Spot position={[-1.95, 1.7, -0.05]} target={[-1.1, 1.5, 0.0]} angle={0.8} penumbra={1} intensity={2.6} color="#b9c4e0" distance={3} decay={1.5} />
         </>
       )}
+      {shot === 'breach' && <Spot position={[-0.9, 1.6, 0.9]} target={[-2.1, 1.25, -0.1]} angle={0.6} penumbra={1} intensity={2.2} color="#eef3ff" distance={5} decay={1.5} />}
       {/* her phone's glow when she calls */}
       {shot === 'police' && <pointLight position={[BED.her[0] - 0.35, 1.3, BED.her[2] - 0.2]} intensity={0.05} distance={0.7} decay={2} color="#cfe0ff" />}
       {/* the old photo's flash: hers, pointed at the hole */}
-      {photo && <pointLight position={[-0.1, 1.6, 0.05]} intensity={0.7} distance={4} decay={1.6} color="#fff6e6" />}
-      {photo && <Spot position={[-2.6, 1.4, 0.12]} target={[-0.45, 1.35, 0.08]} angle={0.3} penumbra={0.9} intensity={2.6} color="#fff3e0" distance={6} decay={1.4} />}
+      {photo && <pointLight position={[-0.1, 1.6, -0.35]} intensity={0.7} distance={4} decay={1.6} color="#fff6e6" />}
+      {photo && <Spot position={[-2.6, 1.4, -0.3]} target={[-0.45, 1.35, -0.3]} angle={0.3} penumbra={0.9} intensity={2.6} color="#fff3e0" distance={6} decay={1.4} />}
       {['knockback', 'something'].includes(shot) && <Spot position={[-1.9, 2.25, -1.7]} target={[-1.62, 1.4, -0.45]} angle={0.45} penumbra={1} intensity={6} color="#9fb2e2" distance={4} decay={1.4} />}
       {shot === 'mattress' && <Spot position={[-1.95, 1.65, 0.05]} target={[BED.mattress[0], 0.1, BED.mattress[2]]} angle={0.32} penumbra={0.7} intensity={6} color="#eef3ff" distance={4} decay={1.4} />}
       {['knocks', 'wall'].includes(shot) && <Spot position={[0.6, 2.4, 0.4]} target={[-2.1, 1.7, -0.3]} angle={0.55} penumbra={1} intensity={3.5} color="#9fb2e2" distance={5} decay={1.4} />}
@@ -347,7 +620,8 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       <Trims len={W} h={H} position={[0, 0, -D / 2]} />
       <Paper w={D} h={H} position={[W / 2, H / 2, 0]} rotationY={-Math.PI / 2} />
       <Trims len={D} h={H} position={[W / 2, 0, 0]} rotationY={-Math.PI / 2} />
-      <LeftWall open={open} />
+      <LeftWall t={t} photo={photo} shot={shot} />
+      {['breach', 'room'].includes(shot) && <BreachFx t={t} />}
       {/* front wall with the door to the hall (x 0.85 .. 1.75) */}
       {[[-0.65, 2.9, H], [1.97, 0.45, H], [1.3, 0.9, 0.6]].map(([x, w, h], i) => (
         <Paper key={i} w={w} h={i === 2 ? h : H} position={[x, i === 2 ? H - h / 2 : H / 2, D / 2]} rotationY={Math.PI} />
@@ -367,7 +641,7 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       </mesh>
       {/* window with the city beyond, curtains, sill, radiator */}
       <group position={[W / 2 - 0.02, 1.5, -0.3]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh position={[0, 0, -0.05]}>
+        <mesh position={[0, 0, 0.012]}>
           <planeGeometry args={[1.0, 1.3]} />
           <meshStandardMaterial map={cityTexture()} emissiveMap={cityTexture()} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.75} />
         </mesh>
@@ -513,15 +787,20 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       )}
       {/* in the old photo: her, standing in this room, pointing a camera at the hole */}
       {photo && (
-        <group position={[-0.45, 0, 0.08]} rotation={[0, -Math.PI / 2, 0]}>
-          <Character outfit="tenant" face="sisWhisper" faceHi armR={-1.5} armL={-1.5} breathe={0} />
-          <group position={[0, 1.4, 0.3]}>
-            <Box size={[0.16, 0.1, 0.07]} material={std('#1a1a1c', 0.4)} />
-            <mesh position={[0, 0, 0.05]} rotation={[Math.PI / 2, 0, 0]} material={std('#0a0a0b', 0.2, 0.4)}>
-              <cylinderGeometry args={[0.03, 0.03, 0.04, 20]} />
+        <group position={[-0.45, 0, -0.3]} rotation={[0, -Math.PI / 2 - 0.1, 0]}>
+          <Character outfit="tenant" face="stare" faceHi armR={-2.12} armL={-2.12} armROut={-0.38} armLOut={-0.38} headRoll={0.08} breathe={0} />
+          {/* an instant camera held to her eye: body, lens, viewfinder, and the flash firing */}
+          <group position={[-0.02, 1.46, 0.4]}>
+            <Box size={[0.17, 0.11, 0.08]} material={std('#2a2a2e', 0.45)} />
+            <Box size={[0.17, 0.03, 0.082]} position={[0, -0.04, 0]} material={std('#b8b2a6', 0.5)} cast={false} />
+            <mesh position={[-0.02, -0.005, 0.045]} rotation={[Math.PI / 2, 0, 0]} material={std('#18181b', 0.3, 0.4)}>
+              <cylinderGeometry args={[0.035, 0.038, 0.03, 24]} />
             </mesh>
-            <mesh position={[0.05, 0.035, 0.037]} material={glow('#fffaf0', 1.4)}>
-              <planeGeometry args={[0.035, 0.018]} />
+            <mesh position={[-0.02, -0.005, 0.061]} material={std('#050507', 0.1, 0.6)}>
+              <circleGeometry args={[0.024, 24]} />
+            </mesh>
+            <mesh position={[0.055, 0.03, 0.041]} material={std('#f4f2ec', 0.2, 0.1)}>
+              <planeGeometry args={[0.04, 0.022]} />
             </mesh>
           </group>
         </group>
@@ -529,22 +808,25 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {/* the two officers */}
       {['breach', 'silent', 'sir', 'another', 'date'].includes(shot) && (
         <>
-          <group position={['silent', 'another', 'date'].includes(shot) ? [-1.3, 0, -0.32] : BED.cop1} rotation={[0, shot === 'sir' ? Math.PI / 2 + 0.6 : -Math.PI / 2 + 0.15, 0]}>
-            <Character outfit="officer" face={['silent', 'sir', 'another', 'date'].includes(shot) ? 'stare' : 'tired'} faceHi armR={shot === 'breach' ? -1.6 + 0.4 * Math.sin(t * 6) : shot === 'sir' ? -1.25 : -1.1} armL={shot === 'breach' ? -1.4 + 0.4 * Math.sin(t * 6 + 1) : -0.2} breathe={t * 0.6} />
-            {shot === 'breach' && (
-              <mesh position={[0.05, 1.1, 0.55]} rotation={[0.9, 0, 0.3]} material={std('#2a2a2e', 0.4, 0.7)}>
-                <cylinderGeometry args={[0.016, 0.016, 0.75, 10]} />
-              </mesh>
-            )}
-            {shot === 'sir' && (
-              <group position={[0.24, 1.02, 0.5]} rotation={[-0.3, 0, 0]}>
-                <mesh>
-                  <planeGeometry args={[0.13, 0.152]} />
-                  <meshStandardMaterial map={sleepPhotoTexture(1)} roughness={0.5} />
-                </mesh>
-              </group>
-            )}
-          </group>
+          {shot === 'breach' ? (
+            <group position={[-1.19, 0, -CRACK_AREA.cu]} rotation={[0, -Math.PI / 2, 0]}>
+              <Character outfit="officer" face="tired" faceHi armR={swingPitch(t)} armL={swingPitch(t)} armROut={-0.55} armLOut={-0.55} headPitch={0.08} breathe={t * 0.6} />
+              <Sledge b={swingPitch(t)} />
+            </group>
+          ) : (
+            <group position={['silent', 'another', 'date'].includes(shot) ? [-1.3, 0, -0.32] : BED.cop1} rotation={[0, shot === 'sir' ? Math.PI / 2 + 0.6 : -Math.PI / 2 + 0.15, 0]}>
+              <Character outfit="officer" face={['silent', 'sir', 'another', 'date'].includes(shot) ? 'stare' : 'tired'} faceHi armR={shot === 'sir' ? -1.75 : -1.1} armL={-0.2} breathe={t * 0.6} />
+              {/* the photo, held up to show her */}
+              {shot === 'sir' && (
+                <group position={[0.2, 1.36, 0.42]} rotation={[0.1, -0.15, 0]}>
+                  <mesh>
+                    <planeGeometry args={[0.15, 0.175]} />
+                    <meshStandardMaterial map={heldPhotoTexture()} roughness={0.5} />
+                  </mesh>
+                </group>
+              )}
+            </group>
+          )}
           <group position={['silent', 'another', 'date'].includes(shot) ? [-0.95, 0, 0.3] : BED.cop2} rotation={[0, shot === 'another' || shot === 'date' ? -Math.PI / 2 - 0.5 : -Math.PI / 2 + 0.35, 0]}>
             <Character outfit="officer2" face={['silent', 'another', 'date'].includes(shot) ? 'fear' : 'stare'} faceHi armR={-1.2} armL={-0.1} headRoll={shot === 'another' ? 0.18 : 0} breathe={t * 0.6} />
             {/* his flashlight */}
@@ -613,7 +895,7 @@ const Living: React.FC<{t: number}> = ({t}) => (
     <Box3 position={[1.9, 0.6, -2.1]} size={[0.45, 0.35, 0.4]} r={-0.1} />
     {/* her, carrying a box, smiling */}
     <group position={[-0.2, 0, 1.0]} rotation={[0, 0.5, 0]}>
-      <Character outfit="tenant" face="laugh" faceHi armR={-1.2} armL={-1.2} walk={t * 5} stride={0.2} breathe={t} />
+      <Character outfit="tenant" face="laugh" faceHi armR={-1.2} armL={-1.2} breathe={t} />
       <group position={[0, 0.95, 0.45]}>
         <Box3 position={[0, -0.18, 0]} size={[0.5, 0.36, 0.36]} />
       </group>
@@ -770,99 +1052,395 @@ const Kitchen: React.FC<{t: number}> = ({t}) => {
 };
 
 // ================================================================== outside: her building at night, top floor
-const windowTex = () =>
-  canvasTexture('walls-window-lit', 64, 96, (ctx, w, h) => {
+/** Glass of a lit window: warm room light, curtains drawn to the sides, a blind part way down. */
+const litWindowTex = (v: number) =>
+  canvasTexture(`walls-window-lit-${v}`, 128, 192, (ctx, w, h) => {
+    const tv = v === 3;
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#ffd9a0');
-    g.addColorStop(1, '#c98a4a');
+    g.addColorStop(0, tv ? '#5d7dc4' : '#ffd9a0');
+    g.addColorStop(1, tv ? '#24345e' : '#b9763c');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(60,30,20,0.5)';
-    ctx.fillRect(0, 0, 12, h);
-    ctx.fillRect(w - 12, 0, 12, h);
+    // a ceiling lamp's hot spot
+    const r = ctx.createRadialGradient(w * 0.5, h * 0.25, 2, w * 0.5, h * 0.25, w * 0.7);
+    r.addColorStop(0, tv ? 'rgba(170,200,255,0.5)' : 'rgba(255,240,200,0.6)');
+    r.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = r;
+    ctx.fillRect(0, 0, w, h);
+    // curtains
+    ctx.fillStyle = ['rgba(90,30,24,0.85)', 'rgba(40,52,40,0.8)', 'rgba(70,50,30,0.8)', 'rgba(10,14,30,0.8)', 'rgba(110,80,60,0.75)'][v % 5];
+    const cw = w * (0.16 + (v % 3) * 0.05);
+    ctx.fillRect(0, 0, cw, h);
+    ctx.fillRect(w - cw, 0, cw, h);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    for (let i = 0; i < 4; i++) {
+      ctx.fillRect(cw * (i / 4), 0, 2, h);
+      ctx.fillRect(w - cw + cw * (i / 4), 0, 2, h);
+    }
+    // a roller blind part way down
+    if (v % 2 === 0) {
+      ctx.fillStyle = 'rgba(230,214,180,0.92)';
+      ctx.fillRect(0, 0, w, h * (0.15 + (v % 4) * 0.08));
+    }
+    // a lamp, a shelf: shapes inside
+    ctx.fillStyle = 'rgba(40,20,10,0.35)';
+    ctx.fillRect(w * 0.55, h * 0.62, w * 0.3, h * 0.38);
   });
+
+/** Glass of a dark window: a faint reflection of the sky. */
+const darkWindowTex = () =>
+  canvasTexture('walls-window-dark', 64, 96, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#1c2438');
+    g.addColorStop(0.45, '#0a0d16');
+    g.addColorStop(0.55, '#141a2a');
+    g.addColorStop(1, '#06070b');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  });
+
+/** Her window: lamp light through a thin curtain, and her shadow on it. */
+const herWindowTex = () =>
+  canvasTexture('walls-window-hers', 128, 192, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#ffe2b0');
+    g.addColorStop(1, '#d08a48');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    // folds of the sheer curtain
+    for (let x = 0; x < w; x += 9) {
+      ctx.fillStyle = `rgba(150,90,40,${0.12 + 0.1 * Math.sin(x * 0.7)})`;
+      ctx.fillRect(x, 0, 4, h);
+    }
+    // her silhouette, soft, standing by the bed
+    ctx.filter = 'blur(3px)';
+    ctx.fillStyle = 'rgba(40,22,14,0.75)';
+    ctx.beginPath();
+    ctx.arc(w * 0.42, h * 0.42, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.42, h * 0.72, 22, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(w * 0.42 - 18, h * 0.42, 36, 40);
+    ctx.filter = 'none';
+  });
+
+/** A sash window set into the brick: reveal, stone lintel with keystone, sill, frame and glazing bars. */
+const SashWindow: React.FC<{position: V3; lit?: number; hers?: boolean; stone: THREE.Material; frame: THREE.Material}> = ({position, lit, hers, stone, frame}) => {
+  const w = 0.95;
+  const h = 1.45;
+  const glass = hers ? herWindowTex() : lit !== undefined ? litWindowTex(lit) : darkWindowTex();
+  const on = hers || lit !== undefined;
+  return (
+    <group position={position}>
+      {/* the reveal: a dark recess the glass sits back in */}
+      <Box size={[w + 0.08, h + 0.08, 0.02]} position={[0, 0, -0.11]} material={std('#0d0c0b', 1)} cast={false} />
+      {[-1, 1].map((s) => (
+        <Box key={s} size={[0.04, h + 0.08, 0.12]} position={[s * (w / 2 + 0.02), 0, -0.05]} material={std('#3a2a22', 0.95)} cast={false} />
+      ))}
+      <mesh position={[0, 0, -0.095]}>
+        <planeGeometry args={[w, h]} />
+        {on ? (
+          <meshStandardMaterial map={glass} emissiveMap={glass} emissive={new THREE.Color('#ffffff')} emissiveIntensity={hers ? 1.25 : 0.7} roughness={0.3} />
+        ) : (
+          <meshStandardMaterial map={glass} roughness={0.08} metalness={0.5} />
+        )}
+      </mesh>
+      {/* frame, meeting rail, glazing bars */}
+      {[-1, 1].map((s) => (
+        <Box key={`v${s}`} size={[0.05, h, 0.04]} position={[s * (w / 2 - 0.025), 0, -0.08]} material={frame} cast={false} />
+      ))}
+      {[-1, 1].map((s) => (
+        <Box key={`h${s}`} size={[w, 0.05, 0.04]} position={[0, s * (h / 2 - 0.025), -0.08]} material={frame} cast={false} />
+      ))}
+      <Box size={[w, 0.06, 0.05]} position={[0, 0.02, -0.075]} material={frame} cast={false} />
+      <Box size={[0.025, h, 0.03]} position={[0, 0, -0.085]} material={frame} cast={false} />
+      {[-1, 1].map((s) => (
+        <Box key={`m${s}`} size={[w, 0.022, 0.03]} position={[0, s * h * 0.26, -0.085]} material={frame} cast={false} />
+      ))}
+      {/* lintel with keystone, and the sill */}
+      <Box size={[w + 0.3, 0.16, 0.08]} position={[0, h / 2 + 0.1, 0.03]} material={stone} />
+      <Box size={[0.16, 0.22, 0.1]} position={[0, h / 2 + 0.12, 0.05]} material={stone} />
+      <Box size={[w + 0.24, 0.07, 0.18]} position={[0, -h / 2 - 0.05, 0.06]} material={stone} />
+    </group>
+  );
+};
+
+/** An iron fire escape down one bay: a landing at each floor and a ladder of stairs between them. */
+const FireEscape: React.FC<{x: number; floors: number; fh: number}> = ({x, floors, fh}) => {
+  const iron = useMemo(() => std('#18191c', 0.5, 0.7), []);
+  const out = 0.85;
+  return (
+    <group position={[x, 0, 0]}>
+      {Array.from({length: floors - 1}, (_, k) => {
+        const f = k + 1;
+        const y = f * fh + 0.02;
+        const dir = f % 2 ? 1 : -1;
+        return (
+          <group key={f}>
+            {/* landing: a grille floor on brackets, with a railing */}
+            <Box size={[2.1, 0.04, out]} position={[0, y, out / 2 + 0.02]} material={iron} />
+            {Array.from({length: 11}, (_, i) => (
+              <Box key={`g${i}`} size={[0.012, 0.045, out - 0.04]} position={[-1.0 + i * 0.2, y + 0.005, out / 2 + 0.02]} material={iron} cast={false} />
+            ))}
+            {[-1, 1].map((s) => (
+              <mesh key={`br${s}`} position={[s * 0.95, y - 0.3, 0.32]} rotation={[0.75, 0, 0]} material={iron}>
+                <boxGeometry args={[0.03, 0.03, 0.8]} />
+              </mesh>
+            ))}
+            <Box size={[2.1, 0.03, 0.03]} position={[0, y + 0.95, out]} material={iron} />
+            <Box size={[2.1, 0.02, 0.02]} position={[0, y + 0.5, out]} material={iron} cast={false} />
+            {[-1, 1].map((s) => (
+              <Box key={`sr${s}`} size={[0.03, 0.03, out]} position={[s * 1.04, y + 0.95, out / 2]} material={iron} />
+            ))}
+            {Array.from({length: 12}, (_, i) => (
+              <Box key={`p${i}`} size={[0.015, 0.95, 0.015]} position={[-1.04 + i * 0.189, y + 0.475, out]} material={iron} cast={false} />
+            ))}
+            {/* stairs down to the landing below (the lowest one ends in a drop ladder) */}
+            {f > 1 ? (
+              <group position={[dir * 0.2, y - fh / 2, out * 0.55]} rotation={[0, 0, dir * Math.atan2(fh, 1.5)]}>
+                <Box size={[Math.hypot(fh, 1.5), 0.05, 0.04]} position={[0, 0, -0.2]} material={iron} />
+                <Box size={[Math.hypot(fh, 1.5), 0.05, 0.04]} position={[0, 0, 0.2]} material={iron} />
+                {Array.from({length: 11}, (_, i) => (
+                  <Box key={`st${i}`} size={[0.03, 0.02, 0.4]} position={[-Math.hypot(fh, 1.5) / 2 + 0.15 + i * 0.27, 0.02, 0]} rotation={[0, 0, -dir * Math.atan2(fh, 1.5)]} material={iron} cast={false} />
+                ))}
+              </group>
+            ) : (
+              <group position={[0.7, y - 1.1, out - 0.1]}>
+                {[-0.18, 0.18].map((dx) => (
+                  <Box key={dx} size={[0.025, 1.6, 0.025]} position={[dx, 0, 0]} material={iron} />
+                ))}
+                {Array.from({length: 6}, (_, i) => (
+                  <Box key={i} size={[0.36, 0.02, 0.02]} position={[0, -0.7 + i * 0.28, 0]} material={iron} cast={false} />
+                ))}
+              </group>
+            )}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/** A plain neighbouring block, darker, a few lights on. */
+const Neighbour: React.FC<{x: number; w: number; floors: number; z: number; seed: number; brick: THREE.Material}> = ({x, w, floors, z, seed, brick}) => {
+  const fh = 2.8;
+  const cols = Math.max(2, Math.floor(w / 1.9));
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, (floors * fh) / 2, -3]} material={brick}>
+        <boxGeometry args={[w, floors * fh, 6]} />
+      </mesh>
+      <Box size={[w + 0.2, 0.35, 0.3]} position={[0, floors * fh + 0.1, 0.05]} material={std('#2a2826', 0.9)} />
+      {Array.from({length: floors}, (_, f) =>
+        Array.from({length: cols}, (_, c) => {
+          const lit = hash(seed + f * 7 + c * 3) > 0.78;
+          const wx = -w / 2 + (c + 0.5) * (w / cols);
+          return (
+            <mesh key={`${f}-${c}`} position={[wx, f * fh + 1.5, 0.01]}>
+              <planeGeometry args={[0.85, 1.3]} />
+              {lit ? <meshStandardMaterial map={litWindowTex((f + c + seed) % 5)} emissiveMap={litWindowTex((f + c + seed) % 5)} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.45} /> : <meshStandardMaterial map={darkWindowTex()} roughness={0.1} metalness={0.5} />}
+            </mesh>
+          );
+        }),
+      )}
+    </group>
+  );
+};
 
 const Exterior: React.FC = () => {
   const floors = 5;
   const fh = 2.8;
+  const BW = 9; // building width
   const brick = useMemo(() => {
     const tex = brickTexture().clone();
     tex.needsUpdate = true;
     tex.repeat.set(5, 9);
     return std('#ffffff', 0.95, 0, {map: tex});
   }, []);
+  const darkBrick = useMemo(() => {
+    const tex = brickTexture().clone();
+    tex.needsUpdate = true;
+    tex.repeat.set(4, 7);
+    return std('#6f6a66', 0.95, 0, {map: tex});
+  }, []);
+  const stone = useMemo(() => std('#8f877a', 0.85), []);
+  const frame = useMemo(() => std('#d9d4c8', 0.5), []);
+  const bays = [-3.2, -1.15, 1.4, 3.3];
   return (
     <group>
       <Sky color="#060812" fog="#0a0c16" density={0.012} />
       <hemisphereLight args={['#33405c', '#0b0a08', 0.5]} />
       <Spot position={[-6, 18, 14]} target={[1, 8, 0]} angle={0.5} penumbra={1} intensity={90} color="#8ea2d6" distance={40} decay={1.1} />
-      <Spot position={[4.5, 4.5, 6.5]} target={[3.5, 0, 6]} angle={0.7} penumbra={0.9} intensity={18} color="#ffc27a" distance={9} decay={1.4} />
-      {/* sky with a few stars */}
-      {Array.from({length: 40}, (_, i) => (
-        <mesh key={i} position={[-12 + hash(i) * 26, 16 + hash(i * 2.3) * 12, -10]} material={glow('#e8ecff', 1.2)}>
-          <sphereGeometry args={[0.03 + hash(i * 5) * 0.03, 6, 4]} />
+      <Spot position={[4.5, 4.5, 6.5]} target={[3.5, 0, 5]} angle={0.75} penumbra={0.9} intensity={22} color="#ffc27a" distance={10} decay={1.4} />
+      <Spot position={[0, 2.6, 1.2]} target={[0, 0, 1.6]} angle={0.9} penumbra={1} intensity={5} color="#ffd9a0" distance={5} decay={1.6} />
+      {/* sky: stars and a hazy moon */}
+      {Array.from({length: 60}, (_, i) => (
+        <mesh key={i} position={[-14 + hash(i) * 30, 15 + hash(i * 2.3) * 14, -12]} material={glow('#e8ecff', 1.2)}>
+          <sphereGeometry args={[0.025 + hash(i * 5) * 0.035, 6, 4]} />
         </mesh>
       ))}
-      {/* street and sidewalk */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 9]} receiveShadow material={std('#1c1d20', 0.85)}>
-        <planeGeometry args={[40, 14]} />
+      <mesh position={[-5.5, 24, -14]} material={glow('#dfe6ff', 1.6)}>
+        <circleGeometry args={[0.9, 32]} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 2.2]} receiveShadow material={std('#55524d', 0.95)}>
-        <planeGeometry args={[40, 4.4]} />
+      {/* the wet street, the curb, the sidewalk */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 10]} receiveShadow material={std('#141518', 0.28, 0.35)}>
+        <planeGeometry args={[60, 16]} />
       </mesh>
-      {/* the building */}
+      {Array.from({length: 6}, (_, i) => (
+        <Box key={`ln${i}`} size={[1.6, 0.005, 0.12]} position={[-12 + i * 5, 0.003, 9.5]} material={std('#8a8678', 0.7)} cast={false} />
+      ))}
+      <Box size={[60, 0.15, 0.25]} position={[0, 0.075, 4.45]} material={std('#6a665f', 0.9)} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.15, 2.2]} receiveShadow material={std('#4c4944', 0.9)}>
+        <planeGeometry args={[60, 4.5]} />
+      </mesh>
+      {Array.from({length: 24}, (_, i) => (
+        <Box key={`sl${i}`} size={[0.02, 0.003, 4.4]} position={[-24 + i * 2, 0.152, 2.2]} material={std('#2e2c29', 1)} cast={false} />
+      ))}
+      {/* the neighbours either side */}
+      <Neighbour x={-BW / 2 - 3.6} w={7} floors={4} z={-0.4} seed={3} brick={darkBrick} />
+      <Neighbour x={BW / 2 + 4.2} w={8} floors={6} z={-0.8} seed={11} brick={darkBrick} />
+      {/* the building: brick body, stone base storey, corner pilasters, string courses */}
       <mesh position={[0, (floors * fh) / 2, -3]} material={brick}>
-        <boxGeometry args={[9, floors * fh, 6]} />
+        <boxGeometry args={[BW, floors * fh, 6]} />
       </mesh>
+      <Box size={[BW + 0.1, fh - 0.1, 0.1]} position={[0, (fh - 0.1) / 2, 0.03]} material={std('#6c665d', 0.9)} />
+      {Array.from({length: 6}, (_, i) => (
+        <Box key={`rs${i}`} size={[BW + 0.12, 0.025, 0.11]} position={[0, 0.35 + i * 0.42, 0.04]} material={std('#3a3631', 1)} cast={false} />
+      ))}
+      {[-1, 1].map((s) => (
+        <Box key={`pl${s}`} size={[0.45, floors * fh, 0.16]} position={[s * (BW / 2 - 0.2), (floors * fh) / 2, 0.06]} material={std('#7c7468', 0.85)} />
+      ))}
+      {Array.from({length: floors - 1}, (_, f) => (
+        <Box key={`sc${f}`} size={[BW + 0.1, 0.16, 0.14]} position={[0, (f + 1) * fh + 0.02, 0.06]} material={stone} />
+      ))}
+      {/* the cornice: a projecting ledge on brackets, a frieze, the parapet */}
+      <Box size={[BW + 0.5, 0.5, 0.2]} position={[0, floors * fh - 0.2, 0.08]} material={std('#6f685e', 0.85)} />
+      {Array.from({length: 23}, (_, i) => (
+        <Box key={`dt${i}`} size={[0.14, 0.2, 0.22]} position={[-BW / 2 + 0.2 + i * 0.39, floors * fh + 0.1, 0.18]} material={stone} />
+      ))}
+      <Box size={[BW + 0.8, 0.14, 0.5]} position={[0, floors * fh + 0.26, 0.22]} material={stone} />
+      <Box size={[BW + 0.3, 0.75, 0.25]} position={[0, floors * fh + 0.7, 0.05]} material={brick} />
+      <Box size={[BW + 0.4, 0.08, 0.32]} position={[0, floors * fh + 1.1, 0.05]} material={stone} />
+      <Box size={[BW, 0.5, 6]} position={[0, floors * fh + 0.25, -3]} material={std('#3c3833', 0.9)} />
+      {/* windows: four bays, the entrance in the middle of the ground floor */}
       {Array.from({length: floors}, (_, f) =>
-        [-3, -1, 1.4, 3.2].map((x, i) => {
-          if (f === 0 && Math.abs(x) < 1.6) return null; // the entrance is here
+        bays.map((x, i) => {
+          if (f === 0 && Math.abs(x) < 1.6) return null;
           const top = f === floors - 1;
-          const lit = top ? i === 2 : hash(f * 4 + i) > 0.7;
-          return (
-            <group key={`${f}-${i}`} position={[x, f * fh + 1.5, 0.02]}>
-              <mesh>
-                <planeGeometry args={[0.9, 1.3]} />
-                {lit ? <meshStandardMaterial map={windowTex()} emissiveMap={windowTex()} emissive={new THREE.Color('#ffffff')} emissiveIntensity={top ? 1.1 : 0.6} /> : <meshStandardMaterial color="#0a0c12" roughness={0.2} metalness={0.4} />}
-              </mesh>
-              <Box size={[1.05, 0.1, 0.12]} position={[0, -0.7, 0.05]} material={std('#8a8276', 0.8)} />
-              <Box size={[1.0, 0.08, 0.06]} position={[0, 0.69, 0.03]} material={std('#8a8276', 0.8)} />
-              <Box size={[0.04, 1.3, 0.04]} position={[0, 0, 0.02]} material={std('#1a1a1c', 0.6)} />
-            </group>
-          );
+          const hers = top && i === 2;
+          const lit = !hers && hash(f * 4 + i + 0.5) > 0.62 ? Math.floor(hash(f * 9 + i) * 5) : undefined;
+          return <SashWindow key={`${f}-${i}`} position={[x, f * fh + 1.45, f === 0 ? 0.2 : 0.12]} lit={lit} hers={hers} stone={stone} frame={frame} />;
         }),
       )}
-      {/* string courses between floors, the roof parapet, a water tank and an antenna (and nothing above) */}
-      {Array.from({length: floors}, (_, f) => (
-        <Box key={f} size={[9.1, 0.12, 0.1]} position={[0, (f + 1) * fh - 0.06, 0.03]} material={std('#6f685e', 0.9)} />
+      {/* her window throws a little light on the sill and the brick round it */}
+      <pointLight position={[1.4, (floors - 1) * fh + 1.4, 0.6]} intensity={1.6} distance={2.2} decay={1.8} color="#ffc98a" />
+      <FireEscape x={3.3} floors={floors} fh={fh} />
+      {/* on the roof: a water tower on legs, chimneys, an antenna (nothing and no one up there) */}
+      <group position={[2.4, floors * fh + 0.5, -3.6]}>
+        {[[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].map(([dx, dz], i) => (
+          <Box key={i} size={[0.1, 1.6, 0.1]} position={[dx, 0.8, dz]} material={std('#2a2522', 0.8)} />
+        ))}
+        <mesh position={[0, 2.35, 0]} material={std('#4a3a2c', 0.9)}>
+          <cylinderGeometry args={[0.95, 0.95, 1.5, 24]} />
+        </mesh>
+        {[1.9, 2.35, 2.8].map((y) => (
+          <mesh key={y} position={[0, y, 0]} material={std('#1c1b1a', 0.5, 0.6)}>
+            <torusGeometry args={[0.96, 0.025, 6, 32]} />
+          </mesh>
+        ))}
+        <mesh position={[0, 3.4, 0]} material={std('#2a2522', 0.8)}>
+          <coneGeometry args={[1.05, 0.6, 24]} />
+        </mesh>
+      </group>
+      {[-3.4, -2.6, 0.2].map((x, i) => (
+        <group key={i} position={[x, floors * fh + 0.5, -1.2 - i * 0.8]}>
+          <Box size={[0.6, 1.0 + i * 0.2, 0.45]} position={[0, 0.5 + i * 0.1, 0]} material={brick} />
+          <Box size={[0.7, 0.08, 0.55]} position={[0, 1.02 + i * 0.2, 0]} material={stone} />
+        </group>
       ))}
-      <Box size={[9.2, 0.5, 6.2]} position={[0, floors * fh + 0.25, -3]} material={std('#5a534a', 0.9)} />
-      <mesh position={[2.5, floors * fh + 1.3, -4]} material={std('#3a3430', 0.9)}>
-        <cylinderGeometry args={[0.7, 0.7, 1.3, 20]} />
+      <mesh position={[-1.6, floors * fh + 1.9, -2.5]} material={std('#2a2a2e', 0.5, 0.6)}>
+        <cylinderGeometry args={[0.025, 0.025, 2.8, 8]} />
       </mesh>
-      <mesh position={[-2.5, floors * fh + 1.6, -3]} material={std('#2a2a2e', 0.5, 0.6)}>
-        <cylinderGeometry args={[0.025, 0.025, 2.4, 8]} />
-      </mesh>
-      {/* entrance with a lit glass door, a street lamp, a parked car */}
-      {/* entrance: a lit glass double door in a dark frame, a step, a canopy on brackets, a lamp */}
-      <Box size={[1.5, 2.3, 0.04]} position={[0, 1.15 + 0.15, 0.02]} material={glow('#e3c48e', 0.32)} />
-      {[-0.77, 0.77].map((x) => <Box key={x} size={[0.08, 2.4, 0.1]} position={[x, 1.2 + 0.15, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />)}
-      <Box size={[1.62, 0.08, 0.1]} position={[0, 2.42 + 0.15, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />
-      <Box size={[0.04, 2.3, 0.06]} position={[0, 1.15 + 0.15, 0.06]} material={std('#1b1c1f', 0.4, 0.4)} />
-      {[-0.1, 0.1].map((x) => <Box key={x} size={[0.02, 0.35, 0.03]} position={[x, 1.25, 0.1]} material={std('#b0a68e', 0.3, 0.8)} />)}
-      <Box size={[2.0, 0.15, 0.7]} position={[0, 0.075, 0.35]} material={std('#6a655e', 0.9)} />
-      <Box size={[2.1, 0.1, 0.8]} position={[0, 2.85, 0.42]} material={std('#2a2523', 0.8)} />
-      {[-0.95, 0.95].map((x) => <mesh key={x} position={[x, 2.7, 0.2]} rotation={[-0.8, 0, 0]} material={std('#1b1c1f', 0.5, 0.5)}><boxGeometry args={[0.04, 0.04, 0.5]} /></mesh>)}
-      <mesh position={[1.05, 2.1, 0.12]} material={glow('#ffd9a0', 1.6)}><sphereGeometry args={[0.07, 12, 10]} /></mesh>
-      <mesh position={[4.5, 2.3, 6.5]} material={std('#2a2a2e', 0.5, 0.6)}>
-        <cylinderGeometry args={[0.06, 0.08, 4.6, 12]} />
-      </mesh>
-      <mesh position={[4.5, 4.62, 6.5]} material={glow('#ffd59a', 2.5)}>
-        <sphereGeometry args={[0.14, 16, 12]} />
-      </mesh>
+      {[0.9, 1.4, 1.9].map((y, i) => (
+        <Box key={y} size={[0.9 - i * 0.2, 0.02, 0.02]} position={[-1.6, floors * fh + 0.5 + y, -2.5]} material={std('#2a2a2e', 0.5, 0.6)} />
+      ))}
+      {/* entrance: a lit glass double door in a dark frame, stone steps, a canopy, lamps, the street number */}
+      <group position={[0, 0, 0.1]}>
+      <Box size={[1.5, 2.3, 0.04]} position={[0, 1.15 + 0.3, 0.02]} material={glow('#e3c48e', 0.32)} />
+      {[-0.77, 0.77].map((x) => <Box key={x} size={[0.08, 2.4, 0.1]} position={[x, 1.2 + 0.3, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />)}
+      <Box size={[1.62, 0.08, 0.1]} position={[0, 2.42 + 0.3, 0.05]} material={std('#1b1c1f', 0.4, 0.4)} />
+      <Box size={[0.04, 2.3, 0.06]} position={[0, 1.15 + 0.3, 0.06]} material={std('#1b1c1f', 0.4, 0.4)} />
+      {[-0.1, 0.1].map((x) => <Box key={x} size={[0.02, 0.35, 0.03]} position={[x, 1.4, 0.1]} material={std('#b0a68e', 0.3, 0.8)} />)}
+      <Box size={[2.2, 0.15, 0.5]} position={[0, 0.225, 0.3]} material={stone} />
+      <Box size={[2.5, 0.15, 0.8]} position={[0, 0.075, 0.45]} material={stone} />
+      <Box size={[2.2, 0.1, 0.9]} position={[0, 2.95, 0.47]} material={std('#2a2523', 0.8)} />
+      {[-0.95, 0.95].map((x) => <mesh key={x} position={[x, 2.75, 0.2]} rotation={[-0.8, 0, 0]} material={std('#1b1c1f', 0.5, 0.5)}><boxGeometry args={[0.04, 0.04, 0.5]} /></mesh>)}
+      {[-1.12, 1.12].map((x) => (
+        <group key={x} position={[x, 2.0, 0.14]}>
+          <Box size={[0.12, 0.2, 0.12]} material={std('#15161a', 0.5, 0.6)} />
+          <mesh position={[0, -0.02, 0.0]} material={glow('#ffd9a0', 1.6)}><sphereGeometry args={[0.05, 12, 10]} /></mesh>
+        </group>
+      ))}
+      <Box size={[0.42, 0.26, 0.03]} position={[0, 2.62 + 0.3 + 0.32, 0.1]} material={std('#1f2a3a', 0.5, 0.3)} />
+      </group>
+      {/* a street lamp with an arm, a bare tree, bins, a hydrant, a parked car */}
+      <group position={[4.5, 0.15, 4.0]}>
+        <mesh position={[0, 2.3, 0]} material={std('#1e1f22', 0.5, 0.6)}>
+          <cylinderGeometry args={[0.06, 0.09, 4.6, 12]} />
+        </mesh>
+        <mesh position={[0, 0.15, 0]} material={std('#1e1f22', 0.5, 0.6)}>
+          <cylinderGeometry args={[0.16, 0.18, 0.3, 12]} />
+        </mesh>
+        <Box size={[0.06, 0.06, 0.9]} position={[0, 4.55, 0.45]} material={std('#1e1f22', 0.5, 0.6)} />
+        <mesh position={[0, 4.45, 0.9]} material={std('#1e1f22', 0.5, 0.6)}>
+          <coneGeometry args={[0.28, 0.22, 16, 1, true]} />
+        </mesh>
+        <mesh position={[0, 4.36, 0.9]} rotation={[-Math.PI / 2, 0, 0]} material={glow('#ffd59a', 2.6)}>
+          <circleGeometry args={[0.2, 20]} />
+        </mesh>
+      </group>
+      <group position={[-2.4, 0.15, 3.6]}>
+        <mesh position={[0, 1.6, 0]} material={std('#1a1410', 0.9)}>
+          <cylinderGeometry args={[0.07, 0.12, 3.2, 8]} />
+        </mesh>
+        {Array.from({length: 7}, (_, i) => (
+          <mesh key={i} position={[Math.cos(i * 2.1) * 0.35, 3.0 + hash(i) * 0.7, Math.sin(i * 2.1) * 0.35]} rotation={[Math.sin(i * 2.1) * 0.7, 0, -Math.cos(i * 2.1) * 0.7]} material={std('#1a1410', 0.9)}>
+            <cylinderGeometry args={[0.015, 0.035, 1.1, 6]} />
+          </mesh>
+        ))}
+        <Box size={[0.9, 0.02, 0.9]} position={[0, 0.01, 0]} material={std('#2a221a', 1)} />
+      </group>
+      {[[-3.6, 0.5], [-3.05, 0.55]].map(([x, z], i) => (
+        <group key={i} position={[x, 0.15, z]}>
+          <mesh position={[0, 0.45, 0]} material={std(i ? '#2c3a2c' : '#2a2c30', 0.6, 0.3)}>
+            <cylinderGeometry args={[0.25, 0.22, 0.9, 16]} />
+          </mesh>
+          <mesh position={[0, 0.93, 0]} material={std('#1d1f22', 0.5, 0.3)}>
+            <cylinderGeometry args={[0.27, 0.27, 0.06, 16]} />
+          </mesh>
+        </group>
+      ))}
+      <group position={[2.4, 0.15, 3.9]}>
+        <mesh position={[0, 0.3, 0]} material={std('#7a1c18', 0.5, 0.3)}>
+          <cylinderGeometry args={[0.1, 0.12, 0.6, 12]} />
+        </mesh>
+        <mesh position={[0, 0.62, 0]} material={std('#7a1c18', 0.5, 0.3)}>
+          <sphereGeometry args={[0.11, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        </mesh>
+      </group>
       <group position={[-3.0, 0, 6.2]}>
-        <Box size={[4.0, 0.65, 1.7]} position={[0, 0.55, 0]} material={std('#2a3442', 0.35, 0.3)} />
-        <Box size={[2.2, 0.5, 1.55]} position={[-0.2, 1.1, 0]} material={std('#10131a', 0.15, 0.4)} />
+        <Box size={[4.2, 0.6, 1.75]} position={[0, 0.6, 0]} material={std('#26303c', 0.3, 0.4)} />
+        <Box size={[2.3, 0.5, 1.6]} position={[-0.2, 1.15, 0]} material={std('#0e1118', 0.12, 0.5)} />
+        {[[-1.35, 0.88], [1.35, 0.88], [-1.35, -0.88], [1.35, -0.88]].map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.33, z]} rotation={[Math.PI / 2, 0, 0]} material={std('#0a0a0b', 0.8)}>
+            <cylinderGeometry args={[0.33, 0.33, 0.22, 20]} />
+          </mesh>
+        ))}
+        <mesh position={[2.11, 0.68, 0.6]} material={glow('#e9e2cc', 0.4)}><boxGeometry args={[0.02, 0.1, 0.25]} /></mesh>
+        <mesh position={[2.11, 0.68, -0.6]} material={glow('#e9e2cc', 0.4)}><boxGeometry args={[0.02, 0.1, 0.25]} /></mesh>
+        <mesh position={[-2.11, 0.7, 0.6]} material={glow('#8a1010', 0.6)}><boxGeometry args={[0.02, 0.1, 0.3]} /></mesh>
+        <mesh position={[-2.11, 0.7, -0.6]} material={glow('#8a1010', 0.6)}><boxGeometry args={[0.02, 0.1, 0.3]} /></mesh>
       </group>
     </group>
   );
