@@ -1,0 +1,24 @@
+{
+ "duration": 1.149,
+ "lines": [
+  {
+   "text": "\"Look up.\"",
+   "start": 0.0,
+   "end": 0.8
+  }
+ ],
+ "words": [
+  {
+   "text": "\"Look",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "up.\"",
+   "line": 0,
+   "start": 0.56,
+   "end": 0.8
+  }
+ ]
+}

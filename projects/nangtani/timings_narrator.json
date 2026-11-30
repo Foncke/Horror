@@ -1,0 +1,1451 @@
+{
+ "duration": 86.596,
+ "lines": [
+  {
+   "text": "In Thailand, there's a ghost so beautiful that men sometimes follow her into the forest\u2026",
+   "start": 0.0,
+   "end": 5.84
+  },
+  {
+   "text": "But those who see her at night are warned: never follow her.",
+   "start": 6.24,
+   "end": 10.6
+  },
+  {
+   "text": "She's called Nang Tani.",
+   "start": 11.04,
+   "end": 12.79
+  },
+  {
+   "text": "According to Thai folklore, she lives inside wild banana trees.",
+   "start": 13.08,
+   "end": 17.26
+  },
+  {
+   "text": "During the day, she's nowhere to be seen.",
+   "start": 17.64,
+   "end": 20.31
+  },
+  {
+   "text": "But at night\u2026 she appears beneath the banana leaves, wearing a beautiful green dress.",
+   "start": 20.68,
+   "end": 26.16
+  },
+  {
+   "text": "One night, a young man was walking home when he saw a beautiful woman standing beside a banana tree.",
+   "start": 26.92,
+   "end": 33.285
+  },
+  {
+   "text": "She smiled at him.",
+   "start": 33.285,
+   "end": 34.605
+  },
+  {
+   "text": "He asked if she needed help.",
+   "start": 34.605,
+   "end": 36.31
+  },
+  {
+   "text": "She didn't answer.",
+   "start": 36.565,
+   "end": 37.49
+  },
+  {
+   "text": "Instead, she slowly pointed toward the tree behind her.",
+   "start": 37.885,
+   "end": 41.925
+  },
+  {
+   "text": "He stepped closer.",
+   "start": 41.925,
+   "end": 43.12
+  },
+  {
+   "text": "Then he noticed something strange.",
+   "start": 43.565,
+   "end": 45.6
+  },
+  {
+   "text": "Her feet weren't touching the ground.",
+   "start": 46.165,
+   "end": 48.165
+  },
+  {
+   "text": "He remembered the warning his grandmother had given him:",
+   "start": 48.889,
+   "end": 51.729
+  },
+  {
+   "text": "\"If you ever meet a woman beneath a banana tree at night\u2026 NEVER follow her.\"",
+   "start": 51.729,
+   "end": 56.889
+  },
+  {
+   "text": "He turned and ran.",
+   "start": 56.889,
+   "end": 58.31
+  },
+  {
+   "text": "But when he reached home, his grandmother was waiting at the door.",
+   "start": 58.449,
+   "end": 61.77
+  },
+  {
+   "text": "She looked terrified.",
+   "start": 62.169,
+   "end": 63.29
+  },
+  {
+   "text": "She grabbed his arm and whispered:",
+   "start": 63.689,
+   "end": 65.36
+  },
+  {
+   "text": "\"You saw her, didn't you?\"",
+   "start": 65.704,
+   "end": 67.17
+  },
+  {
+   "text": "He nodded.",
+   "start": 67.463,
+   "end": 68.23
+  },
+  {
+   "text": "His grandmother started crying.",
+   "start": 68.463,
+   "end": 70.14
+  },
+  {
+   "text": "\"Then why\u2026\" she whispered\u2026",
+   "start": 70.624,
+   "end": 72.4
+  },
+  {
+   "text": "\"Is she standing behind you?\"",
+   "start": 72.664,
+   "end": 74.39
+  },
+  {
+   "text": "He slowly turned around.",
+   "start": 74.664,
+   "end": 76.31
+  },
+  {
+   "text": "Nobody was there.",
+   "start": 76.704,
+   "end": 77.784
+  },
+  {
+   "text": "Then his grandmother looked at the banana leaves outside\u2026",
+   "start": 78.183,
+   "end": 81.21
+  },
+  {
+   "text": "And whispered:",
+   "start": 81.44,
+   "end": 82.14
+  },
+  {
+   "text": "\"Oh no\u2026\"",
+   "start": 82.44,
+   "end": 83.25
+  },
+  {
+   "text": "\"She's not behind you anymore.\"",
+   "start": 83.4,
+   "end": 85.23
+  },
+  {
+   "text": "\"Look up.\"",
+   "start": 85.72,
+   "end": 86.37
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "Thailand,",
+   "line": 0,
+   "start": 0.24,
+   "end": 0.78
+  },
+  {
+   "text": "there's",
+   "line": 0,
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "text": "a",
+   "line": 0,
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "ghost",
+   "line": 0,
+   "start": 1.52,
+   "end": 2.04
+  },
+  {
+   "text": "so",
+   "line": 0,
+   "start": 2.04,
+   "end": 2.32
+  },
+  {
+   "text": "beautiful",
+   "line": 0,
+   "start": 2.32,
+   "end": 3.02
+  },
+  {
+   "text": "that",
+   "line": 0,
+   "start": 3.16,
+   "end": 3.44
+  },
+  {
+   "text": "men",
+   "line": 0,
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "sometimes",
+   "line": 0,
+   "start": 3.76,
+   "end": 4.4
+  },
+  {
+   "text": "follow",
+   "line": 0,
+   "start": 4.4,
+   "end": 4.8
+  },
+  {
+   "text": "her",
+   "line": 0,
+   "start": 4.8,
+   "end": 5.0
+  },
+  {
+   "text": "into",
+   "line": 0,
+   "start": 5.0,
+   "end": 5.28
+  },
+  {
+   "text": "the",
+   "line": 0,
+   "start": 5.28,
+   "end": 5.44
+  },
+  {
+   "text": "forest\u2026",
+   "line": 0,
+   "start": 5.44,
+   "end": 5.84
+  },
+  {
+   "text": "But",
+   "line": 1,
+   "start": 6.24,
+   "end": 6.6
+  },
+  {
+   "text": "those",
+   "line": 1,
+   "start": 6.6,
+   "end": 6.92
+  },
+  {
+   "text": "who",
+   "line": 1,
+   "start": 6.92,
+   "end": 7.16
+  },
+  {
+   "text": "see",
+   "line": 1,
+   "start": 7.16,
+   "end": 7.36
+  },
+  {
+   "text": "her",
+   "line": 1,
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "at",
+   "line": 1,
+   "start": 7.6,
+   "end": 7.84
+  },
+  {
+   "text": "night",
+   "line": 1,
+   "start": 7.84,
+   "end": 8.12
+  },
+  {
+   "text": "are",
+   "line": 1,
+   "start": 8.12,
+   "end": 8.36
+  },
+  {
+   "text": "warned:",
+   "line": 1,
+   "start": 8.36,
+   "end": 8.62
+  },
+  {
+   "text": "never",
+   "line": 1,
+   "start": 9.32,
+   "end": 9.89
+  },
+  {
+   "text": "follow",
+   "line": 1,
+   "start": 10.0,
+   "end": 10.48
+  },
+  {
+   "text": "her.",
+   "line": 1,
+   "start": 10.48,
+   "end": 10.6
+  },
+  {
+   "text": "She's",
+   "line": 2,
+   "start": 11.04,
+   "end": 11.52
+  },
+  {
+   "text": "called",
+   "line": 2,
+   "start": 11.52,
+   "end": 11.93
+  },
+  {
+   "text": "Nang",
+   "line": 2,
+   "start": 12.12,
+   "end": 12.24
+  },
+  {
+   "text": "Tani.",
+   "line": 2,
+   "start": 12.16,
+   "end": 12.79
+  },
+  {
+   "text": "According",
+   "line": 3,
+   "start": 13.08,
+   "end": 13.88
+  },
+  {
+   "text": "to",
+   "line": 3,
+   "start": 13.88,
+   "end": 14.08
+  },
+  {
+   "text": "Thai",
+   "line": 3,
+   "start": 14.08,
+   "end": 14.36
+  },
+  {
+   "text": "folklore,",
+   "line": 3,
+   "start": 14.36,
+   "end": 15.0
+  },
+  {
+   "text": "she",
+   "line": 3,
+   "start": 15.08,
+   "end": 15.32
+  },
+  {
+   "text": "lives",
+   "line": 3,
+   "start": 15.32,
+   "end": 15.68
+  },
+  {
+   "text": "inside",
+   "line": 3,
+   "start": 15.68,
+   "end": 16.12
+  },
+  {
+   "text": "wild",
+   "line": 3,
+   "start": 16.12,
+   "end": 16.48
+  },
+  {
+   "text": "banana",
+   "line": 3,
+   "start": 16.48,
+   "end": 17.04
+  },
+  {
+   "text": "trees.",
+   "line": 3,
+   "start": 17.04,
+   "end": 17.26
+  },
+  {
+   "text": "During",
+   "line": 4,
+   "start": 17.64,
+   "end": 18.2
+  },
+  {
+   "text": "the",
+   "line": 4,
+   "start": 18.2,
+   "end": 18.36
+  },
+  {
+   "text": "day,",
+   "line": 4,
+   "start": 18.36,
+   "end": 18.8
+  },
+  {
+   "text": "she's",
+   "line": 4,
+   "start": 18.8,
+   "end": 19.24
+  },
+  {
+   "text": "nowhere",
+   "line": 4,
+   "start": 19.24,
+   "end": 19.76
+  },
+  {
+   "text": "to",
+   "line": 4,
+   "start": 19.76,
+   "end": 19.88
+  },
+  {
+   "text": "be",
+   "line": 4,
+   "start": 19.88,
+   "end": 20.12
+  },
+  {
+   "text": "seen.",
+   "line": 4,
+   "start": 20.12,
+   "end": 20.31
+  },
+  {
+   "text": "But",
+   "line": 5,
+   "start": 20.68,
+   "end": 21.0
+  },
+  {
+   "text": "at",
+   "line": 5,
+   "start": 21.0,
+   "end": 21.32
+  },
+  {
+   "text": "night\u2026",
+   "line": 5,
+   "start": 21.32,
+   "end": 21.51
+  },
+  {
+   "text": "she",
+   "line": 5,
+   "start": 21.96,
+   "end": 22.28
+  },
+  {
+   "text": "appears",
+   "line": 5,
+   "start": 22.28,
+   "end": 22.84
+  },
+  {
+   "text": "beneath",
+   "line": 5,
+   "start": 22.84,
+   "end": 23.24
+  },
+  {
+   "text": "the",
+   "line": 5,
+   "start": 23.24,
+   "end": 23.4
+  },
+  {
+   "text": "banana",
+   "line": 5,
+   "start": 23.4,
+   "end": 23.96
+  },
+  {
+   "text": "leaves,",
+   "line": 5,
+   "start": 23.96,
+   "end": 24.22
+  },
+  {
+   "text": "wearing",
+   "line": 5,
+   "start": 24.44,
+   "end": 24.8
+  },
+  {
+   "text": "a",
+   "line": 5,
+   "start": 24.8,
+   "end": 24.92
+  },
+  {
+   "text": "beautiful",
+   "line": 5,
+   "start": 24.96,
+   "end": 25.6
+  },
+  {
+   "text": "green",
+   "line": 5,
+   "start": 25.6,
+   "end": 26.04
+  },
+  {
+   "text": "dress.",
+   "line": 5,
+   "start": 26.04,
+   "end": 26.16
+  },
+  {
+   "text": "One",
+   "line": 6,
+   "start": 26.92,
+   "end": 27.32
+  },
+  {
+   "text": "night,",
+   "line": 6,
+   "start": 27.32,
+   "end": 27.67
+  },
+  {
+   "text": "a",
+   "line": 6,
+   "start": 27.72,
+   "end": 28.0
+  },
+  {
+   "text": "young",
+   "line": 6,
+   "start": 28.0,
+   "end": 28.32
+  },
+  {
+   "text": "man",
+   "line": 6,
+   "start": 28.32,
+   "end": 28.56
+  },
+  {
+   "text": "was",
+   "line": 6,
+   "start": 28.56,
+   "end": 28.8
+  },
+  {
+   "text": "walking",
+   "line": 6,
+   "start": 28.8,
+   "end": 29.24
+  },
+  {
+   "text": "home",
+   "line": 6,
+   "start": 29.24,
+   "end": 29.52
+  },
+  {
+   "text": "when",
+   "line": 6,
+   "start": 29.52,
+   "end": 29.68
+  },
+  {
+   "text": "he",
+   "line": 6,
+   "start": 29.68,
+   "end": 29.88
+  },
+  {
+   "text": "saw",
+   "line": 6,
+   "start": 29.88,
+   "end": 30.04
+  },
+  {
+   "text": "a",
+   "line": 6,
+   "start": 30.04,
+   "end": 30.16
+  },
+  {
+   "text": "beautiful",
+   "line": 6,
+   "start": 30.2,
+   "end": 30.8
+  },
+  {
+   "text": "woman",
+   "line": 6,
+   "start": 30.8,
+   "end": 31.16
+  },
+  {
+   "text": "standing",
+   "line": 6,
+   "start": 31.16,
+   "end": 31.6
+  },
+  {
+   "text": "beside",
+   "line": 6,
+   "start": 31.6,
+   "end": 31.92
+  },
+  {
+   "text": "a",
+   "line": 6,
+   "start": 31.92,
+   "end": 32.04
+  },
+  {
+   "text": "banana",
+   "line": 6,
+   "start": 32.04,
+   "end": 32.64
+  },
+  {
+   "text": "tree.",
+   "line": 6,
+   "start": 32.64,
+   "end": 33.285
+  },
+  {
+   "text": "She",
+   "line": 7,
+   "start": 33.285,
+   "end": 33.485
+  },
+  {
+   "text": "smiled",
+   "line": 7,
+   "start": 33.485,
+   "end": 34.005
+  },
+  {
+   "text": "at",
+   "line": 7,
+   "start": 34.005,
+   "end": 34.205
+  },
+  {
+   "text": "him.",
+   "line": 7,
+   "start": 34.205,
+   "end": 34.605
+  },
+  {
+   "text": "He",
+   "line": 8,
+   "start": 34.605,
+   "end": 34.925
+  },
+  {
+   "text": "asked",
+   "line": 8,
+   "start": 34.925,
+   "end": 35.285
+  },
+  {
+   "text": "if",
+   "line": 8,
+   "start": 35.285,
+   "end": 35.445
+  },
+  {
+   "text": "she",
+   "line": 8,
+   "start": 35.445,
+   "end": 35.605
+  },
+  {
+   "text": "needed",
+   "line": 8,
+   "start": 35.605,
+   "end": 36.045
+  },
+  {
+   "text": "help.",
+   "line": 8,
+   "start": 36.045,
+   "end": 36.31
+  },
+  {
+   "text": "She",
+   "line": 9,
+   "start": 36.565,
+   "end": 36.805
+  },
+  {
+   "text": "didn't",
+   "line": 9,
+   "start": 36.805,
+   "end": 37.285
+  },
+  {
+   "text": "answer.",
+   "line": 9,
+   "start": 37.285,
+   "end": 37.49
+  },
+  {
+   "text": "Instead,",
+   "line": 10,
+   "start": 37.885,
+   "end": 38.63
+  },
+  {
+   "text": "she",
+   "line": 10,
+   "start": 38.725,
+   "end": 39.045
+  },
+  {
+   "text": "slowly",
+   "line": 10,
+   "start": 39.045,
+   "end": 39.725
+  },
+  {
+   "text": "pointed",
+   "line": 10,
+   "start": 39.725,
+   "end": 40.165
+  },
+  {
+   "text": "toward",
+   "line": 10,
+   "start": 40.165,
+   "end": 40.485
+  },
+  {
+   "text": "the",
+   "line": 10,
+   "start": 40.485,
+   "end": 40.645
+  },
+  {
+   "text": "tree",
+   "line": 10,
+   "start": 40.645,
+   "end": 41.005
+  },
+  {
+   "text": "behind",
+   "line": 10,
+   "start": 41.005,
+   "end": 41.5
+  },
+  {
+   "text": "her.",
+   "line": 10,
+   "start": 41.525,
+   "end": 41.925
+  },
+  {
+   "text": "He",
+   "line": 11,
+   "start": 41.925,
+   "end": 42.245
+  },
+  {
+   "text": "stepped",
+   "line": 11,
+   "start": 42.245,
+   "end": 42.765
+  },
+  {
+   "text": "closer.",
+   "line": 11,
+   "start": 42.765,
+   "end": 43.12
+  },
+  {
+   "text": "Then",
+   "line": 12,
+   "start": 43.565,
+   "end": 44.045
+  },
+  {
+   "text": "he",
+   "line": 12,
+   "start": 44.045,
+   "end": 44.165
+  },
+  {
+   "text": "noticed",
+   "line": 12,
+   "start": 44.365,
+   "end": 44.885
+  },
+  {
+   "text": "something",
+   "line": 12,
+   "start": 44.885,
+   "end": 45.285
+  },
+  {
+   "text": "strange.",
+   "line": 12,
+   "start": 45.285,
+   "end": 45.6
+  },
+  {
+   "text": "Her",
+   "line": 13,
+   "start": 46.165,
+   "end": 46.525
+  },
+  {
+   "text": "feet",
+   "line": 13,
+   "start": 46.525,
+   "end": 46.965
+  },
+  {
+   "text": "weren't",
+   "line": 13,
+   "start": 46.965,
+   "end": 47.365
+  },
+  {
+   "text": "touching",
+   "line": 13,
+   "start": 47.365,
+   "end": 47.765
+  },
+  {
+   "text": "the",
+   "line": 13,
+   "start": 47.765,
+   "end": 48.045
+  },
+  {
+   "text": "ground.",
+   "line": 13,
+   "start": 48.045,
+   "end": 48.165
+  },
+  {
+   "text": "He",
+   "line": 14,
+   "start": 48.889,
+   "end": 49.009
+  },
+  {
+   "text": "remembered",
+   "line": 14,
+   "start": 48.969,
+   "end": 49.489
+  },
+  {
+   "text": "the",
+   "line": 14,
+   "start": 49.489,
+   "end": 49.649
+  },
+  {
+   "text": "warning",
+   "line": 14,
+   "start": 49.649,
+   "end": 50.049
+  },
+  {
+   "text": "his",
+   "line": 14,
+   "start": 50.049,
+   "end": 50.209
+  },
+  {
+   "text": "grandmother",
+   "line": 14,
+   "start": 50.209,
+   "end": 50.769
+  },
+  {
+   "text": "had",
+   "line": 14,
+   "start": 50.769,
+   "end": 50.969
+  },
+  {
+   "text": "given",
+   "line": 14,
+   "start": 50.969,
+   "end": 51.289
+  },
+  {
+   "text": "him:",
+   "line": 14,
+   "start": 51.289,
+   "end": 51.729
+  },
+  {
+   "text": "\"If",
+   "line": 15,
+   "start": 51.729,
+   "end": 51.969
+  },
+  {
+   "text": "you",
+   "line": 15,
+   "start": 51.969,
+   "end": 52.17
+  },
+  {
+   "text": "ever",
+   "line": 15,
+   "start": 52.209,
+   "end": 52.529
+  },
+  {
+   "text": "meet",
+   "line": 15,
+   "start": 52.529,
+   "end": 52.849
+  },
+  {
+   "text": "a",
+   "line": 15,
+   "start": 52.849,
+   "end": 52.969
+  },
+  {
+   "text": "woman",
+   "line": 15,
+   "start": 52.969,
+   "end": 53.249
+  },
+  {
+   "text": "beneath",
+   "line": 15,
+   "start": 53.249,
+   "end": 53.609
+  },
+  {
+   "text": "a",
+   "line": 15,
+   "start": 53.609,
+   "end": 53.729
+  },
+  {
+   "text": "banana",
+   "line": 15,
+   "start": 53.689,
+   "end": 54.169
+  },
+  {
+   "text": "tree",
+   "line": 15,
+   "start": 54.169,
+   "end": 54.449
+  },
+  {
+   "text": "at",
+   "line": 15,
+   "start": 54.449,
+   "end": 54.689
+  },
+  {
+   "text": "night\u2026",
+   "line": 15,
+   "start": 54.689,
+   "end": 55.289
+  },
+  {
+   "text": "NEVER",
+   "line": 15,
+   "start": 55.289,
+   "end": 55.81
+  },
+  {
+   "text": "follow",
+   "line": 15,
+   "start": 55.929,
+   "end": 56.409
+  },
+  {
+   "text": "her.\"",
+   "line": 15,
+   "start": 56.409,
+   "end": 56.889
+  },
+  {
+   "text": "He",
+   "line": 16,
+   "start": 56.889,
+   "end": 57.209
+  },
+  {
+   "text": "turned",
+   "line": 16,
+   "start": 57.209,
+   "end": 57.649
+  },
+  {
+   "text": "and",
+   "line": 16,
+   "start": 57.649,
+   "end": 57.969
+  },
+  {
+   "text": "ran.",
+   "line": 16,
+   "start": 57.969,
+   "end": 58.31
+  },
+  {
+   "text": "But",
+   "line": 17,
+   "start": 58.449,
+   "end": 58.809
+  },
+  {
+   "text": "when",
+   "line": 17,
+   "start": 58.809,
+   "end": 58.969
+  },
+  {
+   "text": "he",
+   "line": 17,
+   "start": 58.969,
+   "end": 59.169
+  },
+  {
+   "text": "reached",
+   "line": 17,
+   "start": 59.169,
+   "end": 59.609
+  },
+  {
+   "text": "home,",
+   "line": 17,
+   "start": 59.609,
+   "end": 59.81
+  },
+  {
+   "text": "his",
+   "line": 17,
+   "start": 59.929,
+   "end": 60.209
+  },
+  {
+   "text": "grandmother",
+   "line": 17,
+   "start": 60.209,
+   "end": 60.809
+  },
+  {
+   "text": "was",
+   "line": 17,
+   "start": 60.809,
+   "end": 61.009
+  },
+  {
+   "text": "waiting",
+   "line": 17,
+   "start": 61.009,
+   "end": 61.369
+  },
+  {
+   "text": "at",
+   "line": 17,
+   "start": 61.369,
+   "end": 61.489
+  },
+  {
+   "text": "the",
+   "line": 17,
+   "start": 61.489,
+   "end": 61.649
+  },
+  {
+   "text": "door.",
+   "line": 17,
+   "start": 61.649,
+   "end": 61.77
+  },
+  {
+   "text": "She",
+   "line": 18,
+   "start": 62.169,
+   "end": 62.449
+  },
+  {
+   "text": "looked",
+   "line": 18,
+   "start": 62.449,
+   "end": 62.769
+  },
+  {
+   "text": "terrified.",
+   "line": 18,
+   "start": 62.769,
+   "end": 63.29
+  },
+  {
+   "text": "She",
+   "line": 19,
+   "start": 63.689,
+   "end": 63.969
+  },
+  {
+   "text": "grabbed",
+   "line": 19,
+   "start": 63.969,
+   "end": 64.409
+  },
+  {
+   "text": "his",
+   "line": 19,
+   "start": 64.409,
+   "end": 64.569
+  },
+  {
+   "text": "arm",
+   "line": 19,
+   "start": 64.569,
+   "end": 64.849
+  },
+  {
+   "text": "and",
+   "line": 19,
+   "start": 64.849,
+   "end": 65.009
+  },
+  {
+   "text": "whispered:",
+   "line": 19,
+   "start": 65.009,
+   "end": 65.36
+  },
+  {
+   "text": "\"You",
+   "line": 20,
+   "start": 65.704,
+   "end": 65.943
+  },
+  {
+   "text": "saw",
+   "line": 20,
+   "start": 65.943,
+   "end": 66.264
+  },
+  {
+   "text": "her,",
+   "line": 20,
+   "start": 66.264,
+   "end": 66.49
+  },
+  {
+   "text": "didn't",
+   "line": 20,
+   "start": 66.583,
+   "end": 66.983
+  },
+  {
+   "text": "you?\"",
+   "line": 20,
+   "start": 66.983,
+   "end": 67.17
+  },
+  {
+   "text": "He",
+   "line": 21,
+   "start": 67.463,
+   "end": 67.783
+  },
+  {
+   "text": "nodded.",
+   "line": 21,
+   "start": 67.783,
+   "end": 68.23
+  },
+  {
+   "text": "His",
+   "line": 22,
+   "start": 68.463,
+   "end": 68.783
+  },
+  {
+   "text": "grandmother",
+   "line": 22,
+   "start": 68.783,
+   "end": 69.383
+  },
+  {
+   "text": "started",
+   "line": 22,
+   "start": 69.383,
+   "end": 69.863
+  },
+  {
+   "text": "crying.",
+   "line": 22,
+   "start": 69.863,
+   "end": 70.14
+  },
+  {
+   "text": "\"Then",
+   "line": 23,
+   "start": 70.624,
+   "end": 70.983
+  },
+  {
+   "text": "why\u2026\"",
+   "line": 23,
+   "start": 70.983,
+   "end": 71.49
+  },
+  {
+   "text": "she",
+   "line": 23,
+   "start": 71.503,
+   "end": 71.863
+  },
+  {
+   "text": "whispered\u2026",
+   "line": 23,
+   "start": 71.863,
+   "end": 72.4
+  },
+  {
+   "text": "\"Is",
+   "line": 24,
+   "start": 72.664,
+   "end": 72.943
+  },
+  {
+   "text": "she",
+   "line": 24,
+   "start": 72.943,
+   "end": 73.223
+  },
+  {
+   "text": "standing",
+   "line": 24,
+   "start": 73.223,
+   "end": 73.743
+  },
+  {
+   "text": "behind",
+   "line": 24,
+   "start": 73.743,
+   "end": 74.263
+  },
+  {
+   "text": "you?\"",
+   "line": 24,
+   "start": 74.263,
+   "end": 74.39
+  },
+  {
+   "text": "He",
+   "line": 25,
+   "start": 74.664,
+   "end": 74.983
+  },
+  {
+   "text": "slowly",
+   "line": 25,
+   "start": 74.983,
+   "end": 75.664
+  },
+  {
+   "text": "turned",
+   "line": 25,
+   "start": 75.664,
+   "end": 76.023
+  },
+  {
+   "text": "around.",
+   "line": 25,
+   "start": 76.023,
+   "end": 76.31
+  },
+  {
+   "text": "Nobody",
+   "line": 26,
+   "start": 76.704,
+   "end": 77.383
+  },
+  {
+   "text": "was",
+   "line": 26,
+   "start": 77.383,
+   "end": 77.664
+  },
+  {
+   "text": "there.",
+   "line": 26,
+   "start": 77.664,
+   "end": 77.784
+  },
+  {
+   "text": "Then",
+   "line": 27,
+   "start": 78.183,
+   "end": 78.584
+  },
+  {
+   "text": "his",
+   "line": 27,
+   "start": 78.584,
+   "end": 78.903
+  },
+  {
+   "text": "grandmother",
+   "line": 27,
+   "start": 78.903,
+   "end": 79.544
+  },
+  {
+   "text": "looked",
+   "line": 27,
+   "start": 79.544,
+   "end": 79.783
+  },
+  {
+   "text": "at",
+   "line": 27,
+   "start": 79.783,
+   "end": 79.903
+  },
+  {
+   "text": "the",
+   "line": 27,
+   "start": 79.863,
+   "end": 79.983
+  },
+  {
+   "text": "banana",
+   "line": 27,
+   "start": 79.983,
+   "end": 80.463
+  },
+  {
+   "text": "leaves",
+   "line": 27,
+   "start": 80.463,
+   "end": 80.823
+  },
+  {
+   "text": "outside\u2026",
+   "line": 27,
+   "start": 80.823,
+   "end": 81.21
+  },
+  {
+   "text": "And",
+   "line": 28,
+   "start": 81.44,
+   "end": 81.64
+  },
+  {
+   "text": "whispered:",
+   "line": 28,
+   "start": 81.64,
+   "end": 82.14
+  },
+  {
+   "text": "\"Oh",
+   "line": 29,
+   "start": 82.44,
+   "end": 82.88
+  },
+  {
+   "text": "no\u2026\"",
+   "line": 29,
+   "start": 82.88,
+   "end": 83.25
+  },
+  {
+   "text": "\"She's",
+   "line": 30,
+   "start": 83.4,
+   "end": 83.92
+  },
+  {
+   "text": "not",
+   "line": 30,
+   "start": 83.92,
+   "end": 84.2
+  },
+  {
+   "text": "behind",
+   "line": 30,
+   "start": 84.2,
+   "end": 84.64
+  },
+  {
+   "text": "you",
+   "line": 30,
+   "start": 84.64,
+   "end": 84.84
+  },
+  {
+   "text": "anymore.\"",
+   "line": 30,
+   "start": 84.84,
+   "end": 85.23
+  },
+  {
+   "text": "\"Look",
+   "line": 31,
+   "start": 85.72,
+   "end": 86.12
+  },
+  {
+   "text": "up.\"",
+   "line": 31,
+   "start": 86.12,
+   "end": 86.37
+  }
+ ]
+}

@@ -8,8 +8,8 @@ import {canvasTexture} from '../../three/textures';
  * at the waist; the elder a white blouse, dark pha sin and a sabai shawl, hair cropped short.
  * Feet at the group origin, faces +z. About 1.58 m tall when standing.
  */
-export type HumanFace = 'smile' | 'neutral' | 'sleep' | 'possessed' | 'avert' | 'wake' | 'elder' | 'krasue' | 'tired';
-export type Outfit = 'woman' | 'man' | 'elder' | 'robe';
+export type HumanFace = 'smile' | 'neutral' | 'sleep' | 'possessed' | 'avert' | 'wake' | 'elder' | 'krasue' | 'tired' | 'tani' | 'scared' | 'elderFear' | 'elderCry';
+export type Outfit = 'woman' | 'man' | 'elder' | 'robe' | 'tani' | 'granny';
 
 export type HumanPose = {
   hipY?: number; // 0.88 standing, ~0.45 crouching, ~0.14 sitting on a mat
@@ -37,12 +37,15 @@ export type HumanPose = {
 const isPossessed = (f: HumanFace) => f === 'possessed' || f === 'avert' || f === 'wake' || f === 'krasue';
 
 type Hair = 'long' | 'bun' | 'crop' | 'short' | 'hood';
-type Look = {skin: string; top: string; skirt: string; pattern: 'woman' | 'elder' | null; hair: string; style: Hair; messy: boolean; sabai: boolean; waistCloth: boolean};
+type Look = {skin: string; top: string; skirt: string; pattern: 'woman' | 'elder' | 'tani' | null; hair: string; style: Hair; messy: boolean; sabai: boolean; waistCloth: boolean; sabaiColor?: string};
 
 const LOOKS = (outfit: Outfit, face: HumanFace): Look => {
   const possessed = isPossessed(face);
   if (outfit === 'man') return {skin: '#b5825a', top: '#2b3550', skirt: '#22232a', pattern: null, hair: '#121010', style: 'short', messy: false, sabai: false, waistCloth: true};
   if (outfit === 'robe') return {skin: '#8a6a52', top: '#2a2420', skirt: '#2a2420', pattern: null, hair: '#0d0b0a', style: 'hood', messy: false, sabai: false, waistCloth: false};
+  // Nang Tani: a green silk chut thai (blouse, pha sin with a gold border, a gold sabai over the left shoulder), long black hair
+  if (outfit === 'granny') return {skin: '#a8784f', top: '#b9b1a1', skirt: '#2a2434', pattern: 'elder', hair: '#5e5a56', style: 'bun', messy: false, sabai: true, waistCloth: false};
+  if (outfit === 'tani') return {skin: '#d2a984', top: '#2c6a45', skirt: '#1f5a3a', pattern: 'tani', hair: '#0a0808', style: 'long', messy: false, sabai: true, waistCloth: false, sabaiColor: '#b8913c'};
   if (outfit === 'elder') return {skin: '#a8784f', top: '#e2dbcd', skirt: '#2a2434', pattern: 'elder', hair: '#5a5650', style: 'crop', messy: false, sabai: true, waistCloth: false};
   if (face === 'krasue') return {skin: '#c9c7bf', top: '#3a4a5c', skirt: '#4a1a22', pattern: 'woman', hair: '#070606', style: 'long', messy: true, sabai: false, waistCloth: false};
   if (face === 'tired') return {skin: '#b99a80', top: '#3a4a5c', skirt: '#4a1a22', pattern: 'woman', hair: '#0c0a09', style: 'long', messy: true, sabai: false, waistCloth: false};
@@ -62,15 +65,15 @@ const LOOKS = (outfit: Outfit, face: HumanFace): Look => {
 
 // --- textures -------------------------------------------------------------------
 /** Woven pha sin: horizontal bands of mudmee (ikat) zigzags and a plain hem. */
-const phaSin = (kind: 'woman' | 'elder') =>
+const phaSin = (kind: 'woman' | 'elder' | 'tani') =>
   canvasTexture(
     `phasin-${kind}`,
     128,
     512,
     (ctx, w, h) => {
-      const base = kind === 'woman' ? '#6a1f2a' : '#2a2434';
-      const a = kind === 'woman' ? '#c9a24a' : '#6f6a8a';
-      const b = kind === 'woman' ? '#2f6f72' : '#4a4560';
+      const base = kind === 'woman' ? '#6a1f2a' : kind === 'tani' ? '#1f5a3a' : '#2a2434';
+      const a = kind === 'woman' ? '#c9a24a' : kind === 'tani' ? '#d6b25a' : '#6f6a8a';
+      const b = kind === 'woman' ? '#2f6f72' : kind === 'tani' ? '#123d27' : '#4a4560';
       ctx.fillStyle = base;
       ctx.fillRect(0, 0, w, h);
       // body of the skirt: thin ikat stripes
@@ -86,7 +89,7 @@ const phaSin = (kind: 'woman' | 'elder') =>
       ctx.fillRect(0, h * 0.8, w, h * 0.08);
       ctx.fillStyle = a;
       for (let x = 0; x < w; x += 16) ctx.fillRect(x + 4, h * 0.82, 8, h * 0.04);
-      ctx.fillStyle = kind === 'woman' ? '#3a0f16' : '#18141f';
+      ctx.fillStyle = kind === 'woman' ? '#3a0f16' : kind === 'tani' ? '#b8913c' : '#18141f';
       ctx.fillRect(0, h * 0.9, w, h * 0.1);
     },
     {repeat: [5, 1]},
@@ -297,7 +300,10 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   if (kind === 'tired') {
     for (const s of [-1, 1]) shade(cx + s * 122, eyeY + 30, 80, 42, 0.55, '40,24,30'); // dark rings under the eyes
   }
-  if (kind === 'elder') {
+  const elderly = kind === 'elder' || kind === 'elderFear' || kind === 'elderCry';
+  const afraid = kind === 'scared' || kind === 'elderFear';
+  if (kind === 'elderCry' || afraid) for (const s of [-1, 1]) shade(cx + s * 122, eyeY + 34, 76, 36, 0.35, '90,40,40'); // reddened, swollen lids
+  if (elderly) {
     ctx.strokeStyle = 'rgba(70,40,25,0.45)';
     ctx.lineWidth = 4;
     for (const s of [-1, 1]) {
@@ -322,7 +328,7 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   // eyes: almond-shaped; possessed eyes are solid black (the glowing pupil is a separate mesh)
   for (const s of [-1, 1]) {
     const ex = cx + s * 122;
-    const open = kind === 'sleep' ? 0 : kind === 'wake' || kind === 'krasue' ? 1.3 : kind === 'smile' ? 0.55 : kind === 'tired' ? 0.5 : 0.85;
+    const open = kind === 'sleep' ? 0 : kind === 'wake' || kind === 'krasue' ? 1.3 : afraid ? 1.35 : kind === 'elderCry' ? 0.42 : kind === 'tani' ? 0.62 : kind === 'smile' ? 0.55 : kind === 'tired' ? 0.5 : 0.85;
     if (open === 0) {
       ctx.strokeStyle = ink;
       ctx.lineWidth = 6;
@@ -358,9 +364,18 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
       ctx.fill();
     }
     ctx.restore();
-    // upper lid
+    // upper lid (Nang Tani: a long dark liner flicked up at the outer corner, and lashes)
+    if (kind === 'tani') {
+      // a long dark liner flicked up at the outer corner
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(ex + s * 60, eyeY - 6);
+      ctx.quadraticCurveTo(ex + s * 80, eyeY - 14, ex + s * 92, eyeY - 26);
+      ctx.stroke();
+    }
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 8;
+    ctx.lineWidth = kind === 'tani' ? 10 : 8;
     ctx.beginPath();
     ctx.moveTo(ex - s * 64, eyeY + 4);
     ctx.quadraticCurveTo(ex - s * 10, eyeY - ry * 1.6, ex + s * 66, eyeY - 7);
@@ -368,12 +383,14 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   }
   // brows: straight and fine (heavy and pulled down when possessed)
   ctx.strokeStyle = ink;
-  ctx.lineWidth = kind === 'elder' ? 8 : possessed ? 13 : 10;
+  ctx.lineWidth = elderly ? 8 : possessed ? 13 : kind === 'tani' ? 7 : 10;
   for (const s of [-1, 1]) {
-    const y0 = eyeY - (kind === 'wake' ? 70 : possessed ? 50 : 62);
+    const y0 = eyeY - (kind === 'wake' ? 70 : possessed ? 50 : afraid ? 84 : kind === 'tani' ? 66 : 62);
+    // afraid / crying: the inner ends of the brows pulled up
+    const inner = afraid ? -22 : kind === 'elderCry' ? -20 : possessed ? 10 : 0;
     ctx.beginPath();
-    ctx.moveTo(cx + s * 66, y0 + (possessed ? 10 : 0));
-    ctx.quadraticCurveTo(cx + s * 120, y0 - 10, cx + s * 182, y0 + 2);
+    ctx.moveTo(cx + s * 66, y0 + inner);
+    ctx.quadraticCurveTo(cx + s * 120, y0 - 10, cx + s * 182, y0 + 2 + (kind === 'elderCry' ? 14 : 0));
     ctx.stroke();
   }
   // nose: soft wings
@@ -386,7 +403,55 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   ctx.stroke();
   // mouth
   const my = eyeY + 172;
-  if (kind === 'smile') {
+  if (kind === 'tani') {
+    // red lips in a small closed smile
+    for (const s of [-1, 1]) shade(cx + s * 150, eyeY + 96, 64, 44, 0.22, '200,80,80'); // blush
+    ctx.fillStyle = '#a3262e';
+    ctx.beginPath();
+    ctx.moveTo(cx - 62, my - 14);
+    ctx.quadraticCurveTo(cx - 24, my - 20, cx, my - 10);
+    ctx.quadraticCurveTo(cx + 24, my - 20, cx + 62, my - 14);
+    ctx.quadraticCurveTo(cx, my + 30, cx - 62, my - 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(60,10,14,0.9)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 66, my - 18);
+    ctx.quadraticCurveTo(cx, my + 10, cx + 66, my - 18);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,220,220,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 10, my + 8, 14, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (afraid) {
+    // a small, open, frightened mouth
+    ctx.fillStyle = '#1a0c0a';
+    ctx.beginPath();
+    ctx.ellipse(cx, my + 6, 30, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(120,50,40,0.9)';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  } else if (kind === 'elderCry') {
+    // mouth pulled down at the corners, and tears running from both eyes
+    ctx.strokeStyle = 'rgba(70,24,20,0.95)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(cx - 52, my + 14);
+    ctx.quadraticCurveTo(cx, my - 12, cx + 52, my + 14);
+    ctx.stroke();
+    for (const s of [-1, 1]) {
+      const g = ctx.createLinearGradient(0, eyeY + 20, 0, eyeY + 200);
+      g.addColorStop(0, 'rgba(235,245,255,0.75)');
+      g.addColorStop(1, 'rgba(235,245,255,0)');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 90, eyeY + 22);
+      ctx.quadraticCurveTo(cx + s * 96, eyeY + 110, cx + s * 88, eyeY + 200);
+      ctx.stroke();
+    }
+  } else if (kind === 'smile') {
     ctx.fillStyle = '#7a3a33';
     ctx.beginPath();
     ctx.moveTo(cx - 56, my - 8);
@@ -539,6 +604,7 @@ const geo = {
   capBun: hairCap(0.41, 0.63, 0.88, 0.018),
   capShort: hairCap(0.4, 0.58, 0.86, 0.014),
   capCrop: hairCap(0.39, 0.56, 0.84, 0.01),
+  capGranny: hairCap(0.36, 0.48, 0.86, 0.012),
   lock: new THREE.PlaneGeometry(1, 1, 1, 6),
 };
 
@@ -553,6 +619,28 @@ const textured = (key: string, map: THREE.Texture) => {
   return matCache.get(key)!;
 };
 const glowPupil = new THREE.MeshBasicMaterial({color: '#e9f3b8'});
+/** A gold sabai band drawn round the torso's UVs: from the left shoulder, across the chest to the right side. */
+const sashTex = () =>
+  canvasTexture('tani-sash', 512, 256, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    for (let x = 0; x < w; x++) {
+      const u = x / w;
+      const v = 0.6 + 0.36 * Math.cos(2 * Math.PI * (u - 0.86));
+      const y = (1 - v) * h;
+      ctx.fillStyle = '#c8c8c8';
+      ctx.fillRect(x, y - 22, 1, 44);
+      // woven edge stripes and a small pattern down the middle
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y - 22, 1, 4);
+      ctx.fillRect(x, y + 18, 1, 4);
+      if (x % 12 < 6) ctx.fillRect(x, y - 3, 1, 6);
+    }
+  });
+const sashMat = (color: string, metal: number) => {
+  const k = 'sash-' + color;
+  if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({map: sashTex(), color, alphaTest: 0.5, roughness: 0.5, metalness: metal, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1}));
+  return matCache.get(k)!;
+};
 const glowRed = new THREE.MeshBasicMaterial({color: '#ff2a14'});
 /** Strand material tinted by the hair colour (the textures are light grey). Cut out, not blended, so it
  *  never sorts wrong or flickers. */
@@ -662,7 +750,7 @@ export const Human: React.FC<HumanPose & {outfit?: Outfit; face: HumanFace; posi
   );
   const skirtMat = look.pattern ? textured(`skirt-${look.pattern}`, phaSin(look.pattern)) : mat(look.skirt);
   const standing = thigh > -0.35;
-  const skirted = outfit === 'woman' || outfit === 'elder';
+  const skirted = outfit === 'woman' || outfit === 'elder' || outfit === 'tani' || outfit === 'granny';
   const chest = 1 + Math.sin(breathe * 1.5) * 0.012;
   const possessed = isPossessed(face);
   const lookAside = face === 'avert' ? 0.012 : 0;
@@ -681,13 +769,21 @@ export const Human: React.FC<HumanPose & {outfit?: Outfit; face: HumanFace; posi
           {[-1, 1].map((s) => (
             <mesh key={s} geometry={geo.ball} material={mat(look.skin)} position={[s * 0.087, -0.005, -0.005]} scale={[0.012, 0.025, 0.016]} />
           ))}
+          {outfit === 'tani' && (
+            <group position={[0.082, 0.035, -0.03]} rotation={[0, 0.4, 0.3]}>
+              <mesh geometry={geo.ball} material={mat('#a3182a', 0.6)} scale={0.018} />
+              {[0, 1, 2, 3, 4, 5].map((k) => (
+                <mesh key={k} geometry={geo.ball} material={mat('#f2efe4', 0.7)} position={[Math.cos(k) * 0.02, -0.02 - k * 0.012, Math.sin(k) * 0.012 - 0.01]} scale={0.0085} />
+              ))}
+            </group>
+          )}
           {newHair ? (
             <>
           {/* hair: a cap that hugs the skull (same shape as the head) */}
           {look.style !== 'hood' && (
             <group scale={[0.86, 1.12, 0.98]}>
               <mesh
-                geometry={look.style === 'long' ? geo.capLong : look.style === 'bun' ? geo.capBun : look.style === 'crop' ? geo.capCrop : geo.capShort}
+                geometry={outfit === 'granny' ? geo.capGranny : look.style === 'long' ? geo.capLong : look.style === 'bun' ? geo.capBun : look.style === 'crop' ? geo.capCrop : geo.capShort}
                 material={scalpMat(look.hair)}
                 castShadow
               />
@@ -801,9 +897,17 @@ export const Human: React.FC<HumanPose & {outfit?: Outfit; face: HumanFace; posi
       {/* body */}
       <group position={[0, hipY + 0.05, 0]} rotation={[hunch, 0, 0]}>
         <mesh geometry={geo.torso} material={mat(look.top)} scale={[1, chest, 1]} castShadow receiveShadow />
-        {look.sabai && (
+        {(outfit === 'tani' || outfit === 'granny') && <mesh geometry={geo.torso} material={outfit === 'tani' ? sashMat('#d8b048', 0.2) : sashMat('#e6dfcf', 0)} scale={[1.035, chest * 1.01, 1.05]} castShadow />}
+        {look.sabai && outfit !== 'tani' && outfit !== 'granny' && (
           // the elder's sabai: a white shawl across the chest and over the left shoulder
-          <mesh geometry={geo.band} material={mat('#efe9dc')} position={[0.03, 0.27, 0.078]} rotation={[0.05, 0, -0.55]} scale={[0.11, 0.5, 0.01]} castShadow />
+          <mesh geometry={geo.band} material={mat(look.sabaiColor ?? '#efe9dc', look.sabaiColor ? 0.45 : 0.85)} position={[0.03, 0.27, 0.078]} rotation={[0.05, 0, -0.55]} scale={[0.11, 0.5, 0.01]} castShadow />
+        )}
+        {outfit === 'tani' && (
+          <group>
+            {/* a gold belt and a gold collar */}
+            <mesh geometry={geo.ring} material={mat('#c9a24a', 0.35)} position={[0, 0.02, 0]} scale={[0.137, 0.035, 0.092]} />
+            <mesh geometry={geo.ring} material={mat('#c9a24a', 0.35)} position={[0, 0.5, 0.005]} rotation={[0.25, 0, 0]} scale={[0.075, 0.02, 0.06]} />
+          </group>
         )}
         <Arm side={-1} pitch={armL + swingOf(1) * 0.6} out={outL} elbow={elbowL} curl={curl} look={look} />
         <Arm side={1} pitch={armR + swingOf(-1) * 0.6} out={outR} elbow={elbowR} curl={curl} look={look} />
@@ -823,6 +927,21 @@ export const LongHair: React.FC<{length?: number; sway?: number; color?: string}
     {[-0.07, -0.03, 0.035, 0.072].map((x, i) => (
       <mesh key={i} geometry={geo.lock} material={lockMat(color)} position={[x, 0.02 - 0.22 * length, 0.09 - Math.abs(x) * 0.4]} rotation={[-0.06, 0, (x > 0 ? -1 : 1) * 0.08 + Math.sin(sway + i * 2) * 0.05]} scale={[0.035, 0.44 * length, 1]} />
     ))}
+  </group>
+);
+
+/** Strands of long hair hanging straight down from the origin (seen from below: hair hanging from above). */
+export const HangingLocks: React.FC<{count?: number; length?: number; spread?: number; sway?: number; color?: string}> = ({count = 9, length = 1.0, spread = 0.12, sway = 0, color = '#070606'}) => (
+  <group>
+    {Array.from({length: count}, (_, i) => {
+      const a = (i / count) * Math.PI * 2;
+      const l = length * (0.75 + ((i * 37) % 10) / 40);
+      return (
+        <group key={i} position={[Math.cos(a) * spread, 0, Math.sin(a) * spread * 0.6]} rotation={[Math.sin(sway + i) * 0.04, a, Math.sin(sway * 1.3 + i * 2) * 0.05]}>
+          <mesh geometry={geo.lock} material={lockMat(color)} position={[0, -l / 2, 0]} scale={[0.05 + (i % 3) * 0.015, l, 1]} />
+        </group>
+      );
+    })}
   </group>
 );
 

@@ -8,6 +8,7 @@ import {DURATION_FRAMES as SEVENTEEN_FRAMES, FPS as SEVENTEEN_FPS, Seventeen} fr
 import {DURATION_FRAMES as UMB_FRAMES, FPS as UMB_FPS, UnderMyBed} from './videos/sister/UnderMyBed';
 import {DURATION_FRAMES as SU_FRAMES, FPS as SU_FPS, StillUpstairs} from './videos/grandma/StillUpstairs';
 import {DURATION_FRAMES as IMW_FRAMES, FPS as IMW_FPS, InsideMyWalls} from './videos/walls/InsideMyWalls';
+import {DURATION_FRAMES as NT_FRAMES, FPS as NT_FPS, NangTani} from './videos/nangtani/NangTani';
 import {DURATION_FRAMES as THREE_AM_FRAMES, FPS as THREE_AM_FPS, ThreeAM} from './videos/3am/ThreeAM';
 
 export const Root: React.FC = () => (
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (
     <Composition id="Seventeen" component={Seventeen} durationInFrames={SEVENTEEN_FRAMES} fps={SEVENTEEN_FPS} width={1080} height={1920} />
     <Composition id="UnderMyBed" component={UnderMyBed} durationInFrames={UMB_FRAMES} fps={UMB_FPS} width={1080} height={1920} />
     <Composition id="StillUpstairs" component={StillUpstairs} durationInFrames={SU_FRAMES} fps={SU_FPS} width={1080} height={1920} />
+    <Composition id="NangTani" component={NangTani} durationInFrames={NT_FRAMES} fps={NT_FPS} width={1080} height={1920} />
     <Composition id="InsideMyWalls" component={InsideMyWalls} durationInFrames={IMW_FRAMES} fps={IMW_FPS} width={1080} height={1920} />
   </>
 );

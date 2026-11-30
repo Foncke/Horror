@@ -34,6 +34,9 @@
     "grandma:render": "remotion render StillUpstairs out/StillUpstairs.mp4",
     "walls:align": "python3 tools/align.py projects/walls/voice.mp3 projects/walls/script.txt projects/walls/timings.json",
     "walls:mix": "python3 projects/walls/mix.py",
+    "nangtani:voice": "python3 projects/nangtani/join_voices.py",
+    "nangtani:mix": "python3 projects/nangtani/mix.py",
+    "nangtani:render": "remotion render NangTani out/NangTani.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

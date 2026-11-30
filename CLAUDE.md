@@ -175,3 +175,20 @@ officer shows her (`heldPhotoTexture`, also the one picked off the wall) is her 
 past the edge of the hole; no flash bloom (it swallowed her face), no fallen plaster in it. She stands still on moving day.
 The building (`Exterior`): recessed sash windows with lintels, stone base, cornice, fire escape, water tower, neighbours,
 her silhouette in her lit top-floor window. Anything on a facade must sit in front of the brick box's face (z > 0).
+
+## "Nang Tani" (tenth video) is finished and rendered
+`projects/nangtani/` (script with my accepted fixes, guide.md = owner's sound guide + title, join_voices.py, mix.py),
+`src/videos/nangtani/`, composition `NangTani`. `npm run nangtani:render` → `out/NangTani.mp4` (95.1 s, 5,706 frames,
+24.0 Mbps, 288 MB); uploaded as `renders/NangTani.mp4`.
+Voices: "Jack - Deep Dark Horror Narrator" narrates; "Grandma Oxley" speaks the grandmother's lines (15 the remembered
+warning, 20, the first two words of 23 "Then why…", 24, 29, 30); Lauren whispers "Look up." (31) after the cut to black and
+three seconds of silence (`voice_lauren.mp3`, aligned with `script_lauren.txt` into `timings_lauren.json`).
+The last shot looks down from the leaves: grandmother staring up at us, the boy below, Nang Tani's hair dropping into frame.
+Same 3D painted look as Phi Pop/Krasue (`Human` with NewHair on). New in Human.tsx (additions only, the older videos are
+unchanged): outfit `tani` (green silk chut thai, gold sabai drawn round the torso as a cut-out band, gold belt and collar,
+jasmine-and-rose ornament), outfit `granny` (grey bun, cream sabai band), faces `tani`, `scared`, `elderFear`, `elderCry`,
+and `HangingLocks`. Sets in `Scene.tsx`: the banana grove and path (`WildBanana`: torn leaves with alpha-tested shadows,
+suckers, bunches with the purple flower; the shrine tree with coloured cloth, marigolds and an offerings table), and
+grandmother's stilt house and yard. She floats 0.27 m up in every shot (the feet shot shows the gap). Music stops dead
+when grandmother first speaks (guide). Title "THE BANANA GHOST OF THAILAND" with a drawn Thai flag (Windows has no flag
+emoji); her name card นางตานี / NANG TANI.
