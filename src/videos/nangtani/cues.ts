@@ -20,10 +20,10 @@ export const cue = {
   ran: w(16, 'ran'),
   grabbed: w(19, 'grabbed'),
   turned: w(25, 'slowly'),
-  /** Hard cut to black after "She's not behind you anymore." (picture and sound); the whisper comes 3 s later. */
+  /** Hard cut to black after "She's not behind you anymore." (picture and sound), then 3 s of silent black (owner's choice: no whisper). */
   cut: LE(30) + 0.12,
   whisper: L(31),
-  end: LE(31) + 1.6,
+  end: LE(30) + 0.12 + 3.0,
 };
 
 export type SetName = 'grove' | 'house' | 'memory' | 'black';

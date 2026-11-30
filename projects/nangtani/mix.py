@@ -44,15 +44,15 @@ def env(points, n):
 # --- timing, matching src/videos/nangtani/cues.ts ----------------------------------------
 CUT = LE(30) + 0.12  # hard cut to black after "She's not behind you anymore."
 WHISPER = L(31)
-END = LE(31) + 1.6
+END = CUT + 3.0  # three seconds of silent black after the cut (the owner took the whisper out)
 GRAN_SPEAKS = L(15)  # the music stops here (her remembered warning)
 
 with tempfile.TemporaryDirectory() as d:
     subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(HERE / "voice.wav"), "-ac", "1", "-ar", str(SR), f"{d}/v.wav"], check=True)
     voice, _ = sf.read(f"{d}/v.wav", dtype="float32")
-N = max(int(END * SR), len(voice))
+N = int(END * SR)
 dur = N / SR
-voice = np.pad(voice, (0, N - len(voice))).astype(np.float64)
+voice = np.pad(voice, (0, max(0, N - len(voice))))[:N].astype(np.float64)
 voice = voice / np.max(np.abs(voice)) * db(-3)
 
 venv = np.convolve(np.abs(voice), np.ones(SR // 20) / (SR // 20), "same")
@@ -213,6 +213,7 @@ quiet[c0:] = 0
 quiet[c0 - int(0.03 * SR) : c0] = np.linspace(1, 0, int(0.03 * SR))
 beds *= quiet
 fx *= quiet
+voice *= quiet  # "Look up." is not used
 
 # --- master ------------------------------------------------------------------------------------
 delay = int(0.012 * SR)
@@ -226,4 +227,4 @@ stereo = np.tanh(stereo / ceiling) * ceiling
 out = ROOT / "public" / "nangtani" / "soundtrack.wav"
 out.parent.mkdir(parents=True, exist_ok=True)
 sf.write(out, stereo.astype(np.float32), SR, subtype="PCM_16")
-print(f"wrote {out.relative_to(ROOT)}  {dur:.2f}s  music stops {GRAN_SPEAKS:.2f}s  cut {CUT:.2f}s  whisper {WHISPER:.2f}s  peak {20 * np.log10(np.max(np.abs(stereo))):.1f} dBFS")
+print(f"wrote {out.relative_to(ROOT)}  {dur:.2f}s  music stops {GRAN_SPEAKS:.2f}s  cut {CUT:.2f}s  peak {20 * np.log10(np.max(np.abs(stereo))):.1f} dBFS")

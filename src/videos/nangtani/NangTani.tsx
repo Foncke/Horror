@@ -105,7 +105,7 @@ export const NangTani: React.FC = () => {
         accentColor="#d42a2a"
         y={0.7}
         yAt={(s) => (['smile', 'silent', 'name', 'strange', 'remember', 'terrified', 'sawher', 'cry', 'why', 'nod', 'leaves', 'ohno', 'warning'].includes(shotAt(s).id) ? 0.84 : 0.7)}
-        hidden={[[shots.find((s) => s.id === 'name')!.start, shots.find((s) => s.id === 'name')!.end - 0.02], [cue.cut, cue.whisper - 0.05]]}
+        hidden={[[shots.find((s) => s.id === 'name')!.start, shots.find((s) => s.id === 'name')!.end - 0.02], [cue.cut, cue.end + 1]]}
       />
 
       <Audio src={staticFile('nangtani/soundtrack.wav')} />
