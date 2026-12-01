@@ -27,7 +27,9 @@ export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 
   // Under My Bed: the little sister
   | 'sisScared' | 'sisWhisper' | 'sisCry' | 'sisScream' | 'sisSmile'
   // Still Upstairs: the grandmother
-  | 'grannySmile' | 'grannyDead';
+  | 'grannySmile' | 'grannyDead'
+  // the gas station: her mouth stretching open, far too wide
+  | 'gape';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -76,7 +78,7 @@ const drawFace = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: n
       return;
     }
     if (kind === 'blank') return;
-    if (kind === 'void' || kind === 'voidGrin') {
+    if (kind === 'void' || kind === 'voidGrin' || kind === 'gape') {
       // sunken grey sockets around the black eyes, and black streaks running down the cheeks
       for (const s of [-1, 1]) {
         const ex = cx + s * 108;
@@ -98,6 +100,18 @@ const drawFace = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: n
           ctx.fill();
         }
       }
+    }
+    if (kind === 'gape') {
+      // her jaw dropping open, far too long: a black hole of a mouth with a raw edge
+      ctx.fillStyle = '#4a1414';
+      ctx.beginPath();
+      ctx.ellipse(cx, eyeY + 215, 66, 150, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#030202';
+      ctx.beginPath();
+      ctx.ellipse(cx, eyeY + 220, 56, 138, 0, 0, Math.PI * 2);
+      ctx.fill();
+      return;
     }
     if (kind === 'void') {
       // the mimic's blank stare: black eyes (meshes), a flat line of a mouth
@@ -206,7 +220,7 @@ const drawFace = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: n
 const drawGirly = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   const cx = w / 2;
   const eyeY = h * 0.5;
-  const isDouble = kind === 'double' || kind === 'doubleWide' || kind === 'void' || kind === 'voidGrin';
+  const isDouble = kind === 'double' || kind === 'doubleWide' || kind === 'void' || kind === 'voidGrin' || kind === 'gape';
   if (!isDouble && kind !== 'grin' && kind !== 'blank') {
     for (const s of [-1, 1]) {
       const g = ctx.createRadialGradient(cx + s * 165, eyeY + 78, 4, cx + s * 165, eyeY + 78, 58);

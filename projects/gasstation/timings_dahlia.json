@@ -1,0 +1,1656 @@
+{
+ "duration": 97.489,
+ "lines": [
+  {
+   "text": "I was working alone at a gas station at 3 AM when a woman walked in.",
+   "start": 0.0,
+   "end": 4.96
+  },
+  {
+   "text": "Soaking wet. Covered in mud. Barefoot.",
+   "start": 4.96,
+   "end": 8.16
+  },
+  {
+   "text": "She whispered: \"Is the night-shift man still here?\"",
+   "start": 8.64,
+   "end": 11.77
+  },
+  {
+   "text": "I told her I was the only one working.",
+   "start": 12.08,
+   "end": 14.35
+  },
+  {
+   "text": "She shook her head. \"No\u2026 the other one.\"",
+   "start": 14.64,
+   "end": 17.73
+  },
+  {
+   "text": "She pointed at the storage room.",
+   "start": 18.036,
+   "end": 19.996
+  },
+  {
+   "text": "\"Please don't let him see me.\"",
+   "start": 19.996,
+   "end": 21.996
+  },
+  {
+   "text": "Then she was gone. The automatic doors never opened.",
+   "start": 21.996,
+   "end": 25.69
+  },
+  {
+   "text": "I checked the cameras.",
+   "start": 25.996,
+   "end": 27.36
+  },
+  {
+   "text": "Outside, she was standing beside pump number six. Completely still.",
+   "start": 27.836,
+   "end": 32.49
+  },
+  {
+   "text": "She slowly raised her head and looked straight into the camera.",
+   "start": 32.803,
+   "end": 36.522
+  },
+  {
+   "text": "Her eyes were completely black.",
+   "start": 37.122,
+   "end": 39.803
+  },
+  {
+   "text": "My phone rang. It was my manager.",
+   "start": 39.803,
+   "end": 42.0
+  },
+  {
+   "text": "\"Did you see a woman?\"",
+   "start": 42.242,
+   "end": 43.38
+  },
+  {
+   "text": "I said yes. He went silent.",
+   "start": 43.603,
+   "end": 45.84
+  },
+  {
+   "text": "\"A woman died at that station 28 years ago. She appears before someone disappears.\"",
+   "start": 46.362,
+   "end": 51.9
+  },
+  {
+   "text": "Three knocks came from the storage room.",
+   "start": 52.535,
+   "end": 54.71
+  },
+  {
+   "text": "A man's voice whispered: \"Please\u2026 don't let him out.\"",
+   "start": 55.015,
+   "end": 58.71
+  },
+  {
+   "text": "I turned around. The woman was right behind me.",
+   "start": 58.855,
+   "end": 62.215
+  },
+  {
+   "text": "Her mouth stretched open, far too wide.",
+   "start": 62.415,
+   "end": 65.13
+  },
+  {
+   "text": "My manager screamed: \"GET OUT! I'M WATCHING THE CAMERAS! THERE'S SOMEONE BEHIND YOU!\"",
+   "start": 65.395,
+   "end": 70.38
+  },
+  {
+   "text": "I looked at the monitor.",
+   "start": 70.555,
+   "end": 71.82
+  },
+  {
+   "text": "It wasn't the woman.",
+   "start": 72.115,
+   "end": 73.17
+  },
+  {
+   "text": "It was an old man in a gas station uniform.",
+   "start": 73.515,
+   "end": 76.15
+  },
+  {
+   "text": "I turned back.",
+   "start": 76.595,
+   "end": 77.835
+  },
+  {
+   "text": "He was standing behind the counter. Grey skin. No eyes. His uniform soaked in blood.",
+   "start": 77.835,
+   "end": 84.07
+  },
+  {
+   "text": "He pointed at the monitor.",
+   "start": 84.495,
+   "end": 85.86
+  },
+  {
+   "text": "Outside, the woman was holding a sign against the glass:",
+   "start": 86.295,
+   "end": 89.33
+  },
+  {
+   "text": "\"HE'S NOT THE ONE YOU SHOULD BE AFRAID OF.\"",
+   "start": 89.975,
+   "end": 92.655
+  },
+  {
+   "text": "The old man grabbed my shoulder and whispered:",
+   "start": 92.655,
+   "end": 95.3
+  },
+  {
+   "text": "\"She's here to save you.\"",
+   "start": 95.615,
+   "end": 97.489
+  }
+ ],
+ "words": [
+  {
+   "text": "I",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "text": "was",
+   "line": 0,
+   "start": 0.12,
+   "end": 0.32
+  },
+  {
+   "text": "working",
+   "line": 0,
+   "start": 0.32,
+   "end": 0.72
+  },
+  {
+   "text": "alone",
+   "line": 0,
+   "start": 0.72,
+   "end": 1.16
+  },
+  {
+   "text": "at",
+   "line": 0,
+   "start": 1.16,
+   "end": 1.32
+  },
+  {
+   "text": "a",
+   "line": 0,
+   "start": 1.32,
+   "end": 1.44
+  },
+  {
+   "text": "gas",
+   "line": 0,
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "text": "station",
+   "line": 0,
+   "start": 1.76,
+   "end": 2.12
+  },
+  {
+   "text": "at",
+   "line": 0,
+   "start": 2.12,
+   "end": 2.36
+  },
+  {
+   "text": "3",
+   "line": 0,
+   "start": 2.36,
+   "end": 2.6
+  },
+  {
+   "text": "AM",
+   "line": 0,
+   "start": 2.6,
+   "end": 3.1
+  },
+  {
+   "text": "when",
+   "line": 0,
+   "start": 3.12,
+   "end": 3.36
+  },
+  {
+   "text": "a",
+   "line": 0,
+   "start": 3.36,
+   "end": 3.56
+  },
+  {
+   "text": "woman",
+   "line": 0,
+   "start": 3.56,
+   "end": 3.96
+  },
+  {
+   "text": "walked",
+   "line": 0,
+   "start": 3.96,
+   "end": 4.36
+  },
+  {
+   "text": "in.",
+   "line": 0,
+   "start": 4.36,
+   "end": 4.96
+  },
+  {
+   "text": "Soaking",
+   "line": 1,
+   "start": 4.96,
+   "end": 5.68
+  },
+  {
+   "text": "wet.",
+   "line": 1,
+   "start": 5.68,
+   "end": 5.8
+  },
+  {
+   "text": "Covered",
+   "line": 1,
+   "start": 6.24,
+   "end": 6.88
+  },
+  {
+   "text": "in",
+   "line": 1,
+   "start": 6.88,
+   "end": 7.08
+  },
+  {
+   "text": "mud.",
+   "line": 1,
+   "start": 7.08,
+   "end": 7.25
+  },
+  {
+   "text": "Barefoot.",
+   "line": 1,
+   "start": 7.6,
+   "end": 8.16
+  },
+  {
+   "text": "She",
+   "line": 2,
+   "start": 8.64,
+   "end": 8.96
+  },
+  {
+   "text": "whispered:",
+   "line": 2,
+   "start": 8.96,
+   "end": 9.54
+  },
+  {
+   "text": "\"Is",
+   "line": 2,
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "text": "the",
+   "line": 2,
+   "start": 10.08,
+   "end": 10.32
+  },
+  {
+   "text": "night-shift",
+   "line": 2,
+   "start": 10.32,
+   "end": 10.96
+  },
+  {
+   "text": "man",
+   "line": 2,
+   "start": 10.96,
+   "end": 11.24
+  },
+  {
+   "text": "still",
+   "line": 2,
+   "start": 11.24,
+   "end": 11.56
+  },
+  {
+   "text": "here?\"",
+   "line": 2,
+   "start": 11.56,
+   "end": 11.77
+  },
+  {
+   "text": "I",
+   "line": 3,
+   "start": 12.08,
+   "end": 12.36
+  },
+  {
+   "text": "told",
+   "line": 3,
+   "start": 12.36,
+   "end": 12.68
+  },
+  {
+   "text": "her",
+   "line": 3,
+   "start": 12.68,
+   "end": 12.92
+  },
+  {
+   "text": "I",
+   "line": 3,
+   "start": 12.92,
+   "end": 13.12
+  },
+  {
+   "text": "was",
+   "line": 3,
+   "start": 13.12,
+   "end": 13.28
+  },
+  {
+   "text": "the",
+   "line": 3,
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "only",
+   "line": 3,
+   "start": 13.44,
+   "end": 13.68
+  },
+  {
+   "text": "one",
+   "line": 3,
+   "start": 13.68,
+   "end": 13.96
+  },
+  {
+   "text": "working.",
+   "line": 3,
+   "start": 13.96,
+   "end": 14.35
+  },
+  {
+   "text": "She",
+   "line": 4,
+   "start": 14.64,
+   "end": 14.96
+  },
+  {
+   "text": "shook",
+   "line": 4,
+   "start": 14.96,
+   "end": 15.32
+  },
+  {
+   "text": "her",
+   "line": 4,
+   "start": 15.32,
+   "end": 15.56
+  },
+  {
+   "text": "head.",
+   "line": 4,
+   "start": 15.56,
+   "end": 15.996
+  },
+  {
+   "text": "\"No\u2026",
+   "line": 4,
+   "start": 15.996,
+   "end": 16.39
+  },
+  {
+   "text": "the",
+   "line": 4,
+   "start": 16.756,
+   "end": 17.196
+  },
+  {
+   "text": "other",
+   "line": 4,
+   "start": 17.196,
+   "end": 17.556
+  },
+  {
+   "text": "one.\"",
+   "line": 4,
+   "start": 17.556,
+   "end": 17.73
+  },
+  {
+   "text": "She",
+   "line": 5,
+   "start": 18.036,
+   "end": 18.356
+  },
+  {
+   "text": "pointed",
+   "line": 5,
+   "start": 18.356,
+   "end": 18.836
+  },
+  {
+   "text": "at",
+   "line": 5,
+   "start": 18.836,
+   "end": 18.956
+  },
+  {
+   "text": "the",
+   "line": 5,
+   "start": 18.956,
+   "end": 19.116
+  },
+  {
+   "text": "storage",
+   "line": 5,
+   "start": 19.116,
+   "end": 19.676
+  },
+  {
+   "text": "room.",
+   "line": 5,
+   "start": 19.676,
+   "end": 19.996
+  },
+  {
+   "text": "\"Please",
+   "line": 6,
+   "start": 19.996,
+   "end": 20.556
+  },
+  {
+   "text": "don't",
+   "line": 6,
+   "start": 20.556,
+   "end": 20.836
+  },
+  {
+   "text": "let",
+   "line": 6,
+   "start": 20.836,
+   "end": 21.036
+  },
+  {
+   "text": "him",
+   "line": 6,
+   "start": 21.036,
+   "end": 21.236
+  },
+  {
+   "text": "see",
+   "line": 6,
+   "start": 21.236,
+   "end": 21.516
+  },
+  {
+   "text": "me.\"",
+   "line": 6,
+   "start": 21.516,
+   "end": 21.996
+  },
+  {
+   "text": "Then",
+   "line": 7,
+   "start": 21.996,
+   "end": 22.44
+  },
+  {
+   "text": "she",
+   "line": 7,
+   "start": 22.516,
+   "end": 22.796
+  },
+  {
+   "text": "was",
+   "line": 7,
+   "start": 22.796,
+   "end": 23.116
+  },
+  {
+   "text": "gone.",
+   "line": 7,
+   "start": 23.116,
+   "end": 23.35
+  },
+  {
+   "text": "The",
+   "line": 7,
+   "start": 23.596,
+   "end": 23.916
+  },
+  {
+   "text": "automatic",
+   "line": 7,
+   "start": 23.916,
+   "end": 24.556
+  },
+  {
+   "text": "doors",
+   "line": 7,
+   "start": 24.556,
+   "end": 25.076
+  },
+  {
+   "text": "never",
+   "line": 7,
+   "start": 25.076,
+   "end": 25.476
+  },
+  {
+   "text": "opened.",
+   "line": 7,
+   "start": 25.476,
+   "end": 25.69
+  },
+  {
+   "text": "I",
+   "line": 8,
+   "start": 25.996,
+   "end": 26.316
+  },
+  {
+   "text": "checked",
+   "line": 8,
+   "start": 26.316,
+   "end": 26.676
+  },
+  {
+   "text": "the",
+   "line": 8,
+   "start": 26.676,
+   "end": 26.836
+  },
+  {
+   "text": "cameras.",
+   "line": 8,
+   "start": 26.836,
+   "end": 27.36
+  },
+  {
+   "text": "Outside,",
+   "line": 9,
+   "start": 27.836,
+   "end": 28.57
+  },
+  {
+   "text": "she",
+   "line": 9,
+   "start": 28.596,
+   "end": 28.796
+  },
+  {
+   "text": "was",
+   "line": 9,
+   "start": 28.796,
+   "end": 29.036
+  },
+  {
+   "text": "standing",
+   "line": 9,
+   "start": 29.036,
+   "end": 29.516
+  },
+  {
+   "text": "beside",
+   "line": 9,
+   "start": 29.516,
+   "end": 29.86
+  },
+  {
+   "text": "pump",
+   "line": 9,
+   "start": 29.876,
+   "end": 30.236
+  },
+  {
+   "text": "number",
+   "line": 9,
+   "start": 30.236,
+   "end": 30.716
+  },
+  {
+   "text": "six.",
+   "line": 9,
+   "start": 30.716,
+   "end": 31.08
+  },
+  {
+   "text": "Completely",
+   "line": 9,
+   "start": 31.396,
+   "end": 31.6
+  },
+  {
+   "text": "still.",
+   "line": 9,
+   "start": 32.316,
+   "end": 32.49
+  },
+  {
+   "text": "She",
+   "line": 10,
+   "start": 32.803,
+   "end": 33.282
+  },
+  {
+   "text": "slowly",
+   "line": 10,
+   "start": 33.282,
+   "end": 34.002
+  },
+  {
+   "text": "raised",
+   "line": 10,
+   "start": 34.002,
+   "end": 34.402
+  },
+  {
+   "text": "her",
+   "line": 10,
+   "start": 34.402,
+   "end": 34.642
+  },
+  {
+   "text": "head",
+   "line": 10,
+   "start": 34.642,
+   "end": 34.882
+  },
+  {
+   "text": "and",
+   "line": 10,
+   "start": 34.882,
+   "end": 35.122
+  },
+  {
+   "text": "looked",
+   "line": 10,
+   "start": 35.122,
+   "end": 35.482
+  },
+  {
+   "text": "straight",
+   "line": 10,
+   "start": 35.482,
+   "end": 35.8
+  },
+  {
+   "text": "into",
+   "line": 10,
+   "start": 35.962,
+   "end": 36.202
+  },
+  {
+   "text": "the",
+   "line": 10,
+   "start": 36.202,
+   "end": 36.402
+  },
+  {
+   "text": "camera.",
+   "line": 10,
+   "start": 36.402,
+   "end": 36.522
+  },
+  {
+   "text": "Her",
+   "line": 11,
+   "start": 37.122,
+   "end": 37.562
+  },
+  {
+   "text": "eyes",
+   "line": 11,
+   "start": 37.562,
+   "end": 37.922
+  },
+  {
+   "text": "were",
+   "line": 11,
+   "start": 37.922,
+   "end": 38.14
+  },
+  {
+   "text": "completely",
+   "line": 11,
+   "start": 38.243,
+   "end": 38.363
+  },
+  {
+   "text": "black.",
+   "line": 11,
+   "start": 39.042,
+   "end": 39.803
+  },
+  {
+   "text": "My",
+   "line": 12,
+   "start": 39.803,
+   "end": 40.042
+  },
+  {
+   "text": "phone",
+   "line": 12,
+   "start": 40.042,
+   "end": 40.482
+  },
+  {
+   "text": "rang.",
+   "line": 12,
+   "start": 40.482,
+   "end": 40.76
+  },
+  {
+   "text": "It",
+   "line": 12,
+   "start": 40.922,
+   "end": 41.162
+  },
+  {
+   "text": "was",
+   "line": 12,
+   "start": 41.162,
+   "end": 41.322
+  },
+  {
+   "text": "my",
+   "line": 12,
+   "start": 41.322,
+   "end": 41.563
+  },
+  {
+   "text": "manager.",
+   "line": 12,
+   "start": 41.563,
+   "end": 42.0
+  },
+  {
+   "text": "\"Did",
+   "line": 13,
+   "start": 42.242,
+   "end": 42.563
+  },
+  {
+   "text": "you",
+   "line": 13,
+   "start": 42.563,
+   "end": 42.763
+  },
+  {
+   "text": "see",
+   "line": 13,
+   "start": 42.763,
+   "end": 42.962
+  },
+  {
+   "text": "a",
+   "line": 13,
+   "start": 42.962,
+   "end": 43.162
+  },
+  {
+   "text": "woman?\"",
+   "line": 13,
+   "start": 43.162,
+   "end": 43.38
+  },
+  {
+   "text": "I",
+   "line": 14,
+   "start": 43.603,
+   "end": 43.922
+  },
+  {
+   "text": "said",
+   "line": 14,
+   "start": 43.922,
+   "end": 44.282
+  },
+  {
+   "text": "yes.",
+   "line": 14,
+   "start": 44.282,
+   "end": 44.68
+  },
+  {
+   "text": "He",
+   "line": 14,
+   "start": 44.962,
+   "end": 45.282
+  },
+  {
+   "text": "went",
+   "line": 14,
+   "start": 45.282,
+   "end": 45.602
+  },
+  {
+   "text": "silent.",
+   "line": 14,
+   "start": 45.602,
+   "end": 45.84
+  },
+  {
+   "text": "\"A",
+   "line": 15,
+   "start": 46.362,
+   "end": 46.562
+  },
+  {
+   "text": "woman",
+   "line": 15,
+   "start": 46.562,
+   "end": 46.962
+  },
+  {
+   "text": "died",
+   "line": 15,
+   "start": 46.962,
+   "end": 47.282
+  },
+  {
+   "text": "at",
+   "line": 15,
+   "start": 47.282,
+   "end": 47.482
+  },
+  {
+   "text": "that",
+   "line": 15,
+   "start": 47.482,
+   "end": 47.683
+  },
+  {
+   "text": "station",
+   "line": 15,
+   "start": 47.683,
+   "end": 48.122
+  },
+  {
+   "text": "28",
+   "line": 15,
+   "start": 48.122,
+   "end": 48.842
+  },
+  {
+   "text": "years",
+   "line": 15,
+   "start": 48.842,
+   "end": 49.162
+  },
+  {
+   "text": "ago.",
+   "line": 15,
+   "start": 49.162,
+   "end": 49.282
+  },
+  {
+   "text": "She",
+   "line": 15,
+   "start": 49.815,
+   "end": 50.055
+  },
+  {
+   "text": "appears",
+   "line": 15,
+   "start": 50.055,
+   "end": 50.615
+  },
+  {
+   "text": "before",
+   "line": 15,
+   "start": 50.615,
+   "end": 51.015
+  },
+  {
+   "text": "someone",
+   "line": 15,
+   "start": 51.015,
+   "end": 51.495
+  },
+  {
+   "text": "disappears.\"",
+   "line": 15,
+   "start": 51.495,
+   "end": 51.9
+  },
+  {
+   "text": "Three",
+   "line": 16,
+   "start": 52.535,
+   "end": 52.935
+  },
+  {
+   "text": "knocks",
+   "line": 16,
+   "start": 52.935,
+   "end": 53.455
+  },
+  {
+   "text": "came",
+   "line": 16,
+   "start": 53.455,
+   "end": 53.695
+  },
+  {
+   "text": "from",
+   "line": 16,
+   "start": 53.695,
+   "end": 53.855
+  },
+  {
+   "text": "the",
+   "line": 16,
+   "start": 53.855,
+   "end": 54.015
+  },
+  {
+   "text": "storage",
+   "line": 16,
+   "start": 54.015,
+   "end": 54.575
+  },
+  {
+   "text": "room.",
+   "line": 16,
+   "start": 54.575,
+   "end": 54.71
+  },
+  {
+   "text": "A",
+   "line": 17,
+   "start": 55.015,
+   "end": 55.255
+  },
+  {
+   "text": "man's",
+   "line": 17,
+   "start": 55.255,
+   "end": 55.695
+  },
+  {
+   "text": "voice",
+   "line": 17,
+   "start": 55.695,
+   "end": 56.055
+  },
+  {
+   "text": "whispered:",
+   "line": 17,
+   "start": 56.055,
+   "end": 56.43
+  },
+  {
+   "text": "\"Please\u2026",
+   "line": 17,
+   "start": 56.735,
+   "end": 56.9
+  },
+  {
+   "text": "don't",
+   "line": 17,
+   "start": 57.415,
+   "end": 57.975
+  },
+  {
+   "text": "let",
+   "line": 17,
+   "start": 57.975,
+   "end": 58.215
+  },
+  {
+   "text": "him",
+   "line": 17,
+   "start": 58.215,
+   "end": 58.415
+  },
+  {
+   "text": "out.\"",
+   "line": 17,
+   "start": 58.415,
+   "end": 58.71
+  },
+  {
+   "text": "I",
+   "line": 18,
+   "start": 58.855,
+   "end": 59.215
+  },
+  {
+   "text": "turned",
+   "line": 18,
+   "start": 59.215,
+   "end": 59.575
+  },
+  {
+   "text": "around.",
+   "line": 18,
+   "start": 59.575,
+   "end": 59.95
+  },
+  {
+   "text": "The",
+   "line": 18,
+   "start": 60.255,
+   "end": 60.535
+  },
+  {
+   "text": "woman",
+   "line": 18,
+   "start": 60.535,
+   "end": 60.935
+  },
+  {
+   "text": "was",
+   "line": 18,
+   "start": 60.935,
+   "end": 61.17
+  },
+  {
+   "text": "right",
+   "line": 18,
+   "start": 61.215,
+   "end": 61.615
+  },
+  {
+   "text": "behind",
+   "line": 18,
+   "start": 61.615,
+   "end": 62.095
+  },
+  {
+   "text": "me.",
+   "line": 18,
+   "start": 62.095,
+   "end": 62.215
+  },
+  {
+   "text": "Her",
+   "line": 19,
+   "start": 62.415,
+   "end": 62.695
+  },
+  {
+   "text": "mouth",
+   "line": 19,
+   "start": 62.695,
+   "end": 63.095
+  },
+  {
+   "text": "stretched",
+   "line": 19,
+   "start": 63.095,
+   "end": 63.735
+  },
+  {
+   "text": "open,",
+   "line": 19,
+   "start": 63.735,
+   "end": 64.08
+  },
+  {
+   "text": "far",
+   "line": 19,
+   "start": 64.135,
+   "end": 64.495
+  },
+  {
+   "text": "too",
+   "line": 19,
+   "start": 64.495,
+   "end": 64.895
+  },
+  {
+   "text": "wide.",
+   "line": 19,
+   "start": 64.895,
+   "end": 65.13
+  },
+  {
+   "text": "My",
+   "line": 20,
+   "start": 65.395,
+   "end": 65.675
+  },
+  {
+   "text": "manager",
+   "line": 20,
+   "start": 65.675,
+   "end": 66.275
+  },
+  {
+   "text": "screamed:",
+   "line": 20,
+   "start": 66.275,
+   "end": 66.74
+  },
+  {
+   "text": "\"GET",
+   "line": 20,
+   "start": 66.995,
+   "end": 67.235
+  },
+  {
+   "text": "OUT!",
+   "line": 20,
+   "start": 67.235,
+   "end": 67.515
+  },
+  {
+   "text": "I'M",
+   "line": 20,
+   "start": 67.515,
+   "end": 67.875
+  },
+  {
+   "text": "WATCHING",
+   "line": 20,
+   "start": 67.875,
+   "end": 68.275
+  },
+  {
+   "text": "THE",
+   "line": 20,
+   "start": 68.275,
+   "end": 68.435
+  },
+  {
+   "text": "CAMERAS!",
+   "line": 20,
+   "start": 68.435,
+   "end": 68.995
+  },
+  {
+   "text": "THERE'S",
+   "line": 20,
+   "start": 68.995,
+   "end": 69.275
+  },
+  {
+   "text": "SOMEONE",
+   "line": 20,
+   "start": 69.275,
+   "end": 69.635
+  },
+  {
+   "text": "BEHIND",
+   "line": 20,
+   "start": 69.635,
+   "end": 70.155
+  },
+  {
+   "text": "YOU!\"",
+   "line": 20,
+   "start": 70.155,
+   "end": 70.38
+  },
+  {
+   "text": "I",
+   "line": 21,
+   "start": 70.555,
+   "end": 70.835
+  },
+  {
+   "text": "looked",
+   "line": 21,
+   "start": 70.835,
+   "end": 71.155
+  },
+  {
+   "text": "at",
+   "line": 21,
+   "start": 71.155,
+   "end": 71.275
+  },
+  {
+   "text": "the",
+   "line": 21,
+   "start": 71.235,
+   "end": 71.395
+  },
+  {
+   "text": "monitor.",
+   "line": 21,
+   "start": 71.395,
+   "end": 71.82
+  },
+  {
+   "text": "It",
+   "line": 22,
+   "start": 72.115,
+   "end": 72.355
+  },
+  {
+   "text": "wasn't",
+   "line": 22,
+   "start": 72.355,
+   "end": 72.755
+  },
+  {
+   "text": "the",
+   "line": 22,
+   "start": 72.755,
+   "end": 72.955
+  },
+  {
+   "text": "woman.",
+   "line": 22,
+   "start": 72.955,
+   "end": 73.17
+  },
+  {
+   "text": "It",
+   "line": 23,
+   "start": 73.515,
+   "end": 73.755
+  },
+  {
+   "text": "was",
+   "line": 23,
+   "start": 73.755,
+   "end": 73.955
+  },
+  {
+   "text": "an",
+   "line": 23,
+   "start": 73.955,
+   "end": 74.195
+  },
+  {
+   "text": "old",
+   "line": 23,
+   "start": 74.195,
+   "end": 74.515
+  },
+  {
+   "text": "man",
+   "line": 23,
+   "start": 74.515,
+   "end": 74.795
+  },
+  {
+   "text": "in",
+   "line": 23,
+   "start": 74.795,
+   "end": 74.955
+  },
+  {
+   "text": "a",
+   "line": 23,
+   "start": 74.955,
+   "end": 75.075
+  },
+  {
+   "text": "gas",
+   "line": 23,
+   "start": 75.075,
+   "end": 75.395
+  },
+  {
+   "text": "station",
+   "line": 23,
+   "start": 75.395,
+   "end": 75.755
+  },
+  {
+   "text": "uniform.",
+   "line": 23,
+   "start": 75.755,
+   "end": 76.15
+  },
+  {
+   "text": "I",
+   "line": 24,
+   "start": 76.595,
+   "end": 76.915
+  },
+  {
+   "text": "turned",
+   "line": 24,
+   "start": 76.915,
+   "end": 77.355
+  },
+  {
+   "text": "back.",
+   "line": 24,
+   "start": 77.355,
+   "end": 77.835
+  },
+  {
+   "text": "He",
+   "line": 25,
+   "start": 77.835,
+   "end": 78.075
+  },
+  {
+   "text": "was",
+   "line": 25,
+   "start": 78.075,
+   "end": 78.315
+  },
+  {
+   "text": "standing",
+   "line": 25,
+   "start": 78.315,
+   "end": 78.795
+  },
+  {
+   "text": "behind",
+   "line": 25,
+   "start": 78.795,
+   "end": 79.115
+  },
+  {
+   "text": "the",
+   "line": 25,
+   "start": 79.115,
+   "end": 79.275
+  },
+  {
+   "text": "counter.",
+   "line": 25,
+   "start": 79.275,
+   "end": 79.53
+  },
+  {
+   "text": "Grey",
+   "line": 25,
+   "start": 79.995,
+   "end": 80.435
+  },
+  {
+   "text": "skin.",
+   "line": 25,
+   "start": 80.435,
+   "end": 80.88
+  },
+  {
+   "text": "No",
+   "line": 25,
+   "start": 81.155,
+   "end": 81.595
+  },
+  {
+   "text": "eyes.",
+   "line": 25,
+   "start": 81.595,
+   "end": 81.74
+  },
+  {
+   "text": "His",
+   "line": 25,
+   "start": 82.055,
+   "end": 82.495
+  },
+  {
+   "text": "uniform",
+   "line": 25,
+   "start": 82.495,
+   "end": 83.255
+  },
+  {
+   "text": "soaked",
+   "line": 25,
+   "start": 83.255,
+   "end": 83.695
+  },
+  {
+   "text": "in",
+   "line": 25,
+   "start": 83.695,
+   "end": 83.935
+  },
+  {
+   "text": "blood.",
+   "line": 25,
+   "start": 83.935,
+   "end": 84.07
+  },
+  {
+   "text": "He",
+   "line": 26,
+   "start": 84.495,
+   "end": 84.775
+  },
+  {
+   "text": "pointed",
+   "line": 26,
+   "start": 84.775,
+   "end": 85.255
+  },
+  {
+   "text": "at",
+   "line": 26,
+   "start": 85.255,
+   "end": 85.375
+  },
+  {
+   "text": "the",
+   "line": 26,
+   "start": 85.335,
+   "end": 85.495
+  },
+  {
+   "text": "monitor.",
+   "line": 26,
+   "start": 85.495,
+   "end": 85.86
+  },
+  {
+   "text": "Outside,",
+   "line": 27,
+   "start": 86.295,
+   "end": 86.935
+  },
+  {
+   "text": "the",
+   "line": 27,
+   "start": 86.935,
+   "end": 87.255
+  },
+  {
+   "text": "woman",
+   "line": 27,
+   "start": 87.255,
+   "end": 87.575
+  },
+  {
+   "text": "was",
+   "line": 27,
+   "start": 87.575,
+   "end": 87.815
+  },
+  {
+   "text": "holding",
+   "line": 27,
+   "start": 87.815,
+   "end": 88.175
+  },
+  {
+   "text": "a",
+   "line": 27,
+   "start": 88.175,
+   "end": 88.335
+  },
+  {
+   "text": "sign",
+   "line": 27,
+   "start": 88.335,
+   "end": 88.695
+  },
+  {
+   "text": "against",
+   "line": 27,
+   "start": 88.695,
+   "end": 88.89
+  },
+  {
+   "text": "the",
+   "line": 27,
+   "start": 89.055,
+   "end": 89.175
+  },
+  {
+   "text": "glass:",
+   "line": 27,
+   "start": 89.175,
+   "end": 89.33
+  },
+  {
+   "text": "\"HE'S",
+   "line": 28,
+   "start": 89.975,
+   "end": 90.455
+  },
+  {
+   "text": "NOT",
+   "line": 28,
+   "start": 90.455,
+   "end": 90.695
+  },
+  {
+   "text": "THE",
+   "line": 28,
+   "start": 90.695,
+   "end": 90.935
+  },
+  {
+   "text": "ONE",
+   "line": 28,
+   "start": 90.935,
+   "end": 91.175
+  },
+  {
+   "text": "YOU",
+   "line": 28,
+   "start": 91.175,
+   "end": 91.415
+  },
+  {
+   "text": "SHOULD",
+   "line": 28,
+   "start": 91.415,
+   "end": 91.575
+  },
+  {
+   "text": "BE",
+   "line": 28,
+   "start": 91.575,
+   "end": 91.815
+  },
+  {
+   "text": "AFRAID",
+   "line": 28,
+   "start": 91.815,
+   "end": 92.22
+  },
+  {
+   "text": "OF.\"",
+   "line": 28,
+   "start": 92.335,
+   "end": 92.655
+  },
+  {
+   "text": "The",
+   "line": 29,
+   "start": 92.655,
+   "end": 92.975
+  },
+  {
+   "text": "old",
+   "line": 29,
+   "start": 92.975,
+   "end": 93.295
+  },
+  {
+   "text": "man",
+   "line": 29,
+   "start": 93.295,
+   "end": 93.655
+  },
+  {
+   "text": "grabbed",
+   "line": 29,
+   "start": 93.655,
+   "end": 94.095
+  },
+  {
+   "text": "my",
+   "line": 29,
+   "start": 94.095,
+   "end": 94.335
+  },
+  {
+   "text": "shoulder",
+   "line": 29,
+   "start": 94.335,
+   "end": 94.735
+  },
+  {
+   "text": "and",
+   "line": 29,
+   "start": 94.735,
+   "end": 94.895
+  },
+  {
+   "text": "whispered:",
+   "line": 29,
+   "start": 94.895,
+   "end": 95.3
+  },
+  {
+   "text": "\"She's",
+   "line": 30,
+   "start": 95.615,
+   "end": 96.095
+  },
+  {
+   "text": "here",
+   "line": 30,
+   "start": 96.095,
+   "end": 96.415
+  },
+  {
+   "text": "to",
+   "line": 30,
+   "start": 96.415,
+   "end": 96.615
+  },
+  {
+   "text": "save",
+   "line": 30,
+   "start": 96.615,
+   "end": 96.735
+  },
+  {
+   "text": "you.\"",
+   "line": 30,
+   "start": 97.015,
+   "end": 97.489
+  }
+ ]
+}

@@ -192,3 +192,21 @@ suckers, bunches with the purple flower; the shrine tree with coloured cloth, ma
 grandmother's stilt house and yard. She floats 0.27 m up in every shot (the feet shot shows the gap). Music stops dead
 when grandmother first speaks (guide). Title "THE BANANA GHOST OF THAILAND" with a drawn Thai flag (Windows has no flag
 emoji); her name card นางตานี / NANG TANI.
+
+## "Night Shift" (eleventh video, the gas station)
+`projects/gasstation/` (script.txt = my tightened version the four voices read, join_voices.py, mix.py),
+`src/videos/gasstation/` (cues.ts, Station.tsx, NightShift.tsx), composition `NightShift`.
+`npm run gasstation:render` → `out/NightShift.mp4` (95.9 s, 5,756 frames, 24.0 Mbps, 291 MB); uploaded as `renders/NightShift.mp4`.
+Voices: Corvin Lark narrates, Dahlia is the woman, Dave the manager (phone), Spuds Oxley the old man (the storage-room
+voice and the last whisper). The owner asked for it faster and shorter: join_voices.py drops three narration lines
+(DROP), trims silence round every piece, joins with short gaps (longer BEAT gaps where a moment needs room) and speeds
+the whole track up 10% with atempo (pitch unchanged); timings are scaled to match. Lines that mix narration and a quote
+are cut between the words. mix.py: phone band on the manager, the storage voice muffled by the door, the last whisper
+-15 dB ("almost inaudible", owner's tip), three loud knocks after "Three knocks came from the storage room", CCTV
+static on "gone", hard cut after the last word, then "Would you survive this night shift?" on silent black.
+Toy look (Character): outfits `attendant` (red uniform, name tag), `drowned` (wet grey dress, bare muddy legs, long
+dark hair, plain face: no lashes or blush), `nightman` (grey skin, faded blue-grey uniform with old blood stains);
+face `gape` (black eyes, mouth stretched far too long). CCTV shots (`CCTV` in cues.ts) are full-frame 3D shots under a
+grey, noisy security-camera overlay (label, REC, timestamp; grain changes every 2 frames, never 1). The manager ending
+(owner's pick): his phone shows MANAGER, and a car's headlights pull in behind her while she holds the sign.
+Toy heads are big: keep close-ups ≥1.5 m away and never put a camera behind someone's head.

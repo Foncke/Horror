@@ -37,6 +37,9 @@
     "nangtani:voice": "python3 projects/nangtani/join_voices.py",
     "nangtani:mix": "python3 projects/nangtani/mix.py",
     "nangtani:render": "remotion render NangTani out/NangTani.mp4",
+    "gasstation:voice": "python3 projects/gasstation/join_voices.py",
+    "gasstation:mix": "python3 projects/gasstation/mix.py",
+    "gasstation:render": "remotion render NightShift out/NightShift.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },
