@@ -106,7 +106,7 @@ export const walkIn = (t: number): {pos: V3; yaw: number; walk: number} => {
   const a = pts[k];
   const b = pts[k + 1];
   const p: V3 = [lerp(a[0], b[0], f), 0, lerp(a[2], b[2], f)];
-  const yaw = Math.atan2(b[0] - a[0], b[2] - a[2]) + Math.PI;
+  const yaw = Math.atan2(b[0] - a[0], b[2] - a[2]); // facing the way she walks (figures face +z at yaw 0)
   return {pos: p, yaw: u >= 1 ? Math.PI : yaw, walk: u < 1 ? t * 5.5 : 0};
 };
 /** The automatic doors: open (0..1) while she comes in. */
@@ -162,7 +162,8 @@ export const cameraAt = (t: number): Cam => {
       return push({pos: add(nh, [-0.35, -0.1, 2.2]), target: add(nh, [0, -0.25, 0]), fov: 34}, {pos: add(nh, [-0.32, -0.1, 1.95]), target: add(nh, [0, -0.22, 0]), fov: 32}, u, t, 0.0015);
     case 'points':
       // over her shoulder: she points past him at the storage room door
-      return push({pos: add(wh, [0.6, 0.35, 1.25]), target: [-2.0, 1.15, -1.3], fov: 58}, {pos: add(wh, [0.55, 0.33, 1.1]), target: [-1.8, 1.12, -1.8], fov: 50}, u, t, 0.002);
+      // beside her: her arm out, pointing past him at the storage room door
+      return push({pos: [-3.0, 1.75, 2.5], target: [-2.2, 1.1, -2.6], fov: 56}, {pos: [-2.95, 1.73, 2.3], target: [-2.1, 1.1, -2.6], fov: 52}, u, t, 0.002);
     case 'ring':
       // his phone face up on the counter, buzzing, the screen lit
       return push({pos: [-3.75, 1.5, -0.6], target: [-3.85, 1.04, -0.95], fov: 36}, {pos: [-3.78, 1.44, -0.66], target: [-3.85, 1.04, -0.95], fov: 34}, u, t, 0.0012);
@@ -171,11 +172,12 @@ export const cameraAt = (t: number): Cam => {
       return push({pos: add(nh, [0.05, -0.06, 2.0]), target: add(nh, [0.1, -0.12, 0]), fov: 34}, {pos: add(nh, [0.05, -0.06, 1.75]), target: add(nh, [0.1, -0.1, 0]), fov: 32}, u, t, 0.0015);
     case 'knocks': {
       const k = cue.knocks.reduce((a, kt) => a + (t >= kt && t < kt + 0.18 ? 1 - (t - kt) / 0.18 : 0), 0);
-      return push({pos: add(STORAGE, [-1.5, 1.45, 2.6]), target: add(STORAGE, [0, 1.1, 0]), fov: 40}, {pos: add(STORAGE, [-1.3, 1.42, 2.25]), target: add(STORAGE, [0, 1.1, 0]), fov: 38}, u, t, 0.002 + k * 0.01);
+      return push({pos: add(STORAGE, [-1.3, 1.62, 2.3]), target: add(STORAGE, [0, 1.1, 0]), fov: 40}, {pos: add(STORAGE, [-1.15, 1.6, 2.0]), target: add(STORAGE, [0, 1.1, 0]), fov: 38}, u, t, 0.002 + k * 0.01);
     }
     case 'voice':
       // low, on the strip of light under the door
-      return push({pos: add(STORAGE, [-0.7, 0.85, 1.95]), target: add(STORAGE, [0, 0.55, 0]), fov: 40}, {pos: add(STORAGE, [-0.6, 0.8, 1.7]), target: add(STORAGE, [0, 0.5, 0]), fov: 38}, u, t, 0.0015);
+      // low on the floor: the light under the door, and the shadows of two feet on the other side
+      return push({pos: add(STORAGE, [-0.45, 0.42, 1.55]), target: add(STORAGE, [0, 0.1, 0.15]), fov: 42}, {pos: add(STORAGE, [-0.38, 0.38, 1.3]), target: add(STORAGE, [0, 0.1, 0.15]), fov: 40}, u, t, 0.0015);
     case 'behind':
       // over his shoulder as he turns round: she is right there
       return push({pos: add(nh, [-0.35, 0.28, 1.45]), target: add(BEHIND, [0, HEAD - 0.12, 0]), fov: 42}, {pos: add(nh, [-0.3, 0.26, 1.25]), target: add(BEHIND, [0, HEAD - 0.12, 0]), fov: 38}, u, t, 0.002);
@@ -206,7 +208,8 @@ export const cameraAt = (t: number): Cam => {
     case 'save':
       // at his ear: the old man whispering; past them, through the glass, a car pulls up at the pumps
       // side on: the old man at his ear
-      return push({pos: [-1.95, HEAD + 0.05, -1.75], target: [-3.42, HEAD - 0.06, -1.98], fov: 40}, {pos: [-2.1, HEAD + 0.05, -1.78], target: [-3.42, HEAD - 0.06, -1.98], fov: 38}, u, t, 0.0012);
+      // over the old man's shoulder: his mouth at the ear, the attendant's face
+      return push({pos: [-3.7, 1.75, -2.8], target: [-3.5, 1.45, -1.75], fov: 42}, {pos: [-3.68, 1.73, -2.76], target: [-3.5, 1.45, -1.75], fov: 40}, u, t, 0.0012);
     default:
       return {pos: [0, 1.6, 3], target: [0, 1.2, 0], fov: 40, near: 0.02, far: 150};
   }

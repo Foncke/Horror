@@ -210,3 +210,9 @@ face `gape` (black eyes, mouth stretched far too long). CCTV shots (`CCTV` in cu
 grey, noisy security-camera overlay (label, REC, timestamp; grain changes every 2 frames, never 1). The manager ending
 (owner's pick): his phone shows MANAGER, and a car's headlights pull in behind her while she holds the sign.
 Toy heads are big: keep close-ups ≥1.5 m away and never put a camera behind someone's head.
+Owner's fixes (2026-12-01): more detail (ceiling camera domes hidden while we see through one, EXIT sign, a clock stopped at
+3:14, coffee station, hot-dog roller, ice-cream freezer, ATM, wet-floor sign, mop bucket, price strips, vents; outside:
+puddles, air pump, pay phone, pump-island bins, street lamps), name tags NATE / EARL, her walk-in faces the way she walks
+(figures face +z at yaw 0: yaw = atan2(dx, dz)), black eyes in every pump-camera shot, matte wet hair (glossy hair caught
+the canopy lights as two "eyes"), mud as a brown wash on her shins (blobs read as black shoes). The phone is lowered once
+he turns round, so his arm never sweeps across the shot.

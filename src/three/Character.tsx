@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {FaceKind, faceTexture, faceTextureHi} from './textures';
+import {FaceKind, canvasTexture, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
 export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned';
@@ -49,6 +49,22 @@ const mat = (key: string, make: () => THREE.Material) => {
 const vinyl = (color: string, rough = 0.38) =>
   mat(`vinyl-${color}-${rough}`, () => new THREE.MeshPhysicalMaterial({color, roughness: rough, clearcoat: 0.6, clearcoatRoughness: 0.35}));
 const cloth = (color: string) => mat(`cloth-${color}`, () => new THREE.MeshStandardMaterial({color, roughness: 0.92}));
+/** Hair: cloth, except the drowned woman's, which is soaked (glossy). */
+const hairMat = (outfit: Outfit) =>
+  outfit === 'drowned' ? mat('wet-hair', () => new THREE.MeshStandardMaterial({color: HAIR[outfit]!, roughness: 0.62})) : cloth(HAIR[outfit]!);
+/** A name tag: black letters on a white plastic badge. */
+const tagTex = (name: string, faded: boolean) =>
+  canvasTexture(`tag-${name}-${faded}`, 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = faded ? '#c8c0ae' : '#f4f1ea';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#b0201a';
+    ctx.fillRect(0, 0, w, 18);
+    ctx.fillStyle = faded ? '#3a3630' : '#111';
+    ctx.font = '800 52px Inter';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(name, w / 2, 58);
+  });
 const gold = () => mat('gold', () => new THREE.MeshStandardMaterial({color: '#c99a45', metalness: 1, roughness: 0.3}));
 
 const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: string; hands: string}> = {
@@ -201,6 +217,10 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               <mesh material={cloth(outfit === 'attendant' ? '#f2efe6' : '#bdb6a8')} position={[-0.09, 0.5, 0.163]} rotation={[0.08, 0, 0]}>
                 <boxGeometry args={[0.075, 0.028, 0.006]} />
               </mesh>
+              <mesh position={[-0.09, 0.5003, 0.1665]} rotation={[0.08, 0, 0]}>
+                <planeGeometry args={[0.072, 0.026]} />
+                <meshStandardMaterial map={tagTex(outfit === 'attendant' ? 'NATE' : 'EARL', outfit !== 'attendant')} roughness={0.5} />
+              </mesh>
               <mesh material={cloth('#1a1a1c')} position={[0.09, 0.53, 0.16]} rotation={[0.1, 0, 0]}>
                 <cylinderGeometry args={[0.005, 0.005, 0.06, 6]} />
               </mesh>
@@ -220,8 +240,15 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               <mesh material={vinyl(o.body, 0.18)} position={[0, -0.09, 0]} castShadow={cast}>
                 <cylinderGeometry args={[0.2, 0.27, 0.4, 32, 1, true]} />
               </mesh>
-              {[[0.12, -0.12, 0.2, 0.07, 0.05], [-0.15, -0.16, 0.18, 0.06, 0.04], [0.02, 0.1, 0.19, 0.05, 0.03]].map(([x, y, z, sx, sy], i) => (
-                <mesh key={`md${i}`} geometry={geo.bow} material={vinyl('#3a2a1a', 0.7)} position={[x, y, z]} scale={[sx, sy, 0.01]} />
+              {/* a band of mud soaked into the hem, mud streaked down her shins, filthy bare feet */}
+              <mesh material={vinyl('#3e2e1e', 0.55)} position={[0, -0.255, 0]}>
+                <cylinderGeometry args={[0.262, 0.272, 0.07, 32, 1, true]} />
+              </mesh>
+              {/* mud splashed up her shins: a dirty, uneven wash over the lower legs */}
+              {[-1, 1].map((s) => (
+                <mesh key={`ms${s}`} position={[s * 0.1, -0.47, 0]} material={mat('mud-wash', () => new THREE.MeshStandardMaterial({color: '#5a4430', roughness: 0.8, transparent: true, opacity: 0.55, depthWrite: false}))}>
+                  <cylinderGeometry args={[0.079, 0.081, 0.16, 20, 1, true]} />
+                </mesh>
               ))}
             </group>
           )}
@@ -252,14 +279,14 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               </group>
             )}
             {HAIR[outfit] && (
-              <mesh geometry={geo.capCrown} material={cloth(HAIR[outfit]!)} position={[0, 0.03, -0.035]} rotation={[GIRLY[outfit] ? -0.45 : -0.62, 0, 0]} scale={[1.03, 1.0, 1.05]} castShadow={cast} />
+              <mesh geometry={geo.capCrown} material={hairMat(outfit)} position={[0, 0.03, -0.035]} rotation={[GIRLY[outfit] ? -0.45 : -0.62, 0, 0]} scale={[1.03, 1.0, 1.05]} castShadow={cast} />
             )}
             {GIRLY[outfit] && !noLongHair && (
               <group>
                 {/* long hair down the back, locks framing the face */}
-                <mesh geometry={geo.hairBack} material={cloth(HAIR[outfit]!)} position={[0, -0.13, -0.07]} scale={[1.1, 1, 0.62]} castShadow={cast} />
+                <mesh geometry={geo.hairBack} material={hairMat(outfit)} position={[0, -0.13, -0.07]} scale={[1.1, 1, 0.62]} castShadow={cast} />
                 {[-1, 1].map((s) => (
-                  <mesh key={s} geometry={geo.hairLock} material={cloth(HAIR[outfit]!)} position={[s * 0.182, -0.15, -0.005]} rotation={[0.08, 0, s * 0.1]} castShadow={cast} />
+                  <mesh key={s} geometry={geo.hairLock} material={hairMat(outfit)} position={[s * 0.182, -0.15, -0.005]} rotation={[0.08, 0, s * 0.1]} castShadow={cast} />
                 ))}
                 {/* a pink bow */}
                 {!HIKING[outfit] && !NO_BOW[outfit] && <group position={[0.145, 0.185, 0.06]} rotation={[0.2, 0.5, -0.7]}>
@@ -280,7 +307,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
             {(outfit === 'grandma' || outfit === 'grandmaGhost') && (
               <group>
                 {/* a grey bun, and round glasses */}
-                <mesh geometry={geo.bow} material={cloth(HAIR[outfit]!)} position={[0, 0.16, -0.12]} scale={[0.085, 0.075, 0.08]} castShadow={cast} />
+                <mesh geometry={geo.bow} material={hairMat(outfit)} position={[0, 0.16, -0.12]} scale={[0.085, 0.075, 0.08]} castShadow={cast} />
                 {[-1, 1].map((s) => (
                   <mesh key={s} material={gold()} position={[s * 0.056, 0.0, 0.2]} rotation={[0, s * 0.27, 0]}>
                     <torusGeometry args={[0.036, 0.0045, 8, 32]} />

@@ -5,7 +5,7 @@ import {Character} from '../../three/Character';
 import {Box, Spot, glow, std} from '../../three/Common';
 import {FaceKind, canvasTexture} from '../../three/textures';
 import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
-import {AT_PUMP, BEHIND, MONITOR, NARR, OLD, OUTSIDE_DOOR, PUMP6, STORAGE, ShotId, WOMAN, cue, doorsOpen, shotStart, walkIn} from './cues';
+import {AT_PUMP, BEHIND, CCTV, MONITOR, NARR, OLD, OUTSIDE_DOOR, PUMP6, STORAGE, ShotId, WOMAN, cue, doorsOpen, shotStart, walkIn} from './cues';
 
 type V3 = [number, number, number];
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -256,6 +256,22 @@ const phoneTex = (state: 'call' | 'oncall') =>
     }
   });
 
+/** The light that spills out under the storage room door, fading across the floor. */
+const spillTex = () =>
+  canvasTexture('gs-spill', 256, 128, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, 'rgba(255,215,150,0.55)');
+    g.addColorStop(1, 'rgba(255,215,150,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.04, 0);
+    ctx.lineTo(w * 0.96, 0);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+  });
+
 const pumpTex = (n: number) =>
   canvasTexture(`gs-pump-${n}`, 256, 512, (ctx, w, h) => {
     ctx.fillStyle = '#d8d6d0';
@@ -379,6 +395,9 @@ const Shelves: React.FC<{x: number}> = ({x}) => {
       {[0, 1, 2, 3].map((lvl) => (
         <Box key={lvl} size={[0.62, 0.025, 3.9]} position={[x, 0.27 + lvl * 0.4, -0.45]} material={std('#c8c6c0', 0.4, 0.4)} cast={false} />
       ))}
+      {[0, 1, 2, 3].flatMap((lvl) => [-1, 1].map((sd) => (
+        <Box key={`ps${lvl}${sd}`} size={[0.01, 0.04, 3.9]} position={[x + sd * 0.315, 0.25 + lvl * 0.4, -0.45]} material={std('#f2d84a', 0.5)} cast={false} />
+      )))}
       <Box size={[0.66, 0.12, 3.94]} position={[x, 0.06, -0.45]} material={std('#3a3c40', 0.6)} />
       {items.map((it, i) => (
         <mesh key={i} position={it.p} castShadow>
@@ -528,12 +547,21 @@ const Store: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         <mesh position={[0, 0.012, 0.09]} rotation={[-Math.PI / 2, 0, 0]} material={glow('#ffdc9a', 0.45)}>
           <planeGeometry args={[0.92, 0.05]} />
         </mesh>
-        {/* a shadow under the door: someone standing on the other side, shifting */}
+        <mesh position={[0, 0.006, 0.3]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[1.0, 0.42]} />
+          <meshBasicMaterial map={spillTex()} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+        {/* two feet on the other side, blocking the light: their shadows reach out under the door, shifting */}
         {(shot === 'voice' || shot === 'knocks') &&
           [-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.12 + Math.sin(t * 1.3) * 0.03, 0.013, 0.09]} rotation={[-Math.PI / 2, 0, 0]} material={std('#000000', 1)}>
-              <planeGeometry args={[0.12, 0.052]} />
-            </mesh>
+            <group key={s}>
+              <mesh position={[s * 0.13 + Math.sin(t * 1.1) * 0.03, 0.013, 0.09]} rotation={[-Math.PI / 2, 0, 0]} material={std('#000000', 1)}>
+                <planeGeometry args={[0.13, 0.055]} />
+              </mesh>
+              <mesh position={[s * 0.16 + Math.sin(t * 1.1) * 0.035, 0.008, 0.3]} rotation={[-Math.PI / 2, 0, s * 0.08]} material={std('#000000', 1, 0, {transparent: true, opacity: 0.75, depthWrite: false})}>
+                <planeGeometry args={[0.14, 0.4]} />
+              </mesh>
+            </group>
           ))}
         <pointLight position={[0, 0.12, 0.35]} intensity={0.22} distance={1.2} decay={2} color="#ffd890" />
       </group>
@@ -583,7 +611,7 @@ const Pump: React.FC<{p: V3; n: [number, number]}> = ({p, n}) => (
 
 const Forecourt: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   const asphalt = useMemo(() => std('#ffffff', 0.18, 0.35, {map: asphaltTex()}), []);
-  const carIn = shot === 'signclose' ? easeInOut(clamp((t - shotStart('signclose') - 0.3) / 2.4)) : shot === 'sign' ? 0 : -1;
+  const carIn = shot === 'signclose' ? easeInOut(clamp((t - shotStart('signclose') - 0.2) / 2.2)) : -1;
   return (
     <group>
       <Sky color="#05070b" density={0.028} />
@@ -640,7 +668,7 @@ const Forecourt: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       <Rain t={t} box={[-8, 9, 0, 6, FRONT + 0.6, 24]} />
       {/* a car: its headlights coming in off the road at the end */}
       {carIn >= 0 && (
-        <group position={[lerp(-14, -3.4, carIn), 0, lerp(30, 17, carIn)]} rotation={[0, lerp(Math.PI / 2, Math.PI * 0.95, carIn), 0]}>
+        <group position={[lerp(-12, 0.6, carIn), 0, lerp(28, 15.5, carIn)]} rotation={[0, lerp(Math.PI / 2, Math.PI, carIn), 0]}>
           <Box size={[1.8, 0.65, 4.2]} position={[0, 0.6, 0]} material={std('#16181c', 0.25, 0.4)} />
           <Box size={[1.6, 0.5, 2.2]} position={[0, 1.15, -0.2]} material={std('#0a0b0e', 0.15, 0.5)} />
           {[-0.6, 0.6].map((x) => (
@@ -649,11 +677,298 @@ const Forecourt: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
             </mesh>
           ))}
           <spotLight position={[0, 0.7, 2.2]} target-position={[0, 0, 12]} angle={0.5} penumbra={0.6} intensity={30} distance={30} decay={1.2} color="#fff2d8" />
+          {/* its headlights flood the forecourt and catch her from behind */}
+          <pointLight position={[0, 1.0, 2.6]} intensity={9 * carIn} distance={14} decay={1.1} color="#fff0d0" />
         </group>
       )}
     </group>
   );
 };
+
+
+// ============================================================== the details of the store and the forecourt
+const clockTex = () =>
+  canvasTexture('gs-clock', 256, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#f2efe6';
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 120, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a1c';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    ctx.lineWidth = 6;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(w / 2 + Math.sin(a) * 96, h / 2 - Math.cos(a) * 96);
+      ctx.lineTo(w / 2 + Math.sin(a) * 110, h / 2 - Math.cos(a) * 110);
+      ctx.stroke();
+    }
+    // 3:14 (stopped)
+    const hand = (a: number, len: number, lw: number) => {
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, h / 2);
+      ctx.lineTo(w / 2 + Math.sin(a) * len, h / 2 - Math.cos(a) * len);
+      ctx.stroke();
+    };
+    hand(((3 + 14 / 60) / 12) * Math.PI * 2, 60, 12);
+    hand((14 / 60) * Math.PI * 2, 92, 7);
+  });
+
+const cautionTex = () =>
+  canvasTexture('gs-caution', 256, 384, (ctx, w, h) => {
+    ctx.fillStyle = '#f2c81a';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#111';
+    ctx.textAlign = 'center';
+    ctx.font = '800 44px Inter';
+    ctx.fillText('CAUTION', w / 2, 70);
+    ctx.font = '800 38px Inter';
+    ctx.fillText('WET', w / 2, 290);
+    ctx.fillText('FLOOR', w / 2, 336);
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 110);
+    ctx.lineTo(w / 2 + 80, 250);
+    ctx.lineTo(w / 2 - 80, 250);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(w / 2 - 10, 160, 12, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+const freezerTex = () =>
+  canvasTexture('gs-freezer', 256, 128, (ctx, w, h) => {
+    const r = rng(91);
+    ctx.fillStyle = '#d8e8f0';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = PRODUCT_COLORS[Math.floor(r() * PRODUCT_COLORS.length)];
+      ctx.fillRect(r() * w, r() * h, 18 + r() * 14, 10 + r() * 8);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.fillRect(0, 0, w, h);
+  });
+
+const atmTex = () =>
+  canvasTexture('gs-atm', 256, 384, (ctx, w, h) => {
+    ctx.fillStyle = '#2a2c30';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1a5aa8';
+    ctx.fillRect(0, 0, w, 60);
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 40px Inter';
+    ctx.textAlign = 'center';
+    ctx.fillText('ATM', w / 2, 44);
+    ctx.fillStyle = '#3a7ac8';
+    ctx.fillRect(40, 90, w - 80, 110);
+    ctx.fillStyle = '#d8dce0';
+    for (let i = 0; i < 12; i++) ctx.fillRect(70 + (i % 3) * 42, 230 + Math.floor(i / 3) * 34, 32, 24);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(70, 370 - 20, 116, 8);
+  });
+
+const Dome: React.FC<{p: V3}> = ({p}) => (
+  <group position={p}>
+    <Box size={[0.05, 0.1, 0.05]} position={[0, 0.05, 0]} material={std('#d8d6d0', 0.5)} cast={false} />
+    <mesh position={[0, -0.01, 0]} material={std('#0c0c0e', 0.08, 0.5)}>
+      <sphereGeometry args={[0.09, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+    </mesh>
+    <mesh position={[0.03, -0.05, 0.04]} material={glow('#ff2020', 2)}>
+      <sphereGeometry args={[0.008, 8, 6]} />
+    </mesh>
+  </group>
+);
+
+/** Everything that makes the store feel used: cameras, an exit sign, a stopped clock, coffee, hot dogs, an ATM… */
+const StoreDetail: React.FC<{t: number; cctv: boolean}> = ({t, cctv}) => (
+  <group>
+    {/* the security cameras on the ceiling (hidden while we see through one) */}
+    {!cctv && [[3.6, 2.95, 3.7], [-5.2, 2.95, 1.9], [2.6, 2.95, 0.6]].map((p, i) => <Dome key={i} p={p as V3} />)}
+    {/* EXIT over the doors, the stopped clock over the storage room */}
+    <group position={[0, 2.78, FRONT - 0.1]} rotation={[0, Math.PI, 0]}>
+      <Box size={[0.5, 0.2, 0.06]} material={std('#e8e4dc', 0.5)} cast={false} />
+      <mesh position={[0, 0, 0.031]}>
+        <planeGeometry args={[0.44, 0.15]} />
+        <meshStandardMaterial map={signTex('EXIT', '#1a0606', '#ff3a2a', 256, 96, 70)} emissiveMap={signTex('EXIT', '#1a0606', '#ff3a2a', 256, 96, 70)} emissive={new THREE.Color('#ffffff')} emissiveIntensity={1.2} />
+      </mesh>
+    </group>
+    <group position={[STORAGE[0], 2.55, BACK + 0.03]}>
+      <mesh material={std('#1a1a1c', 0.4)}>
+        <cylinderGeometry args={[0.2, 0.2, 0.04, 32]} />
+      </mesh>
+      <mesh position={[0, 0, 0.021]} rotation={[0, 0, 0]}>
+        <circleGeometry args={[0.18, 32]} />
+        <meshStandardMaterial map={clockTex()} roughness={0.4} />
+      </mesh>
+    </group>
+    {/* ceiling vents */}
+    {[[-1.5, 0.3], [1.8, -1.6], [1.8, 2.5]].map(([x, z], i) => (
+      <group key={i} position={[x, CEIL - 0.005, z]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh material={std('#b8b6b0', 0.5, 0.3)}>
+          <planeGeometry args={[0.6, 0.6]} />
+        </mesh>
+        {Array.from({length: 6}, (_, k) => (
+          <Box key={k} size={[0.54, 0.02, 0.012]} position={[0, -0.25 + k * 0.1, -0.006]} material={std('#6a6864', 0.6)} cast={false} />
+        ))}
+      </group>
+    ))}
+    {/* the coffee station along the left wall */}
+    <group position={[-W + 0.35, 0, 2.3]}>
+      <Box size={[0.65, 0.9, 1.6]} position={[0, 0.45, 0]} material={std('#5a3424', 0.6)} />
+      <Box size={[0.7, 0.04, 1.65]} position={[0, 0.92, 0]} material={std('#2a2a2c', 0.3)} />
+      {[-0.45, 0.05].map((z) => (
+        <group key={z} position={[-0.08, 0.94, z]}>
+          <Box size={[0.4, 0.55, 0.4]} position={[0, 0.28, 0]} material={std('#18181a', 0.35, 0.6)} />
+          {[-0.09, 0.09].map((dz) => (
+            <group key={dz} position={[0.17, 0.1, dz]}>
+              <mesh material={std('#c8dce8', 0.05, 0, {transparent: true, opacity: 0.45})}>
+                <cylinderGeometry args={[0.055, 0.065, 0.16, 16]} />
+              </mesh>
+              <mesh position={[0, -0.03, 0]} material={std('#2a160c', 0.2)}>
+                <cylinderGeometry args={[0.052, 0.062, 0.08, 16]} />
+              </mesh>
+              <mesh position={[0, -0.085, 0]} material={glow('#ff3a1a', 0.8)}>
+                <cylinderGeometry args={[0.06, 0.06, 0.01, 16]} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ))}
+      {Array.from({length: 3}, (_, k) => (
+        <mesh key={k} position={[0.05, 1.05, 0.45 + k * 0.1]} material={std('#efe9dc', 0.6)}>
+          <cylinderGeometry args={[0.04, 0.03, 0.22, 16]} />
+        </mesh>
+      ))}
+      <mesh position={[-0.33, 1.6, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[1.2, 0.3]} />
+        <meshStandardMaterial map={signTex('FRESH COFFEE', '#3a1e10', '#f2c81a', 512, 128, 60)} roughness={0.6} />
+      </mesh>
+    </group>
+    {/* a hot dog roller at the end of the counter */}
+    <group position={[-2.5, 1.045, -1.0]}>
+      <Box size={[0.5, 0.06, 0.34]} position={[0, 0.03, 0]} material={std('#8a8c90', 0.3, 0.8)} />
+      {Array.from({length: 6}, (_, k) => (
+        <group key={k} position={[0, 0.09, -0.13 + k * 0.052]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={std('#b8babe', 0.25, 0.9)}>
+            <cylinderGeometry args={[0.012, 0.012, 0.44, 10]} />
+          </mesh>
+          {k % 2 === 0 && (
+            <mesh position={[0.05 * (k - 2), 0.02, 0]} rotation={[t * 0.5 + k, 0, Math.PI / 2]} material={std('#a4482a', 0.4)}>
+              <capsuleGeometry args={[0.016, 0.13, 6, 10]} />
+            </mesh>
+          )}
+        </group>
+      ))}
+      <mesh position={[0, 0.17, 0]} rotation={[0, 0, 0]} material={std('#c8ccd0', 0.05, 0, {transparent: true, opacity: 0.1})}>
+        <boxGeometry args={[0.5, 0.18, 0.34]} />
+      </mesh>
+      <pointLight position={[0, 0.25, 0]} intensity={0.3} distance={0.7} decay={2} color="#ffb070" />
+    </group>
+    {/* a chest freezer of ice cream by the window */}
+    <group position={[2.2, 0, 2.95]}>
+      <Box size={[1.2, 0.82, 0.7]} position={[0, 0.41, 0]} material={std('#eef0f0', 0.35)} />
+      <mesh position={[0, 0.83, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.1, 0.6]} />
+        <meshStandardMaterial map={freezerTex()} emissiveMap={freezerTex()} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.25} roughness={0.1} />
+      </mesh>
+      <mesh position={[0, 0.5, 0.352]}>
+        <planeGeometry args={[0.8, 0.2]} />
+        <meshStandardMaterial map={signTex('ICE CREAM', '#2a5ab8', '#ffffff', 512, 128, 64)} roughness={0.5} />
+      </mesh>
+    </group>
+    {/* an ATM on the right wall by the front */}
+    <group position={[W - 0.3, 0, 3.2]} rotation={[0, -Math.PI / 2, 0]}>
+      <Box size={[0.62, 1.5, 0.5]} position={[0, 0.75, 0]} material={std('#3a3c40', 0.4, 0.4)} />
+      <mesh position={[0, 0.95, 0.252]}>
+        <planeGeometry args={[0.56, 0.84]} />
+        <meshStandardMaterial map={atmTex()} emissiveMap={atmTex()} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.35} />
+      </mesh>
+    </group>
+    {/* a wet-floor sign by the door; a bin; a mop and bucket by the storage room */}
+    <group position={[0.9, 0, 2.4]} rotation={[0, 0.5, 0]}>
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[0, 0.33, s * 0.1]} rotation={[s * 0.3, s > 0 ? 0 : Math.PI, 0]}>
+          <planeGeometry args={[0.32, 0.66]} />
+          <meshStandardMaterial map={cautionTex()} roughness={0.5} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </group>
+    <group position={[-1.45, 0, 3.55]}>
+      <mesh position={[0, 0.38, 0]} material={std('#2a4a3a', 0.5, 0.3)}>
+        <cylinderGeometry args={[0.2, 0.17, 0.76, 20]} />
+      </mesh>
+      <mesh position={[0, 0.77, 0]} material={std('#1a2a22', 0.5, 0.3)}>
+        <cylinderGeometry args={[0.21, 0.21, 0.04, 20]} />
+      </mesh>
+    </group>
+    <group position={[-0.35, 0, -2.6]}>
+      <mesh position={[0, 0.17, 0]} material={std('#e8b81a', 0.5)}>
+        <cylinderGeometry args={[0.2, 0.17, 0.34, 20]} />
+      </mesh>
+      <mesh position={[0, 0.3, 0]} material={std('#5a6a6a', 0.1, 0.3, {transparent: true, opacity: 0.7})}>
+        <cylinderGeometry args={[0.18, 0.18, 0.01, 20]} />
+      </mesh>
+      <mesh position={[0.05, 0.85, -0.05]} rotation={[0.12, 0, -0.1]} material={std('#8a6a44', 0.6)}>
+        <cylinderGeometry args={[0.015, 0.015, 1.4, 8]} />
+      </mesh>
+    </group>
+  </group>
+);
+
+/** Puddles, an air pump, a pay phone, bins at the pumps, street lamps. */
+const ForecourtDetail: React.FC = () => (
+  <group>
+    {[[1.6, 8.2, 1.4, 0.6], [-2.2, 12.6, 1.1, 0.5], [4.8, 12.2, 0.9, 0.4], [0.4, 5.6, 1.6, 0.5], [-5.2, 7.4, 1.0, 0.4], [6.2, 6.8, 0.8, 0.3]].map(([x, z, a, b], i) => (
+      <mesh key={i} position={[x, 0.002, z]} rotation={[-Math.PI / 2, 0, i]} scale={[a, b, 1]} material={std('#0a0b0d', 0.02, 0.8)}>
+        <circleGeometry args={[1, 32]} />
+      </mesh>
+    ))}
+    <group position={[-7.2, 0, 6.2]} rotation={[0, 0.6, 0]}>
+      <Box size={[0.6, 1.4, 0.45]} position={[0, 0.7, 0]} material={std('#b0201a', 0.45, 0.2)} />
+      <mesh position={[0, 1.0, 0.228]}>
+        <planeGeometry args={[0.5, 0.3]} />
+        <meshStandardMaterial map={signTex('AIR', '#ffffff', '#b0201a', 256, 128, 80)} roughness={0.5} />
+      </mesh>
+      <mesh position={[0.32, 0.6, 0.1]} rotation={[0, 0, 0.4]} material={std('#111', 0.5)}>
+        <torusGeometry args={[0.25, 0.015, 6, 20, Math.PI * 1.4]} />
+      </mesh>
+    </group>
+    <group position={[4.9, 0, 4.5]}>
+      <Box size={[0.08, 1.0, 0.08]} position={[0, 0.5, 0]} material={std('#2a2c30', 0.4, 0.6)} />
+      <Box size={[0.45, 0.6, 0.3]} position={[0, 1.3, 0]} material={std('#a8aab0', 0.35, 0.7)} />
+      <Box size={[0.08, 0.22, 0.07]} position={[-0.12, 1.32, 0.17]} material={std('#111', 0.4)} />
+      <mesh position={[0.08, 1.3, 0.152]}>
+        <planeGeometry args={[0.18, 0.28]} />
+        <meshStandardMaterial map={signTex('PHONE', '#1a3a7a', '#ffffff', 256, 96, 60)} roughness={0.5} />
+      </mesh>
+    </group>
+    {[-3.6, 0, 3.6].map((x) => (
+      <group key={x} position={[x, 0.2, 12.5]}>
+        <mesh position={[0.2, 0.4, 0]} material={std('#3a3c40', 0.5, 0.3)}>
+          <cylinderGeometry args={[0.18, 0.16, 0.8, 16]} />
+        </mesh>
+        <mesh position={[-0.2, 0.3, 0]} material={std('#2a5ab8', 0.5)}>
+          <cylinderGeometry args={[0.12, 0.1, 0.4, 14]} />
+        </mesh>
+      </group>
+    ))}
+    {[-10, 10].map((x) => (
+      <group key={x} position={[x, 0, 26]}>
+        <mesh position={[0, 3.5, 0]} material={std('#2a2c30', 0.5, 0.5)}>
+          <cylinderGeometry args={[0.07, 0.1, 7, 10]} />
+        </mesh>
+        <Box size={[1.2, 0.08, 0.1]} position={[x > 0 ? -0.6 : 0.6, 7, 0]} material={std('#2a2c30', 0.5, 0.5)} />
+        <mesh position={[x > 0 ? -1.1 : 1.1, 6.92, 0]} material={glow('#ffd59a', 1.1)}>
+          <boxGeometry args={[0.4, 0.06, 0.2]} />
+        </mesh>
+        <spotLight position={[x > 0 ? -1.1 : 1.1, 6.85, 0]} target-position={[x > 0 ? -2 : 2, 0, 2]} angle={0.7} penumbra={0.8} intensity={14} distance={16} decay={1.3} color="#ffcc88" />
+      </group>
+    ))}
+  </group>
+);
 
 // ============================================================== the people
 /** Water: a puddle under her, drips falling from her hair and dress, wet footprints from the door. */
@@ -694,7 +1009,8 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   if (shot === 'reveal') narrYaw = lerp(-0.96, Math.PI, easeInOut(clamp(k / 0.9)));
   if (['pointmon', 'grab', 'save'].includes(shot)) narrYaw = Math.PI;
   if (['sign', 'signclose'].includes(shot)) narrYaw = -0.96;
-  const onPhone = ['call', 'died', 'knocks', 'voice', 'behind', 'mouth', 'getout'].includes(shot);
+  const onPhone = ['call', 'died', 'knocks', 'voice'].includes(shot);
+  const phoneDown = ['behind', 'mouth', 'getout', 'monitor', 'notwoman', 'old'].includes(shot);
   let narrFace: FaceKind = 'stare';
   if (['only'].includes(shot)) narrFace = 'tired';
   if (['died', 'knocks', 'voice', 'getout', 'monitor', 'reveal', 'grab', 'save', 'behind'].includes(shot)) narrFace = 'fear';
@@ -710,10 +1026,23 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
     <group>
       {/* him, behind the counter */}
       <group position={NARR} rotation={[0, narrYaw, 0]}>
-        <Character outfit="attendant" face={narrFace} faceHi armR={onPhone ? -2.6 : -0.25} armROut={onPhone ? 0.05 : 0} armL={-0.25} headPitch={shot === 'ring' ? 0.4 : 0} breathe={t * (['getout', 'reveal', 'save'].includes(shot) ? 2.2 : 1)} />
+        <Character outfit="attendant" face={narrFace} faceHi armR={onPhone ? -2.6 : -0.25} armROut={onPhone ? 0.25 : 0} armL={-0.25} headPitch={shot === 'ring' ? 0.4 : 0} breathe={t * (['getout', 'reveal', 'save'].includes(shot) ? 2.2 : 1)} />
         {onPhone && (
-          <group position={[0.3, 1.62, 0.2]} rotation={[0.3, Math.PI / 2, 0.2]}>
-            <Box size={[0.075, 0.155, 0.009]} material={std('#0c0c0e', 0.35, 0.3)} />
+          <group position={[0.25, 1.52, 0.1]} rotation={[0.1, Math.PI / 2 - 0.35, 0.2]}>
+            <Box size={[0.1, 0.2, 0.014]} material={std('#0c0c0e', 0.35, 0.3)} />
+            <mesh position={[0, 0, -0.008]} rotation={[0, Math.PI, 0]}>
+              <planeGeometry args={[0.09, 0.19]} />
+              <meshStandardMaterial map={phoneTex('oncall')} emissiveMap={phoneTex('oncall')} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.25} />
+            </mesh>
+          </group>
+        )}
+        {phoneDown && (
+          <group position={[0.29, 0.72, 0.16]} rotation={[-0.3, 0, 0.1]}>
+            <Box size={[0.1, 0.2, 0.014]} material={std('#0c0c0e', 0.35, 0.3)} />
+            <mesh position={[0, 0, 0.008]}>
+              <planeGeometry args={[0.09, 0.19]} />
+              <meshStandardMaterial map={phoneTex('oncall')} emissiveMap={phoneTex('oncall')} emissive={new THREE.Color('#ffffff')} emissiveIntensity={0.25} />
+            </mesh>
           </group>
         )}
       </group>
@@ -751,7 +1080,7 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       )}
       {/* outside: at pump 6, in the rain */}
       {['pump', 'raise', 'eyes'].includes(shot) && (
-        <Character outfit="drowned" face={shot === 'eyes' ? 'void' : 'blank'} position={AT_PUMP} rotationY={0.9} headPitch={shot === 'pump' ? 0.55 : shot === 'raise' ? lerp(0.55, -0.3, easeInOut(clamp((t - cue.raised) / 1.6))) : -0.3} armL={-0.05} armR={-0.05} />
+        <Character outfit="drowned" face="void" faceHi position={AT_PUMP} rotationY={0.9} headPitch={shot === 'pump' ? 0.55 : shot === 'raise' ? lerp(0.55, -0.3, easeInOut(clamp((t - cue.raised) / 1.6))) : -0.3} armL={-0.05} armR={-0.05} />
       )}
       {/* outside the glass with the sign */}
       {(shot === 'sign' || shot === 'signclose') && (
@@ -788,7 +1117,9 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
 export const Station: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => (
   <group>
     <Store t={t} shot={shot} />
+    <StoreDetail t={t} cctv={!!CCTV[shot]} />
     <Forecourt t={t} shot={shot} />
+    <ForecourtDetail />
     <People t={t} shot={shot} />
   </group>
 );
