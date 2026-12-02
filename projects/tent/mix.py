@@ -299,7 +299,9 @@ place(fx, fabric_strain(3.2), PRESS - 0.1, -24)  # the hand pushing into the wal
 place(fx, fabric_strain(2.5), L(13) - 0.4, -28)
 place(fx, sfx.hit(2.4, 60, 32), L(14) - 0.1, -16)  # "then who's sleeping next to you?"
 place(fx, click(), FLASH, -18)  # the flashlight
-place(fx, sfx.hit(3.8, 72, 26), REVEAL, -4)  # the eyes: the loudest sound of the film
+hit = sfx.hit(3.8, 72, 26)
+hit *= env([(0, 1), (L(15) - REVEAL - 0.5, 1), (L(15) - REVEAL - 0.05, db(-16)), (3.8, db(-22))], len(hit))  # it dies down before he speaks
+place(fx, hit, REVEAL, -4)  # the eyes: the loudest sound of the film
 place(fx, sfx.riser(1.0), REVEAL - 1.0, -20)
 place(fx, sfx.flicker_buzz(0.75), OUT - 0.75, -24)  # the flashlight stutters...
 place(fx, scream_and_tear(1.2), OUT, -9)  # ...dies: the scream in the dark

@@ -220,9 +220,13 @@ he turns round, so his arm never sweeps across the shot.
 ## "Never Camp Alone" (twelfth video, the tent)
 `projects/tent/` (script.txt, guide.md = fixed script + owner's notes, join_voices.py, mix.py), `src/videos/tent/`
 (cues.ts, Camp.tsx, NeverCampAlone.tsx), composition `NeverCampAlone`. `npm run tent:render` → `out/NeverCampAlone.mp4`
-(91.8 s, 5,506 frames, 24.0 Mbps, ~278 MB); uploaded as `renders/NeverCampAlone.mp4`.
-Voices: Luca is Jack, Tobias is Mike and also the voice outside (the real Mike). join_voices.py keeps every line at its time
-in Luca's take (both takes share the pacing). mix.py: the outside lines are muffled through the tent wall (7, 9 far off;
+(90.6 s, 5,436 frames, 24.0 Mbps, 274 MB); uploaded as `renders/NeverCampAlone.mp4`.
+Voices: Luca is Jack, Tobias is Mike and also the voice outside (the real Mike). **Both takes read the whole guide aloud**
+(speaker names, every stage direction, "cut to black", "never camp alone"): join_voices.py finds each line by speech
+recognition (best-matching run of recognised words), cuts it in the silence around those words, drops short quiet
+fragments cut off by a pause (tails of spoken labels), and lays it where it starts in Luca's take; caption times come
+from the recognised words. Owner caught "cut to black"/"the flashlight dies" in the first version: always transcribe the
+final soundtrack (tools/align.py `recognize`) and check that only script words remain. mix.py: the outside lines are muffled through the tent wall (7, 9 far off;
 11, 13, 14 right against it), line 16 is the phone playback; peaceful birds/crickets/fire at dusk, a creeping drone from
 the "watch" shot, crickets stop before the taps; the eye reveal is the loudest sound (checked); digital silence ≥2 s before
 the last whisper (the script asserts it); nothing after the cut. Toy look: outfits `jack` (olive field jacket) and `mike`
@@ -236,4 +240,4 @@ Interior exposure 1.75 (mean luma ~16); darker looked black on a phone.
 Audio fix (owner: "the audio is not good"): every line is levelled to one loudness (whispers 2.5 dB under; the takes
 swung ~10 dB), the outside voice is lighter (clear, little reverb), no sine-wave birds/owl (they sounded like beeps),
 crickets are narrow noise bands, the cry in the dark is muffled, and the master uses a clean look-ahead limiter (tanh
-was crunching the reveal hit). The new mix was put into the render with the video stream copied (no re-encode).
+was crunching the reveal hit). The reveal hit dies down before "You weren't supposed to hear that" so the line is heard. The new mix was put into the render with the video stream copied (no re-encode).
