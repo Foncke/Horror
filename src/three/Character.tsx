@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, canvasTexture, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -102,8 +102,11 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   attendant: {skin: '#ebe2d6', body: '#8a2226', arm: '#8a2226', legs: '#25272d', hands: '#ebe2d6'},
   nightman: {skin: '#9c9e99', body: '#7d8a90', arm: '#7d8a90', legs: '#2c2e30', hands: '#8f918c'},
   drowned: {skin: '#d8d5cd', body: '#6f7a7c', arm: '#d8d5cd', legs: '#d2cec4', hands: '#d0ccc4'},
+  // Never Camp Alone: Jack (an olive field jacket, jeans) and Mike (a grey hoodie, a dark beanie)
+  jack: {skin: '#ebe2d6', body: '#56633a', arm: '#56633a', legs: '#2c3a52', hands: '#ebe2d6'},
+  mike: {skin: '#e6dccf', body: '#6a6e74', arm: '#6a6e74', legs: '#25272c', hands: '#e6dccf'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -229,6 +232,38 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               </mesh>
             </group>
           )}
+          {outfit === 'mike' && !headOnly && (
+            <group>
+              {/* the hood bunched at the neck, two drawstrings, a front pocket */}
+              <mesh material={cloth('#5e6268')} position={[0, 0.58, -0.04]} rotation={[0.4, 0, 0]} scale={[1, 0.6, 0.9]}>
+                <torusGeometry args={[0.13, 0.05, 10, 28]} />
+              </mesh>
+              {[-0.035, 0.035].map((x) => (
+                <mesh key={x} material={cloth('#d8d4cc')} position={[x, 0.47, 0.165]}>
+                  <cylinderGeometry args={[0.005, 0.005, 0.12, 6]} />
+                </mesh>
+              ))}
+              <mesh material={cloth('#5c6066')} position={[0, 0.22, 0.17]} scale={[1, 0.6, 0.2]}>
+                <sphereGeometry args={[0.13, 16, 10]} />
+              </mesh>
+            </group>
+          )}
+          {outfit === 'jack' && !headOnly && (
+            <group>
+              {/* a corduroy collar, a zip, two chest pockets with flaps */}
+              <mesh material={cloth('#6e4a2a')} position={[0, 0.6, 0.02]} rotation={[0.25, 0, 0]} scale={[1, 0.45, 0.85]}>
+                <torusGeometry args={[0.11, 0.03, 8, 24]} />
+              </mesh>
+              <mesh material={cloth('#2a2c26')} position={[0, 0.36, 0.168]}>
+                <boxGeometry args={[0.01, 0.42, 0.006]} />
+              </mesh>
+              {[-1, 1].map((sx) => (
+                <mesh key={sx} material={cloth('#4a5632')} position={[sx * 0.085, 0.46, 0.16]} rotation={[0.08, 0, 0]}>
+                  <boxGeometry args={[0.07, 0.05, 0.012]} />
+                </mesh>
+              ))}
+            </group>
+          )}
           {outfit === 'nightman' && !headOnly &&
             // old blood soaked into the uniform: dark stains down the chest and one sleeve
             [[0.02, 0.42, 0.155, 0.11, 0.14], [-0.07, 0.28, 0.16, 0.08, 0.1], [0.1, 0.2, 0.15, 0.06, 0.07], [0.05, 0.08, 0.14, 0.09, 0.05]].map(([x, y, z, sx, sy], i) => (
@@ -315,6 +350,14 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                 ))}
                 <mesh material={gold()} position={[0, 0.006, 0.212]} rotation={[0, 0, Math.PI / 2]}>
                   <cylinderGeometry args={[0.003, 0.003, 0.04, 8]} />
+                </mesh>
+              </group>
+            )}
+            {outfit === 'mike' && (
+              <group position={[0, 0.045, -0.02]} rotation={[-0.3, 0, 0]}>
+                <mesh geometry={geo.capCrown} material={cloth('#1c2230')} scale={[1.07, 1.06, 1.07]} castShadow={cast} />
+                <mesh material={cloth('#151a24')} position={[0, 0.02, 0]} rotation={[0.3, 0, 0]}>
+                  <torusGeometry args={[0.205, 0.022, 8, 40]} />
                 </mesh>
               </group>
             )}

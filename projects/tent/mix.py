@@ -1,0 +1,305 @@
+"""The tent soundtrack: the joined dialogue (join_voices.py), the forest, and the owner's notes.
+
+Owner's notes: start with peaceful camping sounds, then a low creepy drone; the loudest sound when Mike's eyes are
+revealed; 2 seconds of complete silence before the final whisper. Voices are kept as delivered; only the story's
+treatments are applied: the voice outside comes through the tent wall (muffled, a little forest air; the first two
+lines from further off, the rest right against the fabric), and Jack's last plea plays back from his phone.
+
+Usage: python projects/tent/mix.py   ->  public/tent/soundtrack.wav
+"""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy.signal import fftconvolve
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import sfx  # noqa: E402
+from ffmpeg_path import ffmpeg  # noqa: E402
+from sfx import SR, bandpass, db, fade, highpass, lowpass, norm, place, rng, t_axis  # noqa: E402
+
+T = json.loads((HERE / "timings.json").read_text(encoding="utf-8"))
+LINES, WORDS = T["lines"], T["words"]
+L = lambda i: LINES[i]["start"]  # noqa: E731
+LE = lambda i: LINES[i]["end"]  # noqa: E731
+
+# --- timing, matching src/videos/tent/cues.ts ---------------------------------------------------
+NIGHT = LE(3) + 3.4
+WATCH = LE(3) + 0.6
+TAPS = [LE(3) + 6.2, LE(3) + 6.75, LE(3) + 7.3]
+REC = L(6) - 0.4
+SHADOW = L(9) + 0.1
+PRESS = LE(10) + 1.3
+TURN = LE(13) + 0.9
+FLASH = LE(14) + 1.2
+REVEAL = L(15) - 1.6
+OUT = LE(15) + 0.35
+MORNING = LE(15) + 2.9
+SILENCE = LE(16) + 0.15
+CUT = LE(17) + 0.12
+END = LE(17) + 3.6
+
+with tempfile.TemporaryDirectory() as d:
+    subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(HERE / "voice.wav"), "-ac", "1", "-ar", str(SR), f"{d}/v.wav"], check=True)
+    voice, _ = sf.read(f"{d}/v.wav", dtype="float32")
+N = int(END * SR)
+dur = N / SR
+voice = np.pad(voice, (0, max(0, N - len(voice))))[:N].astype(np.float64)
+voice = voice / np.max(np.abs(voice)) * db(-3)
+
+
+def env(points, n=N):
+    ts, vs = zip(*points)
+    return np.interp(np.arange(n) / SR, ts, vs)
+
+
+def line_range(i, pre=0.1, post=0.35):
+    return [int((L(i) - pre) * SR), int((LE(i) + post) * SR)]
+
+
+def rms(x):
+    return np.sqrt(np.mean(x ** 2)) + 1e-9
+
+
+def treat(x, ranges, fn, xfade=0.03):
+    y = x.copy()
+    f = int(xfade * SR)
+    for a, b in ranges:
+        a, b = max(0, a), min(len(x), b)
+        seg = fn(x[a:b])
+        r = np.ones(b - a)
+        r[:f] = np.linspace(0, 1, f)
+        r[-f:] = np.linspace(1, 0, f)
+        y[a:b] = x[a:b] * (1 - r) + seg * r
+    return y
+
+
+def reverb(x, secs=1.2, bright=3000, seed=3):
+    r = np.random.default_rng(seed)
+    t = t_axis(secs)
+    ir = lowpass(r.standard_normal(len(t)), bright) * np.exp(-t * 6.9 / secs)
+    ir[0] = 0
+    return fftconvolve(x, ir / rms(ir) * 0.02)[: len(x)]
+
+
+def through_wall(far):
+    """The voice outside: the fabric takes the top off; from further off, more of the forest's air."""
+    def fn(seg):
+        s = lowpass(highpass(seg, 140), 2300 if far else 3200)
+        wet = reverb(s, 1.4 if far else 0.7, 2200)
+        s = s * (0.75 if far else 0.92) + wet * (0.55 if far else 0.25)
+        return s * rms(seg) / rms(s) * db(-4 if far else -1.5)
+    return fn
+
+
+def phone(seg):
+    """Jack's recording playing back on the phone's speaker."""
+    s = bandpass(seg, 380, 3600)
+    s = np.tanh(s * 2.0) / 2.0
+    return s * rms(seg) / rms(s) * db(-2)
+
+
+voice = treat(voice, [line_range(7), line_range(9)], through_wall(True))
+voice = treat(voice, [line_range(11), line_range(13), line_range(14)], through_wall(False))
+voice = treat(voice, [line_range(16, 0.1, 0.25)], phone)
+
+venv = np.convolve(np.abs(voice), np.ones(SR // 20) / (SR // 20), "same")
+duck = 1 - 0.45 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
+
+
+# --- the forest ----------------------------------------------------------------------------------
+def birds(start, end, rate, seed):
+    """Song birds at dusk (and a few at dawn): short chirps and trills from different directions."""
+    r = np.random.default_rng(seed)
+    out = np.zeros(N)
+    at = start
+    while at < end:
+        kind = r.integers(3)
+        f0 = 2400 + r.random() * 2200
+        notes = r.integers(2, 6)
+        g = -6 - r.random() * 12
+        for k in range(notes):
+            dd = 0.05 + r.random() * 0.07
+            t = t_axis(dd)
+            sweep = f0 * (1 + (0.35 if kind == 0 else -0.25 if kind == 1 else 0.15 * np.sin(2 * np.pi * 30 * t)) * t / dd)
+            ch = np.sin(2 * np.pi * np.cumsum(sweep) / SR) * np.sin(np.pi * t / dd) ** 2
+            place(out, ch, at + k * (dd + 0.03 + r.random() * 0.05), g)
+        at += (0.8 + r.random() * 2.2) / rate
+    return out
+
+
+def crickets(d, seed=5):
+    """A field of crickets: 4–5 kHz chirps in pulse trains, several insects out of step."""
+    r = np.random.default_rng(seed)
+    t = t_axis(d)
+    out = np.zeros(len(t))
+    for k in range(6):
+        f = 4200 + r.random() * 900
+        rate = 1.6 + r.random() * 1.2
+        ph = r.random()
+        burst = (np.sin(2 * np.pi * (rate * t + ph)) > 0.55).astype(float)
+        pulses = (np.sin(2 * np.pi * 34 * t + k) > 0).astype(float)
+        out += np.sin(2 * np.pi * f * t) * lowpass(burst * pulses, 400) * (0.4 + r.random() * 0.6)
+    return norm(out)
+
+
+def fire(d, seed=9):
+    """A campfire: a low roar and pops and crackles."""
+    r = np.random.default_rng(seed)
+    n = int(d * SR)
+    roar = lowpass(r.standard_normal(n), 260) * (1 + 0.3 * np.sin(2 * np.pi * 0.4 * t_axis(d)))
+    clicks = np.zeros(n)
+    for at in np.cumsum(r.exponential(0.09, int(d / 0.09 * 1.2))):
+        i = int(at * SR)
+        if i >= n - 200:
+            break
+        m = int(SR * (0.002 + r.random() * 0.01))
+        clicks[i:i + m] += r.standard_normal(m) * np.exp(-np.arange(m) / (m / 4)) * (0.2 + r.random() ** 3 * 2)
+    return norm(norm(roar) * 0.6 + norm(highpass(clicks, 900)) * 0.9)
+
+
+def wind(d, seed=11):
+    r = np.random.default_rng(seed)
+    t = t_axis(d)
+    x = bandpass(r.standard_normal(len(t)), 150, 1200)
+    gust = 0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t) * np.sin(2 * np.pi * 0.023 * t + 1)
+    return norm(x * (0.4 + 0.6 * gust))
+
+
+def owl():
+    t = t_axis(1.6)
+    out = np.zeros(len(t))
+    for at, dd in [(0.0, 0.35), (0.55, 0.22), (0.85, 0.5)]:
+        tt = t_axis(dd)
+        h = np.sin(2 * np.pi * np.cumsum(390 - 30 * tt / dd) / SR) * np.sin(np.pi * tt / dd) ** 1.5
+        place(out, h, at)
+    return norm(lowpass(out, 1200))
+
+
+def tap():
+    """A knuckle on taut nylon: a soft, papery thump."""
+    t = t_axis(0.3)
+    body = np.sin(2 * np.pi * 110 * t) * np.exp(-t * 28)
+    skin = bandpass(rng.standard_normal(len(t)), 300, 2600) * np.exp(-t * 60)
+    return norm(body * 0.8 + skin * 0.7)
+
+
+def fabric_strain(d):
+    """The tent wall pushed in: nylon stretching and creaking under a hand."""
+    t = t_axis(d)
+    x = bandpass(rng.standard_normal(len(t)), 600, 4000) * (0.5 + 0.5 * np.sin(2 * np.pi * 3.1 * t) ** 2)
+    cr = sfx.creak(d) if d > 0.3 else 0
+    return fade(norm(x * 0.6 + norm(cr) * 0.5 if d > 0.3 else x), 0.2, 0.3)
+
+
+def click():
+    t = t_axis(0.05)
+    return norm(bandpass(rng.standard_normal(len(t)), 1500, 7000) * np.exp(-t * 300))
+
+
+def scream_and_tear(d=1.2):
+    """In the dark: nylon ripping and a short, choked cry (formants sweeping up), then nothing."""
+    t = t_axis(d)
+    tear = bandpass(rng.standard_normal(len(t)), 900, 6000) * (np.sin(2 * np.pi * 23 * t) > -0.3) * np.exp(-t * 2.2)
+    f0 = 230 + 260 * (1 - np.exp(-t * 5))
+    src = np.sign(np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.02 * np.sin(2 * np.pi * 6 * t))) / SR))
+    cry = sum(bandpass(src, f * 0.85, f * 1.15) * a for f, a in [(800, 1.0), (1250, 0.7), (2600, 0.35)])
+    cry *= np.minimum(1, t / 0.05) * np.exp(-np.maximum(0, t - 0.55) * 9)
+    return fade(norm(norm(tear) * 0.7 + norm(cry) * 0.8), 0.003, 0.02)
+
+
+def radio(start, end, seed=21):
+    """A police radio somewhere by the car: squelch and garbled bursts."""
+    r = np.random.default_rng(seed)
+    out = np.zeros(N)
+    at = start
+    while at < end:
+        dd = 0.6 + r.random() * 1.2
+        t = t_axis(dd)
+        talk = bandpass(r.standard_normal(len(t)), 500, 2400) * (0.3 + 0.7 * (np.sin(2 * np.pi * (3 + r.random() * 3) * t) > 0))
+        burst = np.concatenate([bandpass(r.standard_normal(int(0.06 * SR)), 1500, 5000), talk, bandpass(r.standard_normal(int(0.08 * SR)), 1500, 5000)])
+        place(out, fade(norm(burst), 0.005, 0.01), at, -6)
+        at += dd + 2.5 + r.random() * 3
+    return out
+
+
+# --- beds -----------------------------------------------------------------------------------------
+beds = np.zeros(N)
+dusk = env([(0, 0), (0.6, 1), (NIGHT - 0.6, 1), (NIGHT - 0.05, 0), (dur, 0)])
+night = env([(0, 0), (NIGHT - 0.05, 0), (NIGHT + 0.3, 1), (OUT, 1), (OUT + 0.01, 0), (dur, 0)])
+morning = env([(0, 0), (MORNING - 0.01, 0), (MORNING + 0.8, 1), (SILENCE - 0.5, 1), (SILENCE, 0), (dur, 0)])
+inside = env([(0, 0), (TAPS[0] - 0.9, 0), (TAPS[0] - 0.85, 1), (L(7) - 0.25, 1), (L(7) - 0.2, 0.0), (L(8) - 0.3, 0), (L(8) - 0.25, 1), (dur, 1)])  # the 'let me in' shot is outside
+
+# dusk: birds, crickets starting, the fire, a breeze in the pines
+beds += birds(0.2, NIGHT - 1.5, 1.4, 1) * env([(0, 1), (WATCH, 1), (WATCH + 1.5, 0.25), (dur, 0.25)]) * dusk * db(-24)
+beds += crickets(dur) * env([(0, 0.3), (WATCH, 0.6), (NIGHT, 1.0), (TAPS[0] - 0.4, 1.0), (TAPS[0] - 0.05, 0.0), (dur, 0)]) * db(-36)  # the crickets go quiet just before the taps
+beds += fire(dur) * dusk * db(-26)
+beds += wind(dur) * (dusk * 0.8 + night * (1 - 0.6 * inside) + morning * 0.6) * db(-34)
+place(beds, owl(), NIGHT + 0.6, -30)
+# a low, creeping drone from the moment something watches them; it grows through the night
+pad = sfx.drone(dur, base=41)
+pad_lvl = env([(0, 0), (WATCH, 0), (WATCH + 2.5, 0.35), (NIGHT, 0.45), (TAPS[0], 0.6), (L(7), 0.8), (L(9), 0.9), (PRESS, 1.0), (TURN, 1.15), (L(14), 1.25), (FLASH, 1.3), (REVEAL - 0.02, 1.3), (REVEAL, 0), (dur, 0)])
+beds += pad * pad_lvl * db(-20)
+sub = np.sin(2 * np.pi * 31 * t_axis(dur)) * (1 + 0.3 * np.sin(2 * np.pi * 0.11 * t_axis(dur)))
+beds += sub * env([(0, 0), (PRESS, 0), (TURN, 0.6), (L(14), 1.0), (REVEAL - 0.02, 1.0), (REVEAL, 0), (dur, 0)]) * db(-26)
+# after the eyes: only a thin, high tone under his line until the light dies
+beds += sfx.drone(dur, base=82) * env([(0, 0), (REVEAL + 1.2, 0), (L(15), 0.7), (OUT, 0.9), (OUT + 0.01, 0), (dur, 0)]) * db(-26)
+# the morning: grey, a few birds, the police car's radio
+beds += birds(MORNING + 0.3, SILENCE - 0.6, 0.5, 2) * morning * db(-30)
+beds += radio(MORNING + 1.6, SILENCE - 1.0) * morning * db(-30)
+beds += sfx.drone(dur, base=38) * env([(0, 0), (MORNING, 0), (MORNING + 1.5, 0.5), (L(16), 0.8), (SILENCE - 0.3, 0.8), (SILENCE, 0), (dur, 0)]) * db(-24)
+beds *= duck
+
+# --- effects -----------------------------------------------------------------------------------------
+fx = np.zeros(N)
+for k in TAPS:
+    place(fx, tap(), k, -10)  # three slow taps on the wall above his head
+place(fx, click(), REC, -26)  # he starts recording
+place(fx, fabric_strain(2.8), SHADOW, -30)  # something brushing along the outside of the tent
+place(fx, fabric_strain(3.2), PRESS - 0.1, -24)  # the hand pushing into the wall
+place(fx, fabric_strain(2.5), L(13) - 0.4, -28)
+place(fx, sfx.hit(2.4, 60, 32), L(14) - 0.1, -16)  # "then who's sleeping next to you?"
+place(fx, click(), FLASH, -18)  # the flashlight
+place(fx, sfx.hit(3.8, 72, 26), REVEAL, 0)  # the eyes: the loudest sound of the film
+place(fx, sfx.riser(1.0), REVEAL - 1.0, -20)
+place(fx, sfx.flicker_buzz(0.75), OUT - 0.75, -24)  # the flashlight stutters...
+place(fx, scream_and_tear(1.2), OUT, -6)  # ...dies: the scream in the dark
+place(fx, sfx.hit(2.2, 50, 30), OUT + 0.02, -12)
+
+# complete silence from SILENCE until the last whisper, and nothing after the cut
+quiet = env([(0, 1), (SILENCE - 0.45, 1), (SILENCE - 0.05, 0), (dur, 0)])
+beds *= quiet
+fx *= quiet
+c0 = int(CUT * SR)
+cutenv = np.ones(N)
+cutenv[c0:] = 0
+cutenv[c0 - int(0.02 * SR):c0] = np.linspace(1, 0, int(0.02 * SR))
+voice *= cutenv
+# the dialogue track too: no room tone or breath between the recording and the whisper
+gate = env([(0, 1), (SILENCE - 0.03, 1), (SILENCE, 0), (L(17) - 0.15, 0), (L(17) - 0.12, 1), (dur, 1)])
+voice *= gate
+
+# --- master --------------------------------------------------------------------------------------------
+delay = int(0.012 * SR)
+right_beds = np.concatenate([np.zeros(delay), beds[:-delay]])
+stereo = np.stack([voice + beds + fx, voice + right_beds + fx], axis=1)
+active = np.abs(voice) > db(-40)
+stereo *= db(-14) / np.sqrt(np.mean(stereo[active] ** 2))
+ceiling = db(-1)
+stereo = np.tanh(stereo / ceiling) * ceiling
+
+# report: the silence before the whisper must be digital zero for at least 2 s
+s0, s1 = int(SILENCE * SR), int((L(17) - 0.12) * SR)
+assert np.max(np.abs(stereo[s0:s1])) == 0, "the silence before the whisper is not silent"
+peak_at = np.argmax(np.abs(stereo[:, 0])) / SR
+
+out = ROOT / "public" / "tent" / "soundtrack.wav"
+out.parent.mkdir(parents=True, exist_ok=True)
+sf.write(out, stereo.astype(np.float32), SR, subtype="PCM_16")
+print(f"wrote {out.relative_to(ROOT)}  {dur:.2f}s  silence {SILENCE:.2f}-{L(17) - 0.12:.2f}s ({L(17) - 0.12 - SILENCE:.2f}s)  reveal {REVEAL:.2f}s  loudest at {peak_at:.2f}s  cut {CUT:.2f}s")

@@ -40,6 +40,9 @@
     "gasstation:voice": "python3 projects/gasstation/join_voices.py",
     "gasstation:mix": "python3 projects/gasstation/mix.py",
     "gasstation:render": "remotion render NightShift out/NightShift.mp4",
+    "tent:voice": "python3 projects/tent/join_voices.py",
+    "tent:mix": "python3 projects/tent/mix.py",
+    "tent:render": "remotion render NeverCampAlone out/NeverCampAlone.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

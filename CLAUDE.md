@@ -216,3 +216,20 @@ puddles, air pump, pay phone, pump-island bins, street lamps), name tags NATE / 
 (figures face +z at yaw 0: yaw = atan2(dx, dz)), black eyes in every pump-camera shot, matte wet hair (glossy hair caught
 the canopy lights as two "eyes"), mud as a brown wash on her shins (blobs read as black shoes). The phone is lowered once
 he turns round, so his arm never sweeps across the shot.
+
+## "Never Camp Alone" (twelfth video, the tent)
+`projects/tent/` (script.txt, guide.md = fixed script + owner's notes, join_voices.py, mix.py), `src/videos/tent/`
+(cues.ts, Camp.tsx, NeverCampAlone.tsx), composition `NeverCampAlone`. `npm run tent:render` → `out/NeverCampAlone.mp4`
+(91.8 s, 5,506 frames, 24.0 Mbps, ~278 MB); uploaded as `renders/NeverCampAlone.mp4`.
+Voices: Luca is Jack, Tobias is Mike and also the voice outside (the real Mike). join_voices.py keeps every line at its time
+in Luca's take (both takes share the pacing). mix.py: the outside lines are muffled through the tent wall (7, 9 far off;
+11, 13, 14 right against it), line 16 is the phone playback; peaceful birds/crickets/fire at dusk, a creeping drone from
+the "watch" shot, crickets stop before the taps; the eye reveal is the loudest sound (checked); digital silence ≥2 s before
+the last whisper (the script asserts it); nothing after the cut. Toy look: outfits `jack` (olive field jacket) and `mike`
+(grey hoodie, beanie). The dome (`Dome`) deforms per frame (taps, then a long-fingered hand that creeps toward his head);
+shadows from outside are drawn by a shader layer just inside the fabric (`shadowMat`), and the fabric glows with
+moonlight (emissive) so they read. Inside, sleepers are `headOnly` at scale 0.8 in bags (the toy heads are huge: keep
+interior cameras ~1.1 m away, vertical frames are only ~0.6 m wide there). Mike stays asleep (eyes shut) from "I know
+you're awake" until the flashlight reveal (`voidGrin`). Morning: open tent, tape, cruiser, the officer with the paused
+recording; Jack (`void`) stands behind the tent at the tree line, then a close-up on the whisper; "NEVER CAMP ALONE."
+Interior exposure 1.75 (mean luma ~16); darker looked black on a phone.

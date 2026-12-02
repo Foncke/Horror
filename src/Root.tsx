@@ -9,6 +9,7 @@ import {DURATION_FRAMES as UMB_FRAMES, FPS as UMB_FPS, UnderMyBed} from './video
 import {DURATION_FRAMES as SU_FRAMES, FPS as SU_FPS, StillUpstairs} from './videos/grandma/StillUpstairs';
 import {DURATION_FRAMES as IMW_FRAMES, FPS as IMW_FPS, InsideMyWalls} from './videos/walls/InsideMyWalls';
 import {DURATION_FRAMES as NS_FRAMES, FPS as NS_FPS, NightShift} from './videos/gasstation/NightShift';
+import {DURATION_FRAMES as NCA_FRAMES, FPS as NCA_FPS, NeverCampAlone} from './videos/tent/NeverCampAlone';
 import {DURATION_FRAMES as NT_FRAMES, FPS as NT_FPS, NangTani} from './videos/nangtani/NangTani';
 import {DURATION_FRAMES as THREE_AM_FRAMES, FPS as THREE_AM_FPS, ThreeAM} from './videos/3am/ThreeAM';
 
@@ -25,5 +26,6 @@ export const Root: React.FC = () => (
     <Composition id="NightShift" component={NightShift} durationInFrames={NS_FRAMES} fps={NS_FPS} width={1080} height={1920} />
     <Composition id="NangTani" component={NangTani} durationInFrames={NT_FRAMES} fps={NT_FPS} width={1080} height={1920} />
     <Composition id="InsideMyWalls" component={InsideMyWalls} durationInFrames={IMW_FRAMES} fps={IMW_FPS} width={1080} height={1920} />
+    <Composition id="NeverCampAlone" component={NeverCampAlone} durationInFrames={NCA_FRAMES} fps={NCA_FPS} width={1080} height={1920} />
   </>
 );
