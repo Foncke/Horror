@@ -6,7 +6,7 @@ import {Box, Spot, glow, std} from '../../three/Common';
 import {FaceKind, canvasTexture} from '../../three/textures';
 import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
 import {
-  FIRE, JACK_BEHIND, JACK_BEHIND_YAW, JACK_DUSK, JACK_DUSK_YAW, JACK_HEAD, MIKE_DUSK, MIKE_DUSK_YAW, MIKE_HEAD, Mood, OFFICER, OFFICER_YAW, PRESS_DIR, ShotId, TAP_DIR, TENT, TENT_H, TENT_W, cue, jackTurn,
+  FIRE, JACK_BEHIND, JACK_BEHIND_YAW, JACK_DUSK, JACK_DUSK_YAW, JACK_HEAD, MIKE_DUSK, MIKE_DUSK_YAW, MIKE_HEAD, Mood, OFFICER, OFFICER_YAW, PRESS_DIR, ShotId, TAP_DIR, TENT, TENT_H, TENT_W, TURN_SECS, cue, jackTurn,
 } from './cues';
 
 type V3 = [number, number, number];
@@ -592,7 +592,7 @@ const People: React.FC<{t: number; shot: ShotId; mood: Mood}> = ({t, shot, mood}
   const revealed = (shot === 'flash' && t >= cue.reveal) || shot === 'notsupposed';
   if (revealed) mikeFace = 'voidGrin';
   const jYaw =
-    shot === 'turn' ? lerp(-0.45, 0.85, easeInOut(clamp((t - cue.turn) / 2.6))) : ['whos', 'flash', 'notsupposed'].includes(shot) ? 0.85 : ['wake', 'name'].includes(shot) ? 0.6 : ['press', 'dontmove', 'mike', 'itsme'].includes(shot) ? -0.45 : 0.05;
+    shot === 'turn' ? lerp(-0.45, 0.85, easeInOut(clamp((t - cue.turn) / TURN_SECS))) : ['whos', 'flash', 'notsupposed'].includes(shot) ? 0.85 : ['wake', 'name'].includes(shot) ? 0.6 : ['press', 'dontmove', 'mike', 'itsme'].includes(shot) ? -0.45 : 0.05;
   const mTurn = shot === 'flash' ? easeInOut(clamp((t - cue.reveal) / 0.35)) : shot === 'notsupposed' ? 1 : 0;
   const mYaw = ['what', 'impossible', 'rec'].includes(shot) ? -0.5 : -0.75 * mTurn;
   const recording = t >= cue.rec && t < cue.flash;

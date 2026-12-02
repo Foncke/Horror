@@ -1,766 +1,1409 @@
 {
- "duration": 91.04,
+ "duration": 98.91,
  "lines": [
   {
    "text": "Camping in the middle of nowhere. What could possibly go wrong?",
-   "start": 5.35,
-   "end": 8.63,
+   "start": 5.34,
+   "end": 8.62,
    "voice": "jack"
   },
   {
    "text": "Just promise me one thing. If you hear someone outside tonight, don't open the tent.",
-   "start": 9.88,
-   "end": 14.99,
+   "start": 9.61,
+   "end": 14.72,
    "voice": "mike"
   },
   {
    "text": "Why?",
-   "start": 16.0,
-   "end": 16.44,
+   "start": 15.4,
+   "end": 15.84,
    "voice": "jack"
   },
   {
    "text": "Because we're the only people out here.",
-   "start": 17.64,
-   "end": 19.64,
+   "start": 16.72,
+   "end": 18.72,
    "voice": "mike"
   },
   {
    "text": "Mike... wake up.",
-   "start": 29.27,
-   "end": 30.36,
+   "start": 33.08,
+   "end": 34.17,
    "voice": "jack"
   },
   {
    "text": "What?",
-   "start": 31.65,
-   "end": 32.04,
+   "start": 35.0,
+   "end": 35.39,
    "voice": "mike"
   },
   {
    "text": "Someone's outside.",
-   "start": 33.08,
-   "end": 34.08,
+   "start": 36.23,
+   "end": 37.23,
    "voice": "jack"
   },
   {
    "text": "Guys... let me in.",
-   "start": 35.48,
-   "end": 36.92,
+   "start": 38.57,
+   "end": 40.01,
    "voice": "voice"
   },
   {
    "text": "That's impossible. Nobody knows we're here.",
-   "start": 38.22,
-   "end": 40.49,
+   "start": 41.23,
+   "end": 43.5,
    "voice": "mike"
   },
   {
    "text": "Jack... I know you're awake.",
-   "start": 41.52,
-   "end": 43.32,
+   "start": 44.72,
+   "end": 46.52,
    "voice": "voice"
   },
   {
    "text": "How does it know my name?",
-   "start": 44.52,
-   "end": 45.7,
+   "start": 47.74,
+   "end": 48.92,
    "voice": "jack"
   },
   {
    "text": "Jack... don't move.",
-   "start": 51.123,
-   "end": 52.53,
+   "start": 54.443,
+   "end": 55.85,
    "voice": "voice"
   },
   {
    "text": "...Mike?",
-   "start": 53.68,
-   "end": 54.12,
+   "start": 57.01,
+   "end": 57.45,
    "voice": "jack"
   },
   {
    "text": "It's me. I'm outside.",
-   "start": 55.24,
-   "end": 56.81,
+   "start": 58.75,
+   "end": 60.32,
    "voice": "voice"
   },
   {
    "text": "Then who's sleeping next to you?",
-   "start": 62.85,
-   "end": 64.24,
+   "start": 66.87,
+   "end": 68.26,
    "voice": "voice"
   },
   {
    "text": "You weren't supposed to hear that.",
-   "start": 69.71,
-   "end": 70.93,
+   "start": 75.24,
+   "end": 76.46,
    "voice": "mike"
   },
   {
    "text": "Please... there's something in here with me.",
-   "start": 79.58,
-   "end": 81.72,
+   "start": 86.96,
+   "end": 89.1,
    "voice": "jack"
   },
   {
    "text": "There's two of us now.",
-   "start": 85.92,
-   "end": 86.99,
+   "start": 92.04,
+   "end": 93.11,
    "voice": "jack"
+  }
+ ],
+ "narration": [
+  {
+   "text": "Two friends set up a tent in a dark forest by a small campfire.",
+   "start": 0.64,
+   "end": 4.5,
+   "voice": "narrator"
+  },
+  {
+   "text": "Both asleep.",
+   "start": 22.59,
+   "end": 23.2,
+   "voice": "narrator"
+  },
+  {
+   "text": "Three slow taps, and each one dents the tent wall inward.",
+   "start": 24.09,
+   "end": 27.55,
+   "voice": "narrator"
+  },
+  {
+   "text": "Jack wakes and starts recording on his phone.",
+   "start": 30.01,
+   "end": 32.15,
+   "voice": "narrator"
+  },
+  {
+   "text": "Something grips the tent wall beside Jack's head.",
+   "start": 50.07,
+   "end": 52.46,
+   "voice": "narrator"
+  },
+  {
+   "text": "Jack slowly turns. Mike is still lying beside him, eyes closed.",
+   "start": 61.55,
+   "end": 65.78,
+   "voice": "narrator"
+  },
+  {
+   "text": "The flashlight finds Mike smiling, eyes completely black.",
+   "start": 69.23,
+   "end": 73.14,
+   "voice": "narrator"
+  },
+  {
+   "text": "The flashlight dies. A scream.",
+   "start": 77.41,
+   "end": 79.56,
+   "voice": "narrator"
+  },
+  {
+   "text": "Police tape round the abandoned tent. An officer plays the phone's last recording.",
+   "start": 81.63,
+   "end": 85.87,
+   "voice": "narrator"
+  },
+  {
+   "text": "Never camp alone.",
+   "start": 94.54,
+   "end": 95.86,
+   "voice": "narrator"
   }
  ],
  "words": [
   {
+   "text": "Two",
+   "start": 0.64,
+   "end": 0.84,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "friends",
+   "start": 0.84,
+   "end": 1.16,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "set",
+   "start": 1.16,
+   "end": 1.36,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "up",
+   "start": 1.36,
+   "end": 1.52,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 1.52,
+   "end": 1.64,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "tent",
+   "start": 1.64,
+   "end": 1.92,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "in",
+   "start": 1.92,
+   "end": 2.04,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 2.04,
+   "end": 2.2,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "dark",
+   "start": 2.2,
+   "end": 2.56,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "forest",
+   "start": 2.56,
+   "end": 3.16,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "by",
+   "start": 3.16,
+   "end": 3.4,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 3.4,
+   "end": 3.56,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "small",
+   "start": 3.56,
+   "end": 3.88,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
+   "text": "campfire.",
+   "start": 3.88,
+   "end": 4.5,
+   "line": 100,
+   "voice": "narrator"
+  },
+  {
    "text": "Camping",
-   "start": 5.35,
-   "end": 5.68,
+   "start": 5.34,
+   "end": 5.67,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "in",
-   "start": 5.68,
-   "end": 5.8,
+   "start": 5.67,
+   "end": 5.79,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "the",
-   "start": 5.8,
-   "end": 5.92,
+   "start": 5.79,
+   "end": 5.91,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "middle",
-   "start": 5.92,
-   "end": 6.16,
+   "start": 5.91,
+   "end": 6.15,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "of",
-   "start": 6.16,
-   "end": 6.32,
+   "start": 6.15,
+   "end": 6.31,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "nowhere.",
-   "start": 6.32,
-   "end": 7.04,
+   "start": 6.31,
+   "end": 7.03,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "What",
-   "start": 7.04,
-   "end": 7.28,
+   "start": 7.03,
+   "end": 7.27,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "could",
-   "start": 7.28,
-   "end": 7.48,
+   "start": 7.27,
+   "end": 7.47,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "possibly",
-   "start": 7.48,
-   "end": 8.08,
+   "start": 7.47,
+   "end": 8.07,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "go",
-   "start": 8.08,
-   "end": 8.32,
+   "start": 8.07,
+   "end": 8.31,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "wrong?",
-   "start": 8.32,
-   "end": 8.63,
+   "start": 8.31,
+   "end": 8.62,
    "line": 0,
    "voice": "jack"
   },
   {
    "text": "Just",
-   "start": 9.88,
-   "end": 9.99,
+   "start": 9.61,
+   "end": 9.72,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "promise",
-   "start": 9.99,
-   "end": 10.47,
+   "start": 9.72,
+   "end": 10.2,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "me",
-   "start": 10.47,
-   "end": 10.71,
+   "start": 10.2,
+   "end": 10.44,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "one",
-   "start": 10.71,
-   "end": 10.99,
+   "start": 10.44,
+   "end": 10.72,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "thing.",
-   "start": 10.99,
-   "end": 11.43,
+   "start": 10.72,
+   "end": 11.16,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "If",
-   "start": 11.43,
-   "end": 11.59,
+   "start": 11.16,
+   "end": 11.32,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "you",
-   "start": 11.59,
-   "end": 11.83,
+   "start": 11.32,
+   "end": 11.56,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "hear",
-   "start": 11.83,
-   "end": 12.11,
+   "start": 11.56,
+   "end": 11.84,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "someone",
-   "start": 12.11,
-   "end": 12.51,
+   "start": 11.84,
+   "end": 12.24,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "outside",
-   "start": 12.51,
-   "end": 12.95,
+   "start": 12.24,
+   "end": 12.68,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "tonight,",
-   "start": 12.95,
-   "end": 13.59,
+   "start": 12.68,
+   "end": 13.32,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "don't",
-   "start": 13.59,
-   "end": 14.11,
+   "start": 13.32,
+   "end": 13.84,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "open",
-   "start": 14.11,
-   "end": 14.43,
+   "start": 13.84,
+   "end": 14.16,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "the",
-   "start": 14.43,
-   "end": 14.67,
+   "start": 14.16,
+   "end": 14.4,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "tent.",
-   "start": 14.67,
-   "end": 14.99,
+   "start": 14.4,
+   "end": 14.72,
    "line": 1,
    "voice": "mike"
   },
   {
    "text": "Why?",
-   "start": 16.0,
-   "end": 16.44,
+   "start": 15.4,
+   "end": 15.84,
    "line": 2,
    "voice": "jack"
   },
   {
    "text": "Because",
-   "start": 17.64,
-   "end": 17.843,
+   "start": 16.72,
+   "end": 16.923,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "we're",
-   "start": 17.843,
-   "end": 18.163,
+   "start": 16.923,
+   "end": 17.243,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "the",
-   "start": 18.163,
-   "end": 18.363,
+   "start": 17.243,
+   "end": 17.443,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "only",
-   "start": 18.363,
-   "end": 18.723,
+   "start": 17.443,
+   "end": 17.803,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "people",
-   "start": 18.723,
-   "end": 19.123,
+   "start": 17.803,
+   "end": 18.203,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "out",
-   "start": 19.123,
-   "end": 19.443,
+   "start": 18.203,
+   "end": 18.523,
    "line": 3,
    "voice": "mike"
   },
   {
    "text": "here.",
-   "start": 19.443,
-   "end": 19.64,
+   "start": 18.523,
+   "end": 18.72,
    "line": 3,
    "voice": "mike"
   },
   {
+   "text": "Both",
+   "start": 22.59,
+   "end": 22.824,
+   "line": 101,
+   "voice": "narrator"
+  },
+  {
+   "text": "asleep.",
+   "start": 22.824,
+   "end": 23.2,
+   "line": 101,
+   "voice": "narrator"
+  },
+  {
+   "text": "Three",
+   "start": 24.09,
+   "end": 24.284,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "slow",
+   "start": 24.284,
+   "end": 24.724,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "taps,",
+   "start": 24.724,
+   "end": 25.324,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "and",
+   "start": 25.324,
+   "end": 25.564,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "each",
+   "start": 25.564,
+   "end": 25.804,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "one",
+   "start": 25.804,
+   "end": 26.084,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "dents",
+   "start": 26.084,
+   "end": 26.444,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 26.444,
+   "end": 26.604,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "tent",
+   "start": 26.604,
+   "end": 26.844,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "wall",
+   "start": 26.844,
+   "end": 27.204,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "inward.",
+   "start": 27.204,
+   "end": 27.55,
+   "line": 102,
+   "voice": "narrator"
+  },
+  {
+   "text": "Jack",
+   "start": 30.01,
+   "end": 30.194,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "wakes",
+   "start": 30.194,
+   "end": 30.634,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "and",
+   "start": 30.634,
+   "end": 30.794,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "starts",
+   "start": 30.794,
+   "end": 31.114,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "recording",
+   "start": 31.114,
+   "end": 31.594,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "on",
+   "start": 31.594,
+   "end": 31.714,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "his",
+   "start": 31.714,
+   "end": 31.874,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
+   "text": "phone.",
+   "start": 31.874,
+   "end": 32.15,
+   "line": 103,
+   "voice": "narrator"
+  },
+  {
    "text": "Mike...",
-   "start": 29.27,
-   "end": 29.844,
+   "start": 33.08,
+   "end": 33.654,
    "line": 4,
    "voice": "jack"
   },
   {
    "text": "wake",
-   "start": 29.844,
-   "end": 30.244,
+   "start": 33.654,
+   "end": 34.054,
    "line": 4,
    "voice": "jack"
   },
   {
    "text": "up.",
-   "start": 30.244,
-   "end": 30.36,
+   "start": 34.054,
+   "end": 34.17,
    "line": 4,
    "voice": "jack"
   },
   {
    "text": "What?",
-   "start": 31.65,
-   "end": 32.04,
+   "start": 35.0,
+   "end": 35.39,
    "line": 5,
    "voice": "mike"
   },
   {
    "text": "Someone's",
-   "start": 33.08,
-   "end": 33.56,
+   "start": 36.23,
+   "end": 36.71,
    "line": 6,
    "voice": "jack"
   },
   {
    "text": "outside.",
-   "start": 33.56,
-   "end": 34.08,
+   "start": 36.71,
+   "end": 37.23,
    "line": 6,
    "voice": "jack"
   },
   {
    "text": "Guys...",
-   "start": 35.48,
-   "end": 36.123,
+   "start": 38.57,
+   "end": 39.213,
    "line": 7,
    "voice": "voice"
   },
   {
    "text": "let",
-   "start": 36.123,
-   "end": 36.403,
+   "start": 39.213,
+   "end": 39.493,
    "line": 7,
    "voice": "voice"
   },
   {
    "text": "me",
-   "start": 36.403,
-   "end": 36.643,
+   "start": 39.493,
+   "end": 39.733,
    "line": 7,
    "voice": "voice"
   },
   {
    "text": "in.",
-   "start": 36.643,
-   "end": 36.92,
+   "start": 39.733,
+   "end": 40.01,
    "line": 7,
    "voice": "voice"
   },
   {
    "text": "That's",
-   "start": 38.22,
-   "end": 38.393,
+   "start": 41.23,
+   "end": 41.403,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "impossible.",
-   "start": 38.393,
-   "end": 39.153,
+   "start": 41.403,
+   "end": 42.163,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "Nobody",
-   "start": 39.153,
-   "end": 39.673,
+   "start": 42.163,
+   "end": 42.683,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "knows",
-   "start": 39.673,
-   "end": 39.953,
+   "start": 42.683,
+   "end": 42.963,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "we're",
-   "start": 39.953,
-   "end": 40.273,
+   "start": 42.963,
+   "end": 43.283,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "here.",
-   "start": 40.273,
-   "end": 40.49,
+   "start": 43.283,
+   "end": 43.5,
    "line": 8,
    "voice": "mike"
   },
   {
    "text": "Jack...",
-   "start": 41.52,
-   "end": 42.043,
+   "start": 44.72,
+   "end": 45.243,
    "line": 9,
    "voice": "voice"
   },
   {
    "text": "I",
-   "start": 42.043,
-   "end": 42.283,
+   "start": 45.243,
+   "end": 45.483,
    "line": 9,
    "voice": "voice"
   },
   {
    "text": "know",
-   "start": 42.283,
-   "end": 42.563,
+   "start": 45.483,
+   "end": 45.763,
    "line": 9,
    "voice": "voice"
   },
   {
    "text": "you're",
-   "start": 42.563,
-   "end": 42.883,
+   "start": 45.763,
+   "end": 46.083,
    "line": 9,
    "voice": "voice"
   },
   {
    "text": "awake.",
-   "start": 42.883,
-   "end": 43.32,
+   "start": 46.083,
+   "end": 46.52,
    "line": 9,
    "voice": "voice"
   },
   {
    "text": "How",
-   "start": 44.52,
-   "end": 44.52,
+   "start": 47.74,
+   "end": 47.74,
    "line": 10,
    "voice": "jack"
   },
   {
    "text": "does",
-   "start": 44.52,
-   "end": 44.8,
+   "start": 47.74,
+   "end": 48.02,
    "line": 10,
    "voice": "jack"
   },
   {
    "text": "it",
-   "start": 44.8,
-   "end": 45.0,
+   "start": 48.02,
+   "end": 48.22,
    "line": 10,
    "voice": "jack"
   },
   {
    "text": "know",
-   "start": 45.0,
-   "end": 45.2,
+   "start": 48.22,
+   "end": 48.42,
    "line": 10,
    "voice": "jack"
   },
   {
    "text": "my",
-   "start": 45.2,
-   "end": 45.44,
+   "start": 48.42,
+   "end": 48.66,
    "line": 10,
    "voice": "jack"
   },
   {
    "text": "name?",
-   "start": 45.44,
-   "end": 45.7,
+   "start": 48.66,
+   "end": 48.92,
    "line": 10,
    "voice": "jack"
   },
   {
+   "text": "Something",
+   "start": 50.07,
+   "end": 50.38,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "grips",
+   "start": 50.38,
+   "end": 50.78,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 50.78,
+   "end": 50.94,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "tent",
+   "start": 50.94,
+   "end": 51.18,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "wall",
+   "start": 51.18,
+   "end": 51.46,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "beside",
+   "start": 51.46,
+   "end": 51.86,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "Jack's",
+   "start": 51.86,
+   "end": 52.34,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
+   "text": "head.",
+   "start": 52.34,
+   "end": 52.46,
+   "line": 104,
+   "voice": "narrator"
+  },
+  {
    "text": "Jack...",
-   "start": 51.123,
-   "end": 51.782,
+   "start": 54.443,
+   "end": 55.102,
    "line": 11,
    "voice": "voice"
   },
   {
    "text": "don't",
-   "start": 51.782,
-   "end": 52.182,
+   "start": 55.102,
+   "end": 55.502,
    "line": 11,
    "voice": "voice"
   },
   {
    "text": "move.",
-   "start": 52.182,
-   "end": 52.53,
+   "start": 55.502,
+   "end": 55.85,
    "line": 11,
    "voice": "voice"
   },
   {
    "text": "...Mike?",
-   "start": 53.68,
-   "end": 54.12,
+   "start": 57.01,
+   "end": 57.45,
    "line": 12,
    "voice": "jack"
   },
   {
    "text": "It's",
-   "start": 55.24,
-   "end": 55.482,
+   "start": 58.75,
+   "end": 58.992,
    "line": 13,
    "voice": "voice"
   },
   {
    "text": "me.",
-   "start": 55.482,
-   "end": 55.802,
+   "start": 58.992,
+   "end": 59.312,
    "line": 13,
    "voice": "voice"
   },
   {
    "text": "I'm",
-   "start": 55.802,
-   "end": 56.202,
+   "start": 59.312,
+   "end": 59.712,
    "line": 13,
    "voice": "voice"
   },
   {
    "text": "outside.",
-   "start": 56.202,
-   "end": 56.81,
+   "start": 59.712,
+   "end": 60.32,
    "line": 13,
    "voice": "voice"
   },
   {
+   "text": "Jack",
+   "start": 61.55,
+   "end": 61.804,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "slowly",
+   "start": 61.804,
+   "end": 62.404,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "turns.",
+   "start": 62.404,
+   "end": 63.084,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "Mike",
+   "start": 63.084,
+   "end": 63.444,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "is",
+   "start": 63.444,
+   "end": 63.644,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "still",
+   "start": 63.644,
+   "end": 63.884,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "lying",
+   "start": 63.884,
+   "end": 64.244,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "beside",
+   "start": 64.244,
+   "end": 64.684,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "him,",
+   "start": 64.684,
+   "end": 65.004,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "eyes",
+   "start": 65.004,
+   "end": 65.364,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
+   "text": "closed.",
+   "start": 65.364,
+   "end": 65.78,
+   "line": 105,
+   "voice": "narrator"
+  },
+  {
    "text": "Then",
-   "start": 62.85,
-   "end": 62.898,
+   "start": 66.87,
+   "end": 66.918,
    "line": 14,
    "voice": "voice"
   },
   {
    "text": "who's",
-   "start": 62.898,
-   "end": 63.171,
+   "start": 66.918,
+   "end": 67.191,
    "line": 14,
    "voice": "voice"
   },
   {
    "text": "sleeping",
-   "start": 63.171,
-   "end": 63.558,
+   "start": 67.191,
+   "end": 67.578,
    "line": 14,
    "voice": "voice"
   },
   {
    "text": "next",
-   "start": 63.558,
-   "end": 63.862,
+   "start": 67.578,
+   "end": 67.882,
    "line": 14,
    "voice": "voice"
   },
   {
    "text": "to",
-   "start": 63.862,
-   "end": 64.022,
+   "start": 67.882,
+   "end": 68.042,
    "line": 14,
    "voice": "voice"
   },
   {
    "text": "you?",
-   "start": 64.022,
-   "end": 64.24,
+   "start": 68.042,
+   "end": 68.26,
    "line": 14,
    "voice": "voice"
   },
   {
+   "text": "The",
+   "start": 69.23,
+   "end": 69.304,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "flashlight",
+   "start": 69.304,
+   "end": 69.904,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "finds",
+   "start": 69.904,
+   "end": 70.304,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "Mike",
+   "start": 70.304,
+   "end": 70.904,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "smiling,",
+   "start": 70.904,
+   "end": 71.784,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "eyes",
+   "start": 71.784,
+   "end": 72.184,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "completely",
+   "start": 72.184,
+   "end": 72.904,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
+   "text": "black.",
+   "start": 72.904,
+   "end": 73.14,
+   "line": 106,
+   "voice": "narrator"
+  },
+  {
    "text": "You",
-   "start": 69.71,
-   "end": 69.758,
+   "start": 75.24,
+   "end": 75.288,
    "line": 15,
    "voice": "mike"
   },
   {
    "text": "weren't",
-   "start": 69.758,
-   "end": 69.998,
+   "start": 75.288,
+   "end": 75.528,
    "line": 15,
    "voice": "mike"
   },
   {
    "text": "supposed",
-   "start": 69.998,
-   "end": 70.398,
+   "start": 75.528,
+   "end": 75.928,
    "line": 15,
    "voice": "mike"
   },
   {
    "text": "to",
-   "start": 70.398,
-   "end": 70.558,
+   "start": 75.928,
+   "end": 76.088,
    "line": 15,
    "voice": "mike"
   },
   {
    "text": "hear",
-   "start": 70.558,
-   "end": 70.838,
+   "start": 76.088,
+   "end": 76.368,
    "line": 15,
    "voice": "mike"
   },
   {
    "text": "that.",
-   "start": 70.838,
-   "end": 70.93,
+   "start": 76.368,
+   "end": 76.46,
    "line": 15,
    "voice": "mike"
   },
   {
+   "text": "The",
+   "start": 77.41,
+   "end": 77.424,
+   "line": 107,
+   "voice": "narrator"
+  },
+  {
+   "text": "flashlight",
+   "start": 77.424,
+   "end": 78.104,
+   "line": 107,
+   "voice": "narrator"
+  },
+  {
+   "text": "dies.",
+   "start": 78.104,
+   "end": 78.744,
+   "line": 107,
+   "voice": "narrator"
+  },
+  {
+   "text": "A",
+   "start": 78.744,
+   "end": 78.944,
+   "line": 107,
+   "voice": "narrator"
+  },
+  {
+   "text": "scream.",
+   "start": 78.944,
+   "end": 79.56,
+   "line": 107,
+   "voice": "narrator"
+  },
+  {
+   "text": "Police",
+   "start": 81.63,
+   "end": 81.904,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "tape",
+   "start": 81.904,
+   "end": 82.224,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "round",
+   "start": 82.224,
+   "end": 82.424,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 82.424,
+   "end": 82.504,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "abandoned",
+   "start": 82.504,
+   "end": 83.104,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "tent.",
+   "start": 83.104,
+   "end": 83.544,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "An",
+   "start": 83.544,
+   "end": 83.784,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "officer",
+   "start": 83.784,
+   "end": 84.304,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "plays",
+   "start": 84.304,
+   "end": 84.624,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 84.624,
+   "end": 84.704,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "phone's",
+   "start": 84.704,
+   "end": 85.144,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "last",
+   "start": 85.144,
+   "end": 85.344,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
+   "text": "recording.",
+   "start": 85.344,
+   "end": 85.87,
+   "line": 108,
+   "voice": "narrator"
+  },
+  {
    "text": "Please...",
-   "start": 79.58,
-   "end": 80.36,
+   "start": 86.96,
+   "end": 87.74,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "there's",
-   "start": 80.36,
-   "end": 80.64,
+   "start": 87.74,
+   "end": 88.02,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "something",
-   "start": 80.64,
-   "end": 80.92,
+   "start": 88.02,
+   "end": 88.3,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "in",
-   "start": 80.92,
-   "end": 81.12,
+   "start": 88.3,
+   "end": 88.5,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "here",
-   "start": 81.12,
-   "end": 81.36,
+   "start": 88.5,
+   "end": 88.74,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "with",
-   "start": 81.36,
-   "end": 81.6,
+   "start": 88.74,
+   "end": 88.98,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "me.",
-   "start": 81.6,
-   "end": 81.72,
+   "start": 88.98,
+   "end": 89.1,
    "line": 16,
    "voice": "jack"
   },
   {
    "text": "There's",
-   "start": 85.92,
-   "end": 86.12,
+   "start": 92.04,
+   "end": 92.24,
    "line": 17,
    "voice": "jack"
   },
   {
    "text": "two",
-   "start": 86.12,
-   "end": 86.32,
+   "start": 92.24,
+   "end": 92.44,
    "line": 17,
    "voice": "jack"
   },
   {
    "text": "of",
-   "start": 86.32,
-   "end": 86.52,
+   "start": 92.44,
+   "end": 92.64,
    "line": 17,
    "voice": "jack"
   },
   {
    "text": "us",
-   "start": 86.52,
-   "end": 86.84,
+   "start": 92.64,
+   "end": 92.96,
    "line": 17,
    "voice": "jack"
   },
   {
    "text": "now.",
-   "start": 86.84,
-   "end": 86.99,
+   "start": 92.96,
+   "end": 93.11,
    "line": 17,
    "voice": "jack"
+  },
+  {
+   "text": "Never",
+   "start": 94.54,
+   "end": 94.97,
+   "line": 109,
+   "voice": "narrator"
+  },
+  {
+   "text": "camp",
+   "start": 94.97,
+   "end": 95.41,
+   "line": 109,
+   "voice": "narrator"
+  },
+  {
+   "text": "alone.",
+   "start": 95.41,
+   "end": 95.86,
+   "line": 109,
+   "voice": "narrator"
   }
  ]
 }

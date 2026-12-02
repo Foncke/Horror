@@ -7,22 +7,36 @@ const c = makeCues(timings);
 const L = (i: number) => c.line(i).start;
 const LE = (i: number) => c.line(i).end;
 
-/** Story beats, all from the dialogue (both takes share this pacing). */
+type Narr = {text: string; start: number; end: number};
+/** The narrator's lines (Luca): words carry line 100 + k. */
+const narration = (timingsJson as unknown as {narration: Narr[]}).narration;
+const N = (k: number) => narration[k].start;
+const NE = (k: number) => narration[k].end;
+/** A word of a narration line (by its first letters). */
+const NW = (k: number, prefix: string) => {
+  const w = timings.words.find((x) => x.line === 100 + k && x.text.toLowerCase().replace(/[^a-z']/g, '').startsWith(prefix));
+  if (!w) throw new Error(`No word "${prefix}" in narration ${k}`);
+  return w;
+};
+
+/** Story beats, from the dialogue and the narration (the picture follows what the narrator says). */
 export const cue = {
-  night: LE(3) + 3.4, // 3:00 AM
-  taps: [LE(3) + 6.2, LE(3) + 6.75, LE(3) + 7.3], // three slow taps that dent the tent wall
-  rec: L(6) - 0.4, // Jack starts recording on his phone
+  night: LE(3) + 2.6, // 3:00 AM ("Both asleep.")
+  taps: [NE(2) + 0.45, NE(2) + 1.0, NE(2) + 1.55], // "Three slow taps..." then the taps themselves
+  rec: N(3) + 1.2, // "Jack wakes and starts recording on his phone."
   shadow: L(9) + 0.1, // a shape passes across the fabric
-  press: LE(10) + 1.3, // a hand presses into the wall beside his head
-  turn: LE(13) + 0.9, // he slowly turns his head to Mike
-  flash: LE(14) + 1.2, // he lifts the flashlight to Mike's face
-  reveal: L(15) - 1.6, // Mike's eyes are black: the loudest hit
-  out: LE(15) + 0.35, // the flashlight dies: dark, the scream
-  morning: LE(15) + 2.9, // THE NEXT MORNING
+  press: NW(4, 'grips').start, // "Something grips the tent wall beside Jack's head."
+  turn: N(5) + 0.15, // "Jack slowly turns."
+  mike: NW(5, 'mike').start - 0.2, // "Mike is still lying beside him, eyes closed."
+  flash: N(6) + 0.15, // "The flashlight finds Mike..."
+  reveal: NE(6) + 0.2, // "...eyes completely black." -- the eyes: the loudest hit
+  out: NW(7, 'dies').end + 0.08, // "The flashlight dies."
+  scream: NW(7, 'scream').end + 0.12, // "A scream."
+  morning: N(8) - 0.4, // THE NEXT MORNING ("Police tape round the abandoned tent...")
   silence: LE(16) + 0.15, // 2+ s of complete silence before the last whisper
   cut: LE(17) + 0.12, // hard cut to black
-  text: LE(17) + 0.5, // NEVER CAMP ALONE
-  end: LE(17) + 3.6,
+  text: LE(17) + 0.5, // NEVER CAMP ALONE (the narrator says it)
+  end: NE(9) + 2.6,
 };
 
 export type ShotId =
@@ -32,14 +46,14 @@ export type ShotId =
 export type Shot = {id: ShotId; start: number; end: number};
 
 const order: [ShotId, number][] = [
-  ['woods', 0],
+  ['woods', 0], // under the narrator's first line
   ['setup', L(0) - 0.3],
   ['promise', L(1) - 0.25],
   ['why', L(2) - 0.25],
   ['only', L(3) - 0.25],
   ['watch', LE(3) + 0.6],
   ['night', cue.night],
-  ['taps', cue.taps[0] - 0.9],
+  ['taps', N(2) - 0.4],
   ['wake', L(4) - 0.25],
   ['what', L(5) - 0.3],
   ['rec', cue.rec],
@@ -52,7 +66,7 @@ const order: [ShotId, number][] = [
   ['mike', L(12) - 0.3],
   ['itsme', L(13) - 0.3],
   ['turn', cue.turn - 0.3],
-  ['whos', L(14) - 0.25],
+  ['whos', cue.mike],
   ['flash', cue.flash - 0.2],
   ['notsupposed', L(15) - 0.25],
   ['dark', cue.out],
@@ -108,9 +122,10 @@ export const PRESS_POINT: V3 = (() => {
 })();
 
 /** How far Jack has turned his head to Mike (0 = face up, 1 = facing Mike). */
+export const TURN_SECS = 1.7;
 export const jackTurn = (t: number) => {
   if (t < cue.turn) return 0.15;
-  return lerp(0.15, 1, easeInOut(clamp((t - cue.turn) / 2.6)));
+  return lerp(0.15, 1, easeInOut(clamp((t - cue.turn) / TURN_SECS)));
 };
 
 // --- cameras -----------------------------------------------------------------------------------------

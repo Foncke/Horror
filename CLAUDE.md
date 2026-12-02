@@ -220,11 +220,11 @@ he turns round, so his arm never sweeps across the shot.
 ## "Never Camp Alone" (twelfth video, the tent)
 `projects/tent/` (script.txt, guide.md = fixed script + owner's notes, join_voices.py, mix.py), `src/videos/tent/`
 (cues.ts, Camp.tsx, NeverCampAlone.tsx), composition `NeverCampAlone`. `npm run tent:render` → `out/NeverCampAlone.mp4`
-(90.6 s, 5,436 frames, 24.0 Mbps, 274 MB); uploaded as `renders/NeverCampAlone.mp4`.
-Voices: Luca is Jack, Tobias is Mike and also the voice outside (the real Mike). **Both takes read the whole guide aloud**
+(98.5 s, 5,908 frames, 24.0 Mbps, 298 MB); uploaded as `renders/NeverCampAlone.mp4`.
+Voices: Luca is Jack **and the narrator** (owner's choice: the scene lines the takes read, from "Two friends set up a tent…" to "Never camp alone." over the end card; `NARRATION`/`SEQ` in join_voices.py, timings `narration`, words line 100+k); Tobias is Mike and also the voice outside (the real Mike). The picture follows the narration (taps after "Three slow taps…", the hand on "grips", the reveal after "…completely black", the light dies on "dies", the scream after "A scream"). **Both takes read the whole guide aloud**
 (speaker names, every stage direction, "cut to black", "never camp alone"): join_voices.py finds each line by speech
 recognition (best-matching run of recognised words), cuts it in the silence around those words, drops short quiet
-fragments cut off by a pause (tails of spoken labels), and lays it where it starts in Luca's take; caption times come
+fragments cut off by a pause (tails of spoken labels), and lays the items one after another with story-sized pauses (`SEQ`), never the takes' own gaps (dead air where they read directions); caption times come
 from the recognised words. Owner caught "cut to black"/"the flashlight dies" in the first version: always transcribe the
 final soundtrack (tools/align.py `recognize`) and check that only script words remain. mix.py: the outside lines are muffled through the tent wall (7, 9 far off;
 11, 13, 14 right against it), line 16 is the phone playback; peaceful birds/crickets/fire at dusk, a creeping drone from

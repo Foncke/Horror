@@ -4,9 +4,11 @@ Luca is Jack; Tobias is Mike, and Tobias's take is also the voice outside (mix.p
 the WHOLE guide aloud: speaker names ("Jack", "Mike", "Voice"), every stage direction ("the flashlight dies", "cut to
 black", "never camp alone"...). So each line is found in its take by speech recognition (the run of recognised words
 that best matches the line), and cut in the silence just before its first word and just after its last one; nothing
-in between is touched, nothing outside it is kept. Each line is laid where it starts in Luca's take (both takes share
-the pacing) and Tobias is level-matched to Luca. The
+in between is touched, nothing outside it is kept. Lines are paced by the story (GAP), not by the takes (which left dead
+air where they read directions), and Tobias is level-matched to Luca. The
 captions come from each line's recognised words (spread over the script's words), tagged with the speaker.
+
+Luca also narrates (the scene lines the takes read; owner's choice, 2026-12-03), ending on "Never camp alone."
 
 Usage: python projects/tent/join_voices.py  ->  voice.wav + timings.json
 """
@@ -47,11 +49,11 @@ def frames_db(x, hop):
     return 20 * np.log10(np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9)
 
 
-def find_lines(take):
-    """For each line: the (first, last) recognised word in this take that matches it best."""
+def find_lines(take, texts):
+    """For each text (in reading order): the (first, last) recognised word in this take that matches it best."""
     words = recognize(load_audio(str(HERE / f"voice_{take}.mp3")))
     found, lo = [], 0
-    for text in SCRIPT:
+    for text in texts:
         target = letters(text)
         best = (-1.0, 0, 0)
         for i in range(lo, min(len(words), lo + 60)):
@@ -83,7 +85,7 @@ def cut_points(x, words, i, j):
         k -= 1
     if k <= int(t_prev * 100):
         # no pause between the label and the line: cut at the quietest 10 ms just before the first word
-        lo_, hi_ = int((t0 - 0.25) * 100), int(t0 * 100)
+        lo_, hi_ = max(0, int((t0 - 0.25) * 100)), max(1, int(t0 * 100))
         k = lo_ + int(np.argmin(e[lo_:hi_]))
         start = k / 100
     else:
@@ -123,11 +125,54 @@ def trim_fragments(seg, a):
     return seg[s0:s1], a + s0 / SR
 
 
+# The narrator (Luca, the owner's choice) reads the scene lines; the pure directions ("two seconds of silence", "cut to
+# black", the speaker names, "Jack, behind the officer") are left out. Narration lines are words line 100+k in timings.
+NARRATION = [
+    "Two friends set up a tent in a dark forest by a small campfire.",
+    "Both asleep.",
+    "Three slow taps, and each one dents the tent wall inward.",
+    "Jack wakes and starts recording on his phone.",
+    "Something grips the tent wall beside Jack's head.",
+    "Jack slowly turns. Mike is still lying beside him, eyes closed.",
+    "The flashlight finds Mike smiling, eyes completely black.",
+    "The flashlight dies. A scream.",
+    "Police tape round the abandoned tent. An officer plays the phone's last recording.",
+    "Never camp alone.",
+]
+# reading order, and the pause before each item (s): natural by default, room where the story needs it (cues.ts)
+SEQ = [
+    ("n", 0, 0.6),
+    ("l", 0, 0.6), ("l", 1, 0.7), ("l", 2, 0.6), ("l", 3, 0.6),
+    ("n", 1, 3.5),   # the watcher in the trees, then night: 3:00 AM
+    ("n", 2, 0.6),
+    ("n", 3, 2.2),   # the three taps land in this pause
+    ("l", 4, 0.7), ("l", 5, 0.7), ("l", 6, 0.6),
+    ("l", 7, 1.1),   # silence, then the voice outside
+    ("l", 8, 0.8), ("l", 9, 1.1), ("l", 10, 0.9),
+    ("n", 4, 0.9),
+    ("l", 11, 1.9),  # the hand settles against the wall
+    ("l", 12, 1.0), ("l", 13, 1.0),
+    ("n", 5, 1.0),
+    ("l", 14, 0.8),
+    ("n", 6, 0.8),
+    ("l", 15, 1.9),  # the eyes: the loudest hit rings out first
+    ("n", 7, 0.6),
+    ("n", 8, 1.7),   # the scream in the dark
+    ("l", 16, 0.8),
+    ("l", 17, 2.7),  # 2+ s of complete silence before the last whisper (owner's note)
+    ("n", 9, 1.3),   # after the cut: NEVER CAMP ALONE.
+]
+TEXT = lambda kind, k: NARRATION[k] if kind == "n" else SCRIPT[k]  # noqa: E731
+WHO = lambda kind, k: "narrator" if kind == "n" else SPEAKER[k]  # noqa: E731
+TAKE["narrator"] = "luca"
+
 A = {k: load(HERE / f"voice_{k}.mp3") for k in ("luca", "tobias")}
-W, F = {}, {}
+W, F, cuts = {}, {}, {}
 for k in A:
-    W[k], F[k] = find_lines(k)
-cuts = {k: [cut_points(A[k], W[k], i, j) for i, j in F[k]] for k in A}
+    items = [(kind, i) for kind, i, _ in SEQ if TAKE[WHO(kind, i)] == k]
+    W[k], found = find_lines(k, [TEXT(kind, i) for kind, i in items])
+    F.update({(kind, i): f for (kind, i), f in zip(items, found)})
+    cuts.update({(kind, i): cut_points(A[k], W[k], *f) for (kind, i), f in zip(items, found)})
 
 
 def rms(x):
@@ -136,40 +181,42 @@ def rms(x):
 
 
 gain = {"luca": 1.0, "tobias": rms(A["luca"]) / rms(A["tobias"])}
-n = len(SCRIPT)
-out = np.zeros(int((cuts["luca"][-1][1] + 1.0) * SR), np.float32)
+out = np.zeros(int(150 * SR), np.float32)
 fade = int(0.015 * SR)
-words_out, lines_out = [], []
-for i in range(n):
-    take = TAKE[SPEAKER[i]]
-    a, b = cuts[take][i]
-    seg = A[take][int(a * SR):int(b * SR)] * gain[take]
-    seg, a = trim_fragments(seg, a)
+words_out, lines, narr = [], {}, {}
+prev_end = 0.0
+for kind, i, gap in SEQ:
+    who = WHO(kind, i)
+    take = TAKE[who]
+    a0, b = cuts[(kind, i)]
+    seg = A[take][int(a0 * SR):int(b * SR)] * gain[take]
+    seg, a = trim_fragments(seg, a0)
     seg[:fade] *= np.linspace(0, 1, fade)
     seg[-fade:] *= np.linspace(1, 0, fade)
-    at = cuts["luca"][i][0] + (a - cuts[take][i][0])  # where the line starts in Luca's take (plus any trimmed head)
+    at = prev_end + gap + (a - a0)
     s0 = int(at * SR)
-    if s0 + len(seg) > len(out):
-        out = np.pad(out, (0, s0 + len(seg) - len(out)))
     out[s0:s0 + len(seg)] += seg
+    prev_end = at + len(seg) / SR
     # caption times: the script's words spread over the recognised words' times (by letter position), shifted to here
-    wi, wj = F[take][i]
+    wi, wj = F[(kind, i)]
     asr = W[take][wi:wj + 1]
-    shift = at - a
     cum = np.cumsum([0] + [len(letters(w)) for w, _ in asr])[:-1].astype(float)
-    tms = np.array([t for _, t in asr]) + shift
+    tms = np.array([t for _, t in asr]) + (at - a)
     tms[0] = max(tms[0], at)
-    sw = SCRIPT[i].split()
-    so = np.cumsum([0] + [len(letters(w)) for w in sw])[:-1] * (cum[-1] + len(letters(asr[-1][0]))) / max(1, len(letters(SCRIPT[i])))
+    text = TEXT(kind, i)
+    sw = text.split()
+    so = np.cumsum([0] + [len(letters(w)) for w in sw])[:-1] * (cum[-1] + len(letters(asr[-1][0]))) / max(1, len(letters(text)))
     starts = np.interp(so, cum, tms)
     seg_end = at + len(seg) / SR - 0.05
-    ws = [{"text": w, "start": round(float(st), 3), "end": round(float(starts[k + 1] if k + 1 < len(sw) else seg_end), 3), "line": i, "voice": SPEAKER[i]} for k, (w, st) in enumerate(zip(sw, starts))]
+    li = i if kind == "l" else 100 + i
+    ws = [{"text": w, "start": round(float(st), 3), "end": round(float(starts[k + 1] if k + 1 < len(sw) else seg_end), 3), "line": li, "voice": who} for k, (w, st) in enumerate(zip(sw, starts))]
     words_out += ws
-    lines_out.append({"text": SCRIPT[i], "start": ws[0]["start"], "end": ws[-1]["end"], "voice": SPEAKER[i]})
-    print(f"{i:2d} {SPEAKER[i]:5s} {take:6s} {a:6.2f}-{b:6.2f} -> {at:6.2f}  [{' '.join(w for w, _ in W[take][wi:wj + 1])}]")
-out = np.pad(out, (0, int(3.0 * SR)))
+    entry = {"text": text, "start": ws[0]["start"], "end": ws[-1]["end"], "voice": who}
+    (lines if kind == "l" else narr)[i] = entry
+    print(f"{kind}{i:<2d} {who:8s} {a:6.2f}-{b:6.2f} -> {at:6.2f}-{prev_end:6.2f}  [{' '.join(w for w, _ in asr)}]")
+out = out[: int((prev_end + 3.0) * SR)]
 out *= 10 ** (-1 / 20) / np.max(np.abs(out))
 sf.write(HERE / "voice.wav", out, SR, subtype="PCM_24")
-
-(HERE / "timings.json").write_text(json.dumps({"duration": round(len(out) / SR, 3), "lines": lines_out, "words": words_out}, indent=1), encoding="utf-8")
+T = {"duration": round(len(out) / SR, 3), "lines": [lines[i] for i in range(len(SCRIPT))], "narration": [narr[i] for i in range(len(NARRATION))], "words": sorted(words_out, key=lambda w: w["start"])}
+(HERE / "timings.json").write_text(json.dumps(T, indent=1), encoding="utf-8")
 print(f"voice.wav {len(out) / SR:.2f}s  tobias {20 * np.log10(gain['tobias']):+.1f} dB")

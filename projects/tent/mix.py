@@ -30,20 +30,30 @@ L = lambda i: LINES[i]["start"]  # noqa: E731
 LE = lambda i: LINES[i]["end"]  # noqa: E731
 
 # --- timing, matching src/videos/tent/cues.ts ---------------------------------------------------
-NIGHT = LE(3) + 3.4
+NARR = T["narration"]
+N_ = lambda k: NARR[k]["start"]  # noqa: E731
+NE_ = lambda k: NARR[k]["end"]  # noqa: E731
+
+
+def nword(k, p):
+    return [w for w in WORDS if w["line"] == 100 + k and w["text"].lower().strip('"“”.,!?…—:').startswith(p)][0]
+
+
 WATCH = LE(3) + 0.6
-TAPS = [LE(3) + 6.2, LE(3) + 6.75, LE(3) + 7.3]
-REC = L(6) - 0.4
+NIGHT = LE(3) + 2.6
+TAPS = [NE_(2) + 0.45, NE_(2) + 1.0, NE_(2) + 1.55]
+REC = N_(3) + 1.2
 SHADOW = L(9) + 0.1
-PRESS = LE(10) + 1.3
-TURN = LE(13) + 0.9
-FLASH = LE(14) + 1.2
-REVEAL = L(15) - 1.6
-OUT = LE(15) + 0.35
-MORNING = LE(15) + 2.9
+PRESS = nword(4, "grips")["start"]
+TURN = N_(5) + 0.15
+FLASH = N_(6) + 0.15
+REVEAL = NE_(6) + 0.2
+OUT = nword(7, "dies")["end"] + 0.08
+SCREAM = nword(7, "scream")["end"] + 0.12
+MORNING = N_(8) - 0.4
 SILENCE = LE(16) + 0.15
 CUT = LE(17) + 0.12
-END = LE(17) + 3.6
+END = NE_(9) + 2.6
 
 with tempfile.TemporaryDirectory() as d:
     subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(HERE / "voice.wav"), "-ac", "1", "-ar", str(SR), f"{d}/v.wav"], check=True)
@@ -60,7 +70,8 @@ def env(points, n=N):
 
 
 def line_range(i, pre=0.1, post=0.35):
-    return [int((L(i) - pre) * SR), int((LE(i) + post) * SR)]
+    ln = LINES[i] if i < 100 else NARR[i - 100]
+    return [int((ln["start"] - pre) * SR), int((ln["end"] + post) * SR)]
 
 
 def rms(x):
@@ -91,10 +102,10 @@ def reverb(x, secs=1.2, bright=3000, seed=3):
 def through_wall(far):
     """The voice outside: the fabric takes the top off; from further off, more of the forest's air."""
     def fn(seg):
-        s = lowpass(highpass(seg, 120), 3800 if far else 5200, order=2)
-        wet = reverb(s, 1.1 if far else 0.5, 3000)
-        s = s * (0.85 if far else 0.95) + wet * (0.3 if far else 0.12)
-        return s * rms(seg) / rms(s) * db(-1.5 if far else 0)
+        s = lowpass(highpass(seg, 120), 4600 if far else 5600, order=2)
+        wet = reverb(s, 0.8 if far else 0.45, 3200)
+        s = s * 0.95 + wet * (0.16 if far else 0.08)
+        return s * rms(seg) / rms(s) * db(0.5)
     return fn
 
 
@@ -107,22 +118,22 @@ def phone(seg):
 
 # even the lines out: the takes swing ~10 dB from line to line, which buried the whispers under the beds.
 # Each line is brought to one level (whispers 2.5 dB under); timing and delivery are untouched.
-WHISPER = {4, 9, 11, 17}
-for i in range(len(LINES)):
+WHISPER = {4, 17}  # Jack's whispers (the voice outside must be heard)
+for i in list(range(len(LINES))) + [100 + k for k in range(len(NARR))]:
     a, b = line_range(i, 0.08, 0.3)
     seg = voice[a:b]
     loud = seg[np.abs(seg) > db(-38)]
     if len(loud) < 100:
         continue
-    g = np.clip(db(-20 - (2.5 if i in WHISPER else 0)) / rms(loud), db(-8), db(9))
+    g = np.clip(db(-20 - (2.5 if i in WHISPER else 0) + (1.0 if i >= 100 else 0)) / rms(loud), db(-8), db(9))  # the narrator a touch forward
     f = int(0.02 * SR)
     r = np.ones(b - a)
     r[:f] = np.linspace(0, 1, f)
     r[-f:] = np.linspace(1, 0, f)
     voice[a:b] = seg * (1 + (g - 1) * r)
 
-voice = treat(voice, [line_range(7), line_range(9)], through_wall(True))
-voice = treat(voice, [line_range(11), line_range(13), line_range(14)], through_wall(False))
+voice = treat(voice, [line_range(7)], through_wall(True))
+voice = treat(voice, [line_range(9), line_range(11), line_range(13), line_range(14)], through_wall(False))
 voice = treat(voice, [line_range(16, 0.1, 0.25)], phone)
 
 venv = np.convolve(np.abs(voice), np.ones(SR // 20) / (SR // 20), "same")
@@ -294,7 +305,7 @@ fx = np.zeros(N)
 for k in TAPS:
     place(fx, tap(), k, -10)  # three slow taps on the wall above his head
 place(fx, click(), REC, -26)  # he starts recording
-place(fx, fabric_strain(2.8), SHADOW, -30)  # something brushing along the outside of the tent
+place(fx, fabric_strain(2.8), SHADOW + 1.9, -36)  # something brushing along the outside of the tent (after his line)
 place(fx, fabric_strain(3.2), PRESS - 0.1, -24)  # the hand pushing into the wall
 place(fx, fabric_strain(2.5), L(13) - 0.4, -28)
 place(fx, sfx.hit(2.4, 60, 32), L(14) - 0.1, -16)  # "then who's sleeping next to you?"
@@ -304,7 +315,7 @@ hit *= env([(0, 1), (L(15) - REVEAL - 0.5, 1), (L(15) - REVEAL - 0.05, db(-16)),
 place(fx, hit, REVEAL, -4)  # the eyes: the loudest sound of the film
 place(fx, sfx.riser(1.0), REVEAL - 1.0, -20)
 place(fx, sfx.flicker_buzz(0.75), OUT - 0.75, -24)  # the flashlight stutters...
-place(fx, scream_and_tear(1.2), OUT, -9)  # ...dies: the scream in the dark
+place(fx, scream_and_tear(1.2), SCREAM, -9)  # "A scream."
 place(fx, sfx.hit(2.2, 50, 30), OUT + 0.02, -12)
 
 # complete silence from SILENCE until the last whisper, and nothing after the cut
@@ -315,6 +326,8 @@ c0 = int(CUT * SR)
 cutenv = np.ones(N)
 cutenv[c0:] = 0
 cutenv[c0 - int(0.02 * SR):c0] = np.linspace(1, 0, int(0.02 * SR))
+n9 = int((N_(9) - 0.1) * SR)
+cutenv[n9:] = 1  # only the narrator's "Never camp alone." over the end card
 voice *= cutenv
 # the dialogue track too: no room tone or breath between the recording and the whisper
 gate = env([(0, 1), (SILENCE - 0.03, 1), (SILENCE, 0), (L(17) - 0.15, 0), (L(17) - 0.12, 1), (dur, 1)])
