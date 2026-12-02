@@ -1,0 +1,655 @@
+{
+ "duration": 89.887,
+ "lines": [
+  {
+   "text": "Camping in the middle of nowhere. What could possibly go wrong?",
+   "start": 5.28,
+   "end": 8.89
+  },
+  {
+   "text": "Just promise me one thing. If you hear someone outside tonight, don't open the tent.",
+   "start": 9.84,
+   "end": 15.1
+  },
+  {
+   "text": "Why?",
+   "start": 16.24,
+   "end": 16.61
+  },
+  {
+   "text": "Because we're the only people out here.",
+   "start": 17.643,
+   "end": 19.77
+  },
+  {
+   "text": "Mike... wake up.",
+   "start": 29.323,
+   "end": 30.563
+  },
+  {
+   "text": "What?",
+   "start": 31.723,
+   "end": 32.12
+  },
+  {
+   "text": "Someone's outside.",
+   "start": 33.043,
+   "end": 34.22
+  },
+  {
+   "text": "Guys... let me in.",
+   "start": 35.373,
+   "end": 36.9
+  },
+  {
+   "text": "That's impossible. Nobody knows we're here.",
+   "start": 37.773,
+   "end": 40.24
+  },
+  {
+   "text": "Jack... I know you're awake.",
+   "start": 41.293,
+   "end": 43.11
+  },
+  {
+   "text": "How does it know my name?",
+   "start": 43.933,
+   "end": 45.38
+  },
+  {
+   "text": "Jack... don't move.",
+   "start": 50.853,
+   "end": 52.12
+  },
+  {
+   "text": "...Mike?",
+   "start": 53.192,
+   "end": 53.71
+  },
+  {
+   "text": "It's me. I'm outside.",
+   "start": 54.473,
+   "end": 56.23
+  },
+  {
+   "text": "Then who's sleeping next to you?",
+   "start": 61.792,
+   "end": 63.34
+  },
+  {
+   "text": "You weren't supposed to hear that.",
+   "start": 68.798,
+   "end": 71.69
+  },
+  {
+   "text": "Please... there's something in here with me.",
+   "start": 78.478,
+   "end": 80.958
+  },
+  {
+   "text": "There's two of us now.",
+   "start": 85.432,
+   "end": 86.52
+  }
+ ],
+ "words": [
+  {
+   "text": "Camping",
+   "line": 0,
+   "start": 5.28,
+   "end": 5.84
+  },
+  {
+   "text": "in",
+   "line": 0,
+   "start": 5.84,
+   "end": 5.96
+  },
+  {
+   "text": "the",
+   "line": 0,
+   "start": 5.92,
+   "end": 6.04
+  },
+  {
+   "text": "middle",
+   "line": 0,
+   "start": 6.04,
+   "end": 6.36
+  },
+  {
+   "text": "of",
+   "line": 0,
+   "start": 6.36,
+   "end": 6.56
+  },
+  {
+   "text": "nowhere.",
+   "line": 0,
+   "start": 6.56,
+   "end": 7.11
+  },
+  {
+   "text": "What",
+   "line": 0,
+   "start": 7.28,
+   "end": 7.52
+  },
+  {
+   "text": "could",
+   "line": 0,
+   "start": 7.52,
+   "end": 7.72
+  },
+  {
+   "text": "possibly",
+   "line": 0,
+   "start": 7.72,
+   "end": 8.36
+  },
+  {
+   "text": "go",
+   "line": 0,
+   "start": 8.36,
+   "end": 8.6
+  },
+  {
+   "text": "wrong?",
+   "line": 0,
+   "start": 8.6,
+   "end": 8.89
+  },
+  {
+   "text": "Just",
+   "line": 1,
+   "start": 9.84,
+   "end": 10.16
+  },
+  {
+   "text": "promise",
+   "line": 1,
+   "start": 10.16,
+   "end": 10.64
+  },
+  {
+   "text": "me",
+   "line": 1,
+   "start": 10.64,
+   "end": 10.88
+  },
+  {
+   "text": "one",
+   "line": 1,
+   "start": 10.88,
+   "end": 11.16
+  },
+  {
+   "text": "thing.",
+   "line": 1,
+   "start": 11.16,
+   "end": 11.42
+  },
+  {
+   "text": "If",
+   "line": 1,
+   "start": 11.6,
+   "end": 11.76
+  },
+  {
+   "text": "you",
+   "line": 1,
+   "start": 11.76,
+   "end": 12.0
+  },
+  {
+   "text": "hear",
+   "line": 1,
+   "start": 12.0,
+   "end": 12.28
+  },
+  {
+   "text": "someone",
+   "line": 1,
+   "start": 12.28,
+   "end": 12.68
+  },
+  {
+   "text": "outside",
+   "line": 1,
+   "start": 12.68,
+   "end": 13.12
+  },
+  {
+   "text": "tonight,",
+   "line": 1,
+   "start": 13.12,
+   "end": 13.49
+  },
+  {
+   "text": "don't",
+   "line": 1,
+   "start": 13.76,
+   "end": 14.28
+  },
+  {
+   "text": "open",
+   "line": 1,
+   "start": 14.28,
+   "end": 14.6
+  },
+  {
+   "text": "the",
+   "line": 1,
+   "start": 14.6,
+   "end": 14.84
+  },
+  {
+   "text": "tent.",
+   "line": 1,
+   "start": 14.84,
+   "end": 15.1
+  },
+  {
+   "text": "Why?",
+   "line": 2,
+   "start": 16.24,
+   "end": 16.61
+  },
+  {
+   "text": "Because",
+   "line": 3,
+   "start": 17.643,
+   "end": 18.043
+  },
+  {
+   "text": "we're",
+   "line": 3,
+   "start": 18.043,
+   "end": 18.363
+  },
+  {
+   "text": "the",
+   "line": 3,
+   "start": 18.363,
+   "end": 18.563
+  },
+  {
+   "text": "only",
+   "line": 3,
+   "start": 18.563,
+   "end": 18.923
+  },
+  {
+   "text": "people",
+   "line": 3,
+   "start": 18.923,
+   "end": 19.323
+  },
+  {
+   "text": "out",
+   "line": 3,
+   "start": 19.323,
+   "end": 19.643
+  },
+  {
+   "text": "here.",
+   "line": 3,
+   "start": 19.643,
+   "end": 19.77
+  },
+  {
+   "text": "Mike...",
+   "line": 4,
+   "start": 29.323,
+   "end": 29.75
+  },
+  {
+   "text": "wake",
+   "line": 4,
+   "start": 30.043,
+   "end": 30.443
+  },
+  {
+   "text": "up.",
+   "line": 4,
+   "start": 30.443,
+   "end": 30.563
+  },
+  {
+   "text": "What?",
+   "line": 5,
+   "start": 31.723,
+   "end": 32.12
+  },
+  {
+   "text": "Someone's",
+   "line": 6,
+   "start": 33.043,
+   "end": 33.723
+  },
+  {
+   "text": "outside.",
+   "line": 6,
+   "start": 33.723,
+   "end": 34.22
+  },
+  {
+   "text": "Guys...",
+   "line": 7,
+   "start": 35.373,
+   "end": 35.94
+  },
+  {
+   "text": "let",
+   "line": 7,
+   "start": 36.173,
+   "end": 36.453
+  },
+  {
+   "text": "me",
+   "line": 7,
+   "start": 36.453,
+   "end": 36.693
+  },
+  {
+   "text": "in.",
+   "line": 7,
+   "start": 36.693,
+   "end": 36.9
+  },
+  {
+   "text": "That's",
+   "line": 8,
+   "start": 37.773,
+   "end": 38.173
+  },
+  {
+   "text": "impossible.",
+   "line": 8,
+   "start": 38.173,
+   "end": 38.9
+  },
+  {
+   "text": "Nobody",
+   "line": 8,
+   "start": 38.933,
+   "end": 39.453
+  },
+  {
+   "text": "knows",
+   "line": 8,
+   "start": 39.453,
+   "end": 39.733
+  },
+  {
+   "text": "we're",
+   "line": 8,
+   "start": 39.733,
+   "end": 40.053
+  },
+  {
+   "text": "here.",
+   "line": 8,
+   "start": 40.053,
+   "end": 40.24
+  },
+  {
+   "text": "Jack...",
+   "line": 9,
+   "start": 41.293,
+   "end": 41.73
+  },
+  {
+   "text": "I",
+   "line": 9,
+   "start": 41.853,
+   "end": 42.093
+  },
+  {
+   "text": "know",
+   "line": 9,
+   "start": 42.093,
+   "end": 42.373
+  },
+  {
+   "text": "you're",
+   "line": 9,
+   "start": 42.373,
+   "end": 42.693
+  },
+  {
+   "text": "awake.",
+   "line": 9,
+   "start": 42.693,
+   "end": 43.11
+  },
+  {
+   "text": "How",
+   "line": 10,
+   "start": 43.933,
+   "end": 44.213
+  },
+  {
+   "text": "does",
+   "line": 10,
+   "start": 44.213,
+   "end": 44.493
+  },
+  {
+   "text": "it",
+   "line": 10,
+   "start": 44.493,
+   "end": 44.693
+  },
+  {
+   "text": "know",
+   "line": 10,
+   "start": 44.693,
+   "end": 44.893
+  },
+  {
+   "text": "my",
+   "line": 10,
+   "start": 44.893,
+   "end": 45.173
+  },
+  {
+   "text": "name?",
+   "line": 10,
+   "start": 45.173,
+   "end": 45.38
+  },
+  {
+   "text": "Jack...",
+   "line": 11,
+   "start": 50.853,
+   "end": 51.2
+  },
+  {
+   "text": "don't",
+   "line": 11,
+   "start": 51.513,
+   "end": 51.912
+  },
+  {
+   "text": "move.",
+   "line": 11,
+   "start": 51.912,
+   "end": 52.12
+  },
+  {
+   "text": "...Mike?",
+   "line": 12,
+   "start": 53.192,
+   "end": 53.71
+  },
+  {
+   "text": "It's",
+   "line": 13,
+   "start": 54.473,
+   "end": 54.952
+  },
+  {
+   "text": "me.",
+   "line": 13,
+   "start": 54.952,
+   "end": 55.18
+  },
+  {
+   "text": "I'm",
+   "line": 13,
+   "start": 55.272,
+   "end": 55.672
+  },
+  {
+   "text": "outside.",
+   "line": 13,
+   "start": 55.672,
+   "end": 56.23
+  },
+  {
+   "text": "Then",
+   "line": 14,
+   "start": 61.792,
+   "end": 62.072
+  },
+  {
+   "text": "who's",
+   "line": 14,
+   "start": 62.072,
+   "end": 62.393
+  },
+  {
+   "text": "sleeping",
+   "line": 14,
+   "start": 62.393,
+   "end": 62.792
+  },
+  {
+   "text": "next",
+   "line": 14,
+   "start": 62.792,
+   "end": 62.992
+  },
+  {
+   "text": "to",
+   "line": 14,
+   "start": 62.992,
+   "end": 63.192
+  },
+  {
+   "text": "you?",
+   "line": 14,
+   "start": 63.192,
+   "end": 63.34
+  },
+  {
+   "text": "You",
+   "line": 15,
+   "start": 68.798,
+   "end": 68.958
+  },
+  {
+   "text": "weren't",
+   "line": 15,
+   "start": 68.958,
+   "end": 69.198
+  },
+  {
+   "text": "supposed",
+   "line": 15,
+   "start": 69.198,
+   "end": 69.598
+  },
+  {
+   "text": "to",
+   "line": 15,
+   "start": 69.598,
+   "end": 69.758
+  },
+  {
+   "text": "hear",
+   "line": 15,
+   "start": 69.758,
+   "end": 70.038
+  },
+  {
+   "text": "that.",
+   "line": 15,
+   "start": 70.038,
+   "end": 71.69
+  },
+  {
+   "text": "Please...",
+   "line": 16,
+   "start": 78.478,
+   "end": 79.23
+  },
+  {
+   "text": "there's",
+   "line": 16,
+   "start": 79.358,
+   "end": 79.798
+  },
+  {
+   "text": "something",
+   "line": 16,
+   "start": 79.798,
+   "end": 80.118
+  },
+  {
+   "text": "in",
+   "line": 16,
+   "start": 80.118,
+   "end": 80.318
+  },
+  {
+   "text": "here",
+   "line": 16,
+   "start": 80.318,
+   "end": 80.598
+  },
+  {
+   "text": "with",
+   "line": 16,
+   "start": 80.598,
+   "end": 80.838
+  },
+  {
+   "text": "me.",
+   "line": 16,
+   "start": 80.838,
+   "end": 80.958
+  },
+  {
+   "text": "There's",
+   "line": 17,
+   "start": 85.432,
+   "end": 85.712
+  },
+  {
+   "text": "two",
+   "line": 17,
+   "start": 85.712,
+   "end": 85.912
+  },
+  {
+   "text": "of",
+   "line": 17,
+   "start": 85.912,
+   "end": 86.112
+  },
+  {
+   "text": "us",
+   "line": 17,
+   "start": 86.112,
+   "end": 86.392
+  },
+  {
+   "text": "now.",
+   "line": 17,
+   "start": 86.392,
+   "end": 86.52
+  }
+ ]
+}

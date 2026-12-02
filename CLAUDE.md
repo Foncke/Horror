@@ -217,27 +217,22 @@ puddles, air pump, pay phone, pump-island bins, street lamps), name tags NATE / 
 the canopy lights as two "eyes"), mud as a brown wash on her shins (blobs read as black shoes). The phone is lowered once
 he turns round, so his arm never sweeps across the shot.
 
-## "Never Camp Alone" (twelfth video, the tent)
-`projects/tent/` (script.txt, guide.md = fixed script + owner's notes, join_voices.py, mix.py), `src/videos/tent/`
-(cues.ts, Camp.tsx, NeverCampAlone.tsx), composition `NeverCampAlone`. `npm run tent:render` → `out/NeverCampAlone.mp4`
-(98.5 s, 5,908 frames, 24.0 Mbps, 298 MB); uploaded as `renders/NeverCampAlone.mp4`.
-Voices: Luca is Jack **and the narrator** (owner's choice: the scene lines the takes read, from "Two friends set up a tent…" to "Never camp alone." over the end card; `NARRATION`/`SEQ` in join_voices.py, timings `narration`, words line 100+k); Tobias is Mike and also the voice outside (the real Mike). The picture follows the narration (taps after "Three slow taps…", the hand on "grips", the reveal after "…completely black", the light dies on "dies", the scream after "A scream"). **Both takes read the whole guide aloud**
-(speaker names, every stage direction, "cut to black", "never camp alone"): join_voices.py finds each line by speech
-recognition (best-matching run of recognised words), cuts it in the silence around those words, drops short quiet
-fragments cut off by a pause (tails of spoken labels), and lays the items one after another with story-sized pauses (`SEQ`), never the takes' own gaps (dead air where they read directions); caption times come
-from the recognised words. Owner caught "cut to black"/"the flashlight dies" in the first version: always transcribe the
-final soundtrack (tools/align.py `recognize`) and check that only script words remain. mix.py: the outside lines are muffled through the tent wall (7, 9 far off;
-11, 13, 14 right against it), line 16 is the phone playback; peaceful birds/crickets/fire at dusk, a creeping drone from
-the "watch" shot, crickets stop before the taps; the eye reveal is the loudest sound (checked); digital silence ≥2 s before
-the last whisper (the script asserts it); nothing after the cut. Toy look: outfits `jack` (olive field jacket) and `mike`
-(grey hoodie, beanie). The dome (`Dome`) deforms per frame (taps, then a long-fingered hand that creeps toward his head);
-shadows from outside are drawn by a shader layer just inside the fabric (`shadowMat`), and the fabric glows with
-moonlight (emissive) so they read. Inside, sleepers are `headOnly` at scale 0.8 in bags (the toy heads are huge: keep
-interior cameras ~1.1 m away, vertical frames are only ~0.6 m wide there). Mike stays asleep (eyes shut) from "I know
-you're awake" until the flashlight reveal (`voidGrin`). Morning: open tent, tape, cruiser, the officer with the paused
-recording; Jack (`void`) stands behind the tent at the tree line, then a close-up on the whisper; "NEVER CAMP ALONE."
-Interior exposure 1.75 (mean luma ~16); darker looked black on a phone.
-Audio fix (owner: "the audio is not good"): every line is levelled to one loudness (whispers 2.5 dB under; the takes
-swung ~10 dB), the outside voice is lighter (clear, little reverb), no sine-wave birds/owl (they sounded like beeps),
-crickets are narrow noise bands, the cry in the dark is muffled, and the master uses a clean look-ahead limiter (tanh
-was crunching the reveal hit). The reveal hit dies down before "You weren't supposed to hear that" so the line is heard. The new mix was put into the render with the video stream copied (no re-encode).
+## "Never Camp Alone" (twelfth video, the tent) — version 2
+`projects/tent/` (script.txt = the 9 quoted lines, guide_v2.md = the owner's first-person script + casting, join_voices.py,
+mix.py; `v1/` = the first version's takes/script), `src/videos/tent/` (cues.ts, Camp.tsx, NeverCampAlone.tsx), composition
+`NeverCampAlone`. `npm run tent:render` → `out/NeverCampAlone.mp4` (101.2 s, 6,069 frames, 24.0 Mbps, 307 MB); uploaded as
+`renders/NeverCampAlone.mp4`.
+Voices (owner, 2026-12-03): the story is told by Jack in the first person, so **Luca narrates and is Jack**; Tobias is Mike,
+the voice outside, and the last whisper ("There's two of us now", the owner's choice). No Norbert (the owner dropped him).
+**Both takes read the whole page aloud**: join_voices.py finds every narration line and quote by speech recognition, cuts
+in the silence round its words, drops quiet fragments cut off by a pause, and lays the items in `SEQ` with story-sized
+pauses (never the takes' own gaps). Left out: the spoken "Knock. Knock. Knock." (three real knocks instead) and "Then he
+whispered" after "Mike grabbed my arm." (owner's choice: "Jack… I'm outside" comes from the real Mike outside, his hand on
+the wall, while the thing beside Jack grips his arm). Timings: `lines` (quotes), `narration`, words line 100+k for narration.
+The picture follows the narration (cues.ts `NW`): knocks after "three knocks", the turn on "slowly turned", the grab on
+"grabbed", the smile on "smiling", the black eyes + loudest hit after "black", the light dies on "out", morning, the cracked
+phone in the leaves on "found my phone", the recording, then Mike (voidGrin) and Jack (void) at the tree line, 2.6 s of
+digital silence (asserted in mix.py), the whisper, cut, "NEVER CAMP ALONE." Toy look: outfits `jack`/`mike`; the dome dents
+per frame and outside shadows are a shader layer inside the fabric; sleepers are `headOnly` at scale 0.8 (keep interior
+cameras ~1.1 m from heads). Mix: every line levelled (whispers 2.5 dB under), clear outside voice, noise-made crickets/fire,
+clean look-ahead limiter. Always transcribe the final soundtrack and check only the script's words are in it.

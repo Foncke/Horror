@@ -8,7 +8,7 @@ in between is touched, nothing outside it is kept. Lines are paced by the story 
 air where they read directions), and Tobias is level-matched to Luca. The
 captions come from each line's recognised words (spread over the script's words), tagged with the speaker.
 
-Luca also narrates (the scene lines the takes read; owner's choice, 2026-12-03), ending on "Never camp alone."
+Version 2: Luca narrates (Jack tells the story); see guide_v2.md. The first version is in v1/.
 
 Usage: python projects/tent/join_voices.py  ->  voice.wav + timings.json
 """
@@ -30,8 +30,7 @@ from align import load_audio, recognize  # noqa: E402
 from ffmpeg_path import ffmpeg  # noqa: E402
 
 SR = 44100
-SPEAKER = {0: "jack", 1: "mike", 2: "jack", 3: "mike", 4: "jack", 5: "mike", 6: "jack", 7: "voice", 8: "mike", 9: "voice",
-           10: "jack", 11: "voice", 12: "jack", 13: "voice", 14: "voice", 15: "mike", 16: "jack", 17: "jack"}
+SPEAKER = {0: "mike", 1: "jack", 2: "voice", 3: "voice", 4: "jack", 5: "voice", 6: "mike", 7: "jack", 8: "mike"}
 TAKE = {"jack": "luca", "mike": "tobias", "voice": "tobias"}
 SCRIPT = [s.strip() for s in (HERE / "script.txt").read_text(encoding="utf-8").split("\n\n") if s.strip()]
 letters = lambda s: re.sub(r"[^a-z]", "", s.lower())  # noqa: E731
@@ -125,42 +124,50 @@ def trim_fragments(seg, a):
     return seg[s0:s1], a + s0 / SR
 
 
-# The narrator (Luca, the owner's choice) reads the scene lines; the pure directions ("two seconds of silence", "cut to
-# black", the speaker names, "Jack, behind the officer") are left out. Narration lines are words line 100+k in timings.
+# Version 2 (the owner's first-person script, 2026-12-03): Jack tells the story, so Luca narrates; Tobias is Mike, the
+# voice outside and the last whisper. Left out: the spoken "Knock. Knock. Knock." (real knocks instead) and "Then he
+# whispered" after "Mike grabbed my arm." (the owner's choice: the voice comes from outside). Narration = words line 100+k.
 NARRATION = [
-    "Two friends set up a tent in a dark forest by a small campfire.",
-    "Both asleep.",
-    "Three slow taps, and each one dents the tent wall inward.",
-    "Jack wakes and starts recording on his phone.",
-    "Something grips the tent wall beside Jack's head.",
-    "Jack slowly turns. Mike is still lying beside him, eyes closed.",
-    "The flashlight finds Mike smiling, eyes completely black.",
-    "The flashlight dies. A scream.",
-    "Police tape round the abandoned tent. An officer plays the phone's last recording.",
-    "Never camp alone.",
+    "We went camping in the middle of the forest, just me and my best friend Mike.",  # 0
+    "Before going to sleep, Mike told me something strange. He said:",  # 1
+    "I laughed and went to sleep.",  # 2
+    "But at exactly three in the morning, I heard three knocks.",  # 3
+    "I whispered:",  # 4
+    "Then a strange voice whispered:",  # 5
+    "I froze. Nobody knew we were camping here. Then the voice said:",  # 6
+    "My blood ran cold. I slowly turned toward Mike and whispered:",  # 7
+    "Mike grabbed my arm.",  # 8
+    "I couldn't breathe. I slowly turned my flashlight toward Mike, who was lying right next to me. He was smiling. His eyes were completely black.",  # 9
+    "Then he whispered:",  # 10
+    "The flashlight suddenly went out.",  # 11
+    "The next morning, police found our empty tent, but they also found my phone. On the last recording you could hear me screaming:",  # 12
+    "Then another voice whispered:",  # 13
 ]
 # reading order, and the pause before each item (s): natural by default, room where the story needs it (cues.ts)
 SEQ = [
-    ("n", 0, 0.6),
-    ("l", 0, 0.6), ("l", 1, 0.7), ("l", 2, 0.6), ("l", 3, 0.6),
-    ("n", 1, 3.5),   # the watcher in the trees, then night: 3:00 AM
-    ("n", 2, 0.6),
-    ("n", 3, 2.2),   # the three taps land in this pause
-    ("l", 4, 0.7), ("l", 5, 0.7), ("l", 6, 0.6),
-    ("l", 7, 1.1),   # silence, then the voice outside
-    ("l", 8, 0.8), ("l", 9, 1.1), ("l", 10, 0.9),
-    ("n", 4, 0.9),
-    ("l", 11, 1.9),  # the hand settles against the wall
-    ("l", 12, 1.0), ("l", 13, 1.0),
-    ("n", 5, 1.0),
-    ("l", 14, 0.8),
+    ("n", 0, 0.5),
+    ("n", 1, 0.7),
+    ("l", 0, 0.4),
+    ("n", 2, 0.8),
+    ("n", 3, 3.0),   # the watcher in the trees, then night: 3:00 AM
+    ("n", 4, 2.6),   # the three knocks land in this pause
+    ("l", 1, 0.35),
+    ("n", 5, 1.4),   # Mike wakes
+    ("l", 2, 0.45),
     ("n", 6, 0.8),
-    ("l", 15, 1.9),  # the eyes: the loudest hit rings out first
-    ("n", 7, 0.6),
-    ("n", 8, 1.7),   # the scream in the dark
-    ("l", 16, 0.8),
-    ("l", 17, 2.7),  # 2+ s of complete silence before the last whisper (owner's note)
-    ("n", 9, 1.3),   # after the cut: NEVER CAMP ALONE.
+    ("l", 3, 0.45),
+    ("n", 7, 1.0),   # the shape passes along the wall
+    ("l", 4, 0.35),
+    ("n", 8, 1.2),
+    ("l", 5, 1.1),   # Mike's hand on his arm; the hand presses into the wall outside
+    ("n", 9, 1.4),
+    ("n", 10, 1.7),  # the eyes: the loudest hit rings out first
+    ("l", 6, 0.4),
+    ("n", 11, 0.7),
+    ("n", 12, 2.6),  # black, the scream in the dark; THE NEXT MORNING
+    ("l", 7, 0.5),
+    ("n", 13, 1.0),
+    ("l", 8, 2.6),   # 2+ s of complete silence before the last whisper (owner's note)
 ]
 TEXT = lambda kind, k: NARRATION[k] if kind == "n" else SCRIPT[k]  # noqa: E731
 WHO = lambda kind, k: "narrator" if kind == "n" else SPEAKER[k]  # noqa: E731

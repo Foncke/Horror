@@ -19,61 +19,61 @@ const NW = (k: number, prefix: string) => {
   return w;
 };
 
-/** Story beats, from the dialogue and the narration (the picture follows what the narrator says). */
+/** Story beats (version 2: Jack tells the story), from the narration and the dialogue. */
 export const cue = {
-  night: LE(3) + 2.6, // 3:00 AM ("Both asleep.")
-  taps: [NE(2) + 0.45, NE(2) + 1.0, NE(2) + 1.55], // "Three slow taps..." then the taps themselves
-  rec: N(3) + 1.2, // "Jack wakes and starts recording on his phone."
-  shadow: L(9) + 0.1, // a shape passes across the fabric
-  press: NW(4, 'grips').start, // "Something grips the tent wall beside Jack's head."
-  turn: N(5) + 0.15, // "Jack slowly turns."
-  mike: NW(5, 'mike').start - 0.2, // "Mike is still lying beside him, eyes closed."
-  flash: N(6) + 0.15, // "The flashlight finds Mike..."
-  reveal: NE(6) + 0.2, // "...eyes completely black." -- the eyes: the loudest hit
-  out: NW(7, 'dies').end + 0.08, // "The flashlight dies."
-  scream: NW(7, 'scream').end + 0.12, // "A scream."
-  morning: N(8) - 0.4, // THE NEXT MORNING ("Police tape round the abandoned tent...")
-  silence: LE(16) + 0.15, // 2+ s of complete silence before the last whisper
-  cut: LE(17) + 0.12, // hard cut to black
-  text: LE(17) + 0.5, // NEVER CAMP ALONE (the narrator says it)
-  end: NE(9) + 2.6,
+  watch: NE(2) + 0.5, // something watches them from the trees
+  night: NE(2) + 2.4, // 3:00 AM ("But at exactly three in the morning...")
+  knocks: [NE(3) + 0.5, NE(3) + 1.1, NE(3) + 1.7], // "...I heard three knocks." then the knocks themselves, denting the wall
+  rec: LE(1) + 0.3, // after waking Mike, Jack starts recording on his phone (the police find it)
+  shadow: L(3) + 0.1, // a shape passes across the fabric ("Jack... I know you are awake.")
+  turn: NW(7, 'slowly').start, // "I slowly turned toward Mike"
+  grab: NW(8, 'grabbed').start, // "Mike grabbed my arm."
+  press: L(5) - 0.6, // the real Mike outside, his hand against the wall: "Jack... I'm outside."
+  flash: NW(9, 'turned').start, // "I slowly turned my flashlight toward Mike"
+  smile: NW(9, 'smiling').start, // "He was smiling."
+  reveal: NE(9) + 0.15, // "...His eyes were completely black." -- the loudest hit
+  out: NW(11, 'out').end + 0.05, // "The flashlight suddenly went out."
+  scream: NW(11, 'out').end + 0.3, // in the dark
+  morning: N(12) - 0.4, // THE NEXT MORNING
+  silence: NE(13) + 0.1, // "Then another voice whispered:" ... 2+ s of complete silence
+  cut: LE(8) + 0.12, // hard cut to black
+  text: LE(8) + 0.5, // NEVER CAMP ALONE
+  end: LE(8) + 3.6,
 };
 
 export type ShotId =
-  | 'woods' | 'setup' | 'promise' | 'why' | 'only' | 'watch' | 'night' | 'taps' | 'wake' | 'what' | 'rec' | 'letme' | 'impossible'
-  | 'awake' | 'name' | 'press' | 'dontmove' | 'mike' | 'itsme' | 'turn' | 'whos' | 'flash' | 'notsupposed' | 'dark'
-  | 'morning' | 'recording' | 'silence' | 'whisper' | 'black';
+  | 'woods' | 'setup' | 'fireside' | 'promise' | 'breathe' | 'laugh' | 'watch' | 'night' | 'taps' | 'wake' | 'what' | 'letme' | 'name' | 'awake'
+  | 'turn' | 'whos' | 'grab' | 'itsme' | 'flash' | 'notsupposed' | 'dark' | 'morning' | 'phone' | 'recording'
+  | 'silence' | 'whisper' | 'black';
 export type Shot = {id: ShotId; start: number; end: number};
 
 const order: [ShotId, number][] = [
-  ['woods', 0], // under the narrator's first line
-  ['setup', L(0) - 0.3],
-  ['promise', L(1) - 0.25],
-  ['why', L(2) - 0.25],
-  ['only', L(3) - 0.25],
-  ['watch', LE(3) + 0.6],
+  ['woods', 0], // "We went camping in the middle of the forest,"
+  ['setup', NW(0, 'just').start - 0.2], // "just me and my best friend Mike."
+  ['fireside', N(1) - 0.3], // across the flames: "Before going to sleep, Mike told me something strange."
+  ['promise', L(0) - 0.3], // Mike: "If you hear someone outside the tent tonight..."
+  ['laugh', N(2) - 0.25], // "I laughed and went to sleep."
+  ['watch', cue.watch],
   ['night', cue.night],
-  ['taps', N(2) - 0.4],
-  ['wake', L(4) - 0.25],
-  ['what', L(5) - 0.3],
-  ['rec', cue.rec],
-  ['letme', L(7) - 0.25],
-  ['impossible', L(8) - 0.25],
-  ['awake', L(9) - 0.25],
-  ['name', L(10) - 0.25],
-  ['press', cue.press - 0.6],
-  ['dontmove', L(11) - 0.3],
-  ['mike', L(12) - 0.3],
-  ['itsme', L(13) - 0.3],
-  ['turn', cue.turn - 0.3],
-  ['whos', cue.mike],
-  ['flash', cue.flash - 0.2],
-  ['notsupposed', L(15) - 0.25],
+  ['taps', NW(3, 'heard').start - 0.5], // inside: the knocks dent the wall above Jack
+  ['wake', N(4) - 0.25], // "I whispered: Mike, wake up. Someone's outside."
+  ['what', LE(1) + 0.25], // Mike opens his eyes
+  ['letme', N(5) - 0.2], // outside: "Then a strange voice whispered: Guys... let me in."
+  ['name', N(6) - 0.2], // "I froze. Nobody knew we were camping here."
+  ['awake', NW(6, 'then').start - 0.2], // through his phone: "Then the voice said: Jack... I know you are awake."
+  ['turn', N(7) - 0.2], // "My blood ran cold. I slowly turned toward Mike and whispered:"
+  ['whos', L(4) - 0.2], // Mike, eyes open, says nothing: "How does it know my name?"
+  ['grab', N(8) - 0.2], // "Mike grabbed my arm."
+  ['itsme', cue.press - 0.3], // the hand against the wall: "Jack... I'm outside."
+  ['breathe', N(9) - 0.2], // "I couldn't breathe."
+  ['flash', cue.flash - 0.3], // "I slowly turned my flashlight toward Mike..."
+  ['notsupposed', N(10) - 0.2], // "Then he whispered: You weren't supposed to hear that."
   ['dark', cue.out],
-  ['morning', cue.morning],
-  ['recording', L(16) - 0.4],
-  ['silence', cue.silence],
-  ['whisper', L(17) - 0.35],
+  ['morning', cue.morning], // "The next morning, police found our empty tent,"
+  ['phone', NW(12, 'but').start - 0.1], // "but they also found my phone."
+  ['recording', NW(12, 'on').start - 0.2], // "On the last recording you could hear me screaming: Please..."
+  ['silence', LE(7) + 0.3], // "Then another voice whispered:" -- and silence
+  ['whisper', L(8) - 0.35], // "There's two of us now."
   ['black', cue.cut],
 ];
 export const shots: Shot[] = order.map(([id, start], i) => ({id, start: Math.max(0, start), end: i + 1 < order.length ? order[i + 1][1] : cue.end}));
@@ -81,9 +81,9 @@ export const shotAt = (t: number) => shots.find((s) => t >= s.start && t < s.end
 export const shotStart = (id: ShotId) => shots.find((s) => s.id === id)!.start;
 
 export type Mood = 'dusk' | 'night' | 'morning';
-export const moodOf = (s: ShotId): Mood => (['woods', 'setup', 'promise', 'why', 'only', 'watch'].includes(s) ? 'dusk' : ['morning', 'recording', 'silence', 'whisper'].includes(s) ? 'morning' : 'night');
+export const moodOf = (s: ShotId): Mood => (['woods', 'setup', 'fireside', 'promise', 'laugh', 'watch'].includes(s) ? 'dusk' : ['morning', 'phone', 'recording', 'silence', 'whisper'].includes(s) ? 'morning' : 'night');
 /** Shots seen through Jack's phone camera (REC overlay). */
-export const PHONE_REC: Partial<Record<ShotId, boolean>> = {rec: true, awake: true};
+export const PHONE_REC: Partial<Record<ShotId, boolean>> = {awake: true};
 
 // --- the campsite --------------------------------------------------------------------------------------
 type V3 = [number, number, number];
@@ -107,6 +107,10 @@ export const OFFICER: V3 = [0.9, 0, 2.4];
 export const OFFICER_YAW = 0.35;
 export const JACK_BEHIND: V3 = [1.81, 0, -5.38]; // just behind the tent, at the edge of the trees
 export const JACK_BEHIND_YAW = -0.034; // facing the officer (and us)
+/** In the morning Mike (the thing) stands at JACK_BEHIND and Jack (taken) just behind his shoulder. */
+export const JACK_TAKEN: V3 = [2.36, 0, -5.85];
+/** Where Jack's phone lay in the leaves, by the tent door. */
+export const PHONE_SPOT: V3 = [0.32, 0.012, 2.05];
 /** A point in the officer's own frame (he faces +z at yaw 0), in the world. */
 export const offi = (p: V3): V3 => {
   const c = Math.cos(OFFICER_YAW);
@@ -158,9 +162,11 @@ export const cameraAt = (t: number): Cam => {
       // the two of them by the fire, the tent behind
       return push({pos: [0.6, 1.6, 9.6], target: [0.6, 1.0, 3.3], fov: 50}, {pos: [0.6, 1.55, 9.0], target: [0.6, 1.0, 3.3], fov: 48}, u, t, 0.002);
     case 'promise':
-    case 'only':
       return push({pos: facing(MIKE_DUSK, MIKE_DUSK_YAW, 2.1, 0.25, 1.45), target: head(MIKE_DUSK), fov: 32}, {pos: facing(MIKE_DUSK, MIKE_DUSK_YAW, 1.8, 0.2, 1.44), target: head(MIKE_DUSK), fov: 32}, u, t, 0.0015);
-    case 'why':
+    case 'fireside':
+      // low, beside the fire: Mike across the flames, lit from below, staring into them
+      return push({pos: add(FIRE, [-0.95, 0.72, -0.32]), target: add(MIKE_DUSK, [0, 1.36, 0]), fov: 32}, {pos: add(FIRE, [-0.85, 0.86, -0.28]), target: add(MIKE_DUSK, [0, 1.38, 0]), fov: 30}, u, t, 0.0015);
+    case 'laugh':
       return push({pos: facing(JACK_DUSK, JACK_DUSK_YAW, 2.1, -0.25, 1.45), target: head(JACK_DUSK), fov: 32}, {pos: facing(JACK_DUSK, JACK_DUSK_YAW, 1.8, -0.2, 1.44), target: head(JACK_DUSK), fov: 32}, u, t, 0.0015);
     case 'watch':
       // from deep in the trees, low behind a trunk: the campsite, small and far off
@@ -172,14 +178,11 @@ export const cameraAt = (t: number): Cam => {
       return push({pos: [0.35, 1.15, 0.8], target: [-0.8, 0.55, -0.6], fov: 58}, {pos: [0.3, 1.12, 0.68], target: [-0.8, 0.55, -0.6], fov: 56}, u, t, 0.0015);
     case 'wake':
     case 'name':
-    case 'dontmove':
-    case 'mike':
+    case 'breathe':
       // Jack, close, from the foot of the tent
       return push({pos: add(jh, [0.45, 0.88, 0.75]), target: add(jh, [0.0, 0.0, 0.05]), fov: 50}, {pos: add(jh, [0.4, 0.82, 0.66]), target: add(jh, [0.0, 0.0, 0.05]), fov: 48}, u, t, 0.0012);
     case 'what':
-    case 'impossible':
       return push({pos: add(mh, [-0.45, 0.88, 0.75]), target: add(mh, [0.0, 0.0, 0.05]), fov: 50}, {pos: add(mh, [-0.4, 0.82, 0.66]), target: add(mh, [0.0, 0.0, 0.05]), fov: 48}, u, t, 0.0012);
-    case 'rec':
     case 'awake': {
       // through Jack's phone: the wall of the tent, a shape passing outside
       const h = hand(t, 0.006);
@@ -188,7 +191,6 @@ export const cameraAt = (t: number): Cam => {
     case 'letme':
       // outside in the dark trees: the tent glowing with the phone light inside
       return push({pos: [-4.8, 1.0, 1.2], target: [0, 0.6, -0.1], fov: 40}, {pos: [-4.3, 0.98, 1.1], target: [0, 0.6, -0.1], fov: 38}, u, t, 0.0015);
-    case 'press':
     case 'itsme':
       // over Jack to the wall beside his head: the hand pressing in
       return push({pos: [0.25, 1.05, 0.25], target: lerp3(PRESS_POINT, jh, 0.4), fov: 46}, {pos: [0.18, 1.0, 0.12], target: lerp3(PRESS_POINT, jh, 0.4), fov: 44}, u, t, 0.0012);
@@ -197,21 +199,27 @@ export const cameraAt = (t: number): Cam => {
       return push({pos: add(jh, [0.66, 0.86, 0.62]), target: add(jh, [0.02, 0.0, 0.04]), fov: 46}, {pos: add(jh, [0.58, 0.78, 0.54]), target: add(jh, [0.02, 0.0, 0.04]), fov: 44}, u, t, 0.0008);
     case 'whos':
       return push({pos: add(mh, [-0.5, 0.85, 0.75]), target: mh, fov: 44}, {pos: add(mh, [-0.4, 0.7, 0.6]), target: mh, fov: 42}, u, t, 0.0008);
+    case 'grab':
+      // between them, from above: Mike's hand closes round Jack's arm
+      return push({pos: [0.05, 0.98, 0.3], target: [-0.36, 0.3, -0.22], fov: 40}, {pos: [0.0, 0.9, 0.22], target: [-0.36, 0.3, -0.22], fov: 38}, u, t, 0.0008);
     case 'flash':
     case 'notsupposed':
       // the flashlight finds his face: close, from Jack's side
       return push({pos: add(mh, [-0.58, 0.72, 0.66]), target: add(mh, [0, 0.02, 0]), fov: 42}, {pos: add(mh, [-0.5, 0.62, 0.56]), target: add(mh, [0, 0.02, 0]), fov: 40}, u, t, 0.001);
     case 'morning':
       return push({pos: [-3.6, 1.6, 8.5], target: [0.4, 0.8, 0.6], fov: 46}, {pos: [-3.2, 1.6, 7.6], target: [0.4, 0.8, 0.6], fov: 44}, u, t, 0.003);
+    case 'phone':
+      // his phone, face up in the wet leaves by the tent door, an evidence marker beside it
+      return push({pos: add(PHONE_SPOT, [-0.42, 0.55, 0.62]), target: add(PHONE_SPOT, [0.02, 0.0, -0.02]), fov: 38}, {pos: add(PHONE_SPOT, [-0.36, 0.48, 0.54]), target: add(PHONE_SPOT, [0.02, 0.0, -0.02]), fov: 36}, u, t, 0.0008);
     case 'recording':
       // looking down past the officer's shoulder at the phone in his hand, the recording playing
       return push({pos: offi([0.46, 1.5, 0.12]), target: offi([0.1, 1.11, 0.47]), fov: 32}, {pos: offi([0.42, 1.46, 0.16]), target: offi([0.1, 1.11, 0.47]), fov: 30}, u, t, 0.0008);
     case 'silence':
-      // the officer, from the front; far behind him, just past the tent at the edge of the trees, Jack, standing still
+      // the officer, from the front; far behind him, just past the tent at the edge of the trees, the two of them, standing still
       return push({pos: [1.44, 1.45, 5.61], target: [1.04, 1.25, -0.38], fov: 40}, {pos: [1.43, 1.45, 5.25], target: [1.04, 1.25, -0.38], fov: 38}, u, t, 0.001);
     case 'whisper':
-      // Jack: black eyes, his head tilted
-      return push({pos: facing(JACK_BEHIND, JACK_BEHIND_YAW, 3.3, 0, 1.5), target: head(JACK_BEHIND), fov: 24}, {pos: facing(JACK_BEHIND, JACK_BEHIND_YAW, 2.7, 0, 1.48), target: head(JACK_BEHIND), fov: 24}, u, t, 0.0008);
+      // Mike (the thing) with the grin, Jack just behind his shoulder: two of them now
+      return push({pos: facing(JACK_BEHIND, JACK_BEHIND_YAW, 3.4, 0.22, 1.5), target: add(head(JACK_BEHIND), [0.24, -0.05, -0.1]), fov: 30}, {pos: facing(JACK_BEHIND, JACK_BEHIND_YAW, 2.8, 0.2, 1.48), target: add(head(JACK_BEHIND), [0.24, -0.05, -0.1]), fov: 30}, u, t, 0.0008);
     default:
       return {pos: [0, 1.5, 5], target: [0, 0.8, 0], fov: 40, near: 0.02, far: 160};
   }

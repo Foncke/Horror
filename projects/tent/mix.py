@@ -39,21 +39,23 @@ def nword(k, p):
     return [w for w in WORDS if w["line"] == 100 + k and w["text"].lower().strip('"“”.,!?…—:').startswith(p)][0]
 
 
-WATCH = LE(3) + 0.6
-NIGHT = LE(3) + 2.6
-TAPS = [NE_(2) + 0.45, NE_(2) + 1.0, NE_(2) + 1.55]
-REC = N_(3) + 1.2
-SHADOW = L(9) + 0.1
-PRESS = nword(4, "grips")["start"]
-TURN = N_(5) + 0.15
-FLASH = N_(6) + 0.15
-REVEAL = NE_(6) + 0.2
-OUT = nword(7, "dies")["end"] + 0.08
-SCREAM = nword(7, "scream")["end"] + 0.12
-MORNING = N_(8) - 0.4
-SILENCE = LE(16) + 0.15
-CUT = LE(17) + 0.12
-END = NE_(9) + 2.6
+WATCH = NE_(2) + 0.5
+NIGHT = NE_(2) + 2.4
+TAPS = [NE_(3) + 0.5, NE_(3) + 1.1, NE_(3) + 1.7]  # three real knocks ("...I heard three knocks.")
+REC = LE(1) + 0.3
+SHADOW = L(3) + 0.1
+TURN = nword(7, "slowly")["start"]
+GRAB = nword(8, "grabbed")["start"]
+PRESS = L(5) - 0.6
+FLASH = nword(9, "turned")["start"]
+REVEAL = NE_(9) + 0.15
+OUT = nword(11, "out")["end"] + 0.05
+SCREAM = OUT + 0.3
+MORNING = N_(12) - 0.4
+SILENCE = NE_(13) + 0.1
+LAST = 8  # the last whisper
+CUT = LE(LAST) + 0.12
+END = LE(LAST) + 3.6
 
 with tempfile.TemporaryDirectory() as d:
     subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(HERE / "voice.wav"), "-ac", "1", "-ar", str(SR), f"{d}/v.wav"], check=True)
@@ -118,7 +120,7 @@ def phone(seg):
 
 # even the lines out: the takes swing ~10 dB from line to line, which buried the whispers under the beds.
 # Each line is brought to one level (whispers 2.5 dB under); timing and delivery are untouched.
-WHISPER = {4, 17}  # Jack's whispers (the voice outside must be heard)
+WHISPER = {1, 8}  # Jack's whisper to Mike, and the last whisper (the voice outside must be heard)
 for i in list(range(len(LINES))) + [100 + k for k in range(len(NARR))]:
     a, b = line_range(i, 0.08, 0.3)
     seg = voice[a:b]
@@ -132,9 +134,9 @@ for i in list(range(len(LINES))) + [100 + k for k in range(len(NARR))]:
     r[-f:] = np.linspace(1, 0, f)
     voice[a:b] = seg * (1 + (g - 1) * r)
 
-voice = treat(voice, [line_range(7)], through_wall(True))
-voice = treat(voice, [line_range(9), line_range(11), line_range(13), line_range(14)], through_wall(False))
-voice = treat(voice, [line_range(16, 0.1, 0.25)], phone)
+voice = treat(voice, [line_range(2)], through_wall(True))
+voice = treat(voice, [line_range(3), line_range(5)], through_wall(False))
+voice = treat(voice, [line_range(7, 0.1, 0.25)], phone)
 
 venv = np.convolve(np.abs(voice), np.ones(SR // 20) / (SR // 20), "same")
 duck = 1 - 0.45 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
@@ -202,7 +204,7 @@ def fire(d, seed=9):
         i = int(at * SR)
         if i >= n - 200:
             break
-        m = int(SR * (0.002 + r.random() * 0.01))
+        m = min(int(SR * (0.002 + r.random() * 0.01)), n - i)
         clicks[i:i + m] += r.standard_normal(m) * np.exp(-np.arange(m) / (m / 4)) * (0.2 + r.random() ** 3 * 2)
     return norm(norm(roar) * 0.6 + norm(highpass(clicks, 900)) * 0.9)
 
@@ -281,7 +283,7 @@ beds = np.zeros(N)
 dusk = env([(0, 0), (0.6, 1), (NIGHT - 0.6, 1), (NIGHT - 0.05, 0), (dur, 0)])
 night = env([(0, 0), (NIGHT - 0.05, 0), (NIGHT + 0.3, 1), (OUT, 1), (OUT + 0.01, 0), (dur, 0)])
 morning = env([(0, 0), (MORNING - 0.01, 0), (MORNING + 0.8, 1), (SILENCE - 0.5, 1), (SILENCE, 0), (dur, 0)])
-inside = env([(0, 0), (TAPS[0] - 0.9, 0), (TAPS[0] - 0.85, 1), (L(7) - 0.25, 1), (L(7) - 0.2, 0.0), (L(8) - 0.3, 0), (L(8) - 0.25, 1), (dur, 1)])  # the 'let me in' shot is outside
+inside = env([(0, 0), (TAPS[0] - 1.6, 0), (TAPS[0] - 1.55, 1), (N_(5) - 0.25, 1), (N_(5) - 0.2, 0.0), (N_(6) - 0.25, 0), (N_(6) - 0.2, 1), (dur, 1)])  # the 'let me in' shot is outside
 
 # dusk: birds, crickets starting, the fire, a breeze in the pines
 beds += crickets(dur) * env([(0, 0.3), (WATCH, 0.6), (NIGHT, 1.0), (TAPS[0] - 0.4, 1.0), (TAPS[0] - 0.05, 0.0), (dur, 0)]) * db(-33)  # the crickets go quiet just before the taps
@@ -289,29 +291,29 @@ beds += fire(dur) * dusk * db(-24)
 beds += wind(dur) * (dusk * 0.8 + night * (1 - 0.6 * inside) + morning * 0.6) * db(-34)
 # a low, creeping drone from the moment something watches them; it grows through the night
 pad = sfx.drone(dur, base=41)
-pad_lvl = env([(0, 0), (WATCH, 0), (WATCH + 2.5, 0.35), (NIGHT, 0.45), (TAPS[0], 0.6), (L(7), 0.8), (L(9), 0.9), (PRESS, 1.0), (TURN, 1.15), (L(14), 1.25), (FLASH, 1.3), (REVEAL - 0.02, 1.3), (REVEAL, 0), (dur, 0)])
+pad_lvl = env([(0, 0), (WATCH, 0), (WATCH + 2.5, 0.35), (NIGHT, 0.45), (TAPS[0], 0.6), (L(2), 0.8), (L(3), 0.9), (TURN, 1.0), (GRAB, 1.15), (PRESS, 1.25), (FLASH, 1.3), (REVEAL - 0.02, 1.3), (REVEAL, 0), (dur, 0)])
 beds += pad * pad_lvl * db(-20)
 sub = np.sin(2 * np.pi * 31 * t_axis(dur)) * (1 + 0.3 * np.sin(2 * np.pi * 0.11 * t_axis(dur)))
-beds += sub * env([(0, 0), (PRESS, 0), (TURN, 0.6), (L(14), 1.0), (REVEAL - 0.02, 1.0), (REVEAL, 0), (dur, 0)]) * db(-26)
+beds += sub * env([(0, 0), (TURN, 0), (GRAB, 0.6), (PRESS, 1.0), (REVEAL - 0.02, 1.0), (REVEAL, 0), (dur, 0)]) * db(-26)
 # after the eyes: only a thin, high tone under his line until the light dies
-beds += sfx.drone(dur, base=82) * env([(0, 0), (REVEAL + 1.2, 0), (L(15), 0.7), (OUT, 0.9), (OUT + 0.01, 0), (dur, 0)]) * db(-26)
+beds += sfx.drone(dur, base=82) * env([(0, 0), (REVEAL + 1.2, 0), (L(6), 0.7), (OUT, 0.9), (OUT + 0.01, 0), (dur, 0)]) * db(-26)
 # the morning: grey, a few birds, the police car's radio
 beds += radio(MORNING + 1.6, SILENCE - 1.0) * morning * db(-30)
-beds += sfx.drone(dur, base=38) * env([(0, 0), (MORNING, 0), (MORNING + 1.5, 0.5), (L(16), 0.8), (SILENCE - 0.3, 0.8), (SILENCE, 0), (dur, 0)]) * db(-24)
+beds += sfx.drone(dur, base=38) * env([(0, 0), (MORNING, 0), (MORNING + 1.5, 0.5), (L(7), 0.8), (SILENCE - 0.3, 0.8), (SILENCE, 0), (dur, 0)]) * db(-24)
 beds *= duck
 
 # --- effects -----------------------------------------------------------------------------------------
 fx = np.zeros(N)
 for k in TAPS:
-    place(fx, tap(), k, -10)  # three slow taps on the wall above his head
+    place(fx, norm(tap() + 0.6 * sfx.knock(0)[: len(tap())]), k, -7)  # three knocks on the wall above his head
 place(fx, click(), REC, -26)  # he starts recording
 place(fx, fabric_strain(2.8), SHADOW + 1.9, -36)  # something brushing along the outside of the tent (after his line)
 place(fx, fabric_strain(3.2), PRESS - 0.1, -24)  # the hand pushing into the wall
-place(fx, fabric_strain(2.5), L(13) - 0.4, -28)
-place(fx, sfx.hit(2.4, 60, 32), L(14) - 0.1, -16)  # "then who's sleeping next to you?"
+place(fx, fabric_strain(1.0), GRAB, -30)  # Mike's hand on his sleeve
+place(fx, sfx.hit(2.4, 60, 32), L(5) - 0.1, -16)  # "Jack... I'm outside."
 place(fx, click(), FLASH, -18)  # the flashlight
 hit = sfx.hit(3.8, 72, 26)
-hit *= env([(0, 1), (L(15) - REVEAL - 0.5, 1), (L(15) - REVEAL - 0.05, db(-16)), (3.8, db(-22))], len(hit))  # it dies down before he speaks
+hit *= env([(0, 1), (N_(10) - REVEAL - 0.5, 1), (N_(10) - REVEAL - 0.05, db(-16)), (3.8, db(-22))], len(hit))  # it dies down before he speaks
 place(fx, hit, REVEAL, -4)  # the eyes: the loudest sound of the film
 place(fx, sfx.riser(1.0), REVEAL - 1.0, -20)
 place(fx, sfx.flicker_buzz(0.75), OUT - 0.75, -24)  # the flashlight stutters...
@@ -326,11 +328,9 @@ c0 = int(CUT * SR)
 cutenv = np.ones(N)
 cutenv[c0:] = 0
 cutenv[c0 - int(0.02 * SR):c0] = np.linspace(1, 0, int(0.02 * SR))
-n9 = int((N_(9) - 0.1) * SR)
-cutenv[n9:] = 1  # only the narrator's "Never camp alone." over the end card
 voice *= cutenv
 # the dialogue track too: no room tone or breath between the recording and the whisper
-gate = env([(0, 1), (SILENCE - 0.03, 1), (SILENCE, 0), (L(17) - 0.15, 0), (L(17) - 0.12, 1), (dur, 1)])
+gate = env([(0, 1), (SILENCE - 0.03, 1), (SILENCE, 0), (L(LAST) - 0.15, 0), (L(LAST) - 0.12, 1), (dur, 1)])
 voice *= gate
 
 # --- master --------------------------------------------------------------------------------------------
@@ -353,11 +353,11 @@ stereo = np.clip(stereo, -ceiling, ceiling)
 print(f"limiter: max reduction {20 * np.log10(gain.min()):.1f} dB")
 
 # report: the silence before the whisper must be digital zero for at least 2 s
-s0, s1 = int(SILENCE * SR), int((L(17) - 0.12) * SR)
+s0, s1 = int(SILENCE * SR), int((L(LAST) - 0.12) * SR)
 assert np.max(np.abs(stereo[s0:s1])) == 0, "the silence before the whisper is not silent"
 peak_at = np.argmax(np.abs(stereo[:, 0])) / SR
 
 out = ROOT / "public" / "tent" / "soundtrack.wav"
 out.parent.mkdir(parents=True, exist_ok=True)
 sf.write(out, stereo.astype(np.float32), SR, subtype="PCM_16")
-print(f"wrote {out.relative_to(ROOT)}  {dur:.2f}s  silence {SILENCE:.2f}-{L(17) - 0.12:.2f}s ({L(17) - 0.12 - SILENCE:.2f}s)  reveal {REVEAL:.2f}s  loudest at {peak_at:.2f}s  cut {CUT:.2f}s")
+print(f"wrote {out.relative_to(ROOT)}  {dur:.2f}s  silence {SILENCE:.2f}-{L(LAST) - 0.12:.2f}s ({L(LAST) - 0.12 - SILENCE:.2f}s)  reveal {REVEAL:.2f}s  loudest at {peak_at:.2f}s  cut {CUT:.2f}s")

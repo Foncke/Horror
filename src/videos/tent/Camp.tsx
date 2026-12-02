@@ -4,9 +4,9 @@ import * as THREE from 'three';
 import {Character} from '../../three/Character';
 import {Box, Spot, glow, std} from '../../three/Common';
 import {FaceKind, canvasTexture} from '../../three/textures';
-import {clamp, easeInOut, hash, lerp} from '../../lib/timeline';
+import {clamp, easeInOut, easeOut, hash, lerp} from '../../lib/timeline';
 import {
-  FIRE, JACK_BEHIND, JACK_BEHIND_YAW, JACK_DUSK, JACK_DUSK_YAW, JACK_HEAD, MIKE_DUSK, MIKE_DUSK_YAW, MIKE_HEAD, Mood, OFFICER, OFFICER_YAW, PRESS_DIR, ShotId, TAP_DIR, TENT, TENT_H, TENT_W, TURN_SECS, cue, jackTurn,
+  FIRE, JACK_BEHIND, JACK_BEHIND_YAW, JACK_TAKEN, PHONE_SPOT, JACK_DUSK, JACK_DUSK_YAW, JACK_HEAD, MIKE_DUSK, MIKE_DUSK_YAW, MIKE_HEAD, Mood, OFFICER, OFFICER_YAW, PRESS_DIR, ShotId, TAP_DIR, TENT, TENT_H, TENT_W, TURN_SECS, cue, jackTurn,
 } from './cues';
 
 type V3 = [number, number, number];
@@ -230,6 +230,54 @@ const recPlaybackTex = () =>
     ctx.fillText('❚❚', w / 2, h * 0.84);
   });
 
+/** Jack's phone as the police find it: the lock screen with the last recording, a crack across the glass. */
+const crackedTex = () =>
+  canvasTexture('nc-cracked', 240, 480, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#0e1420');
+    g.addColorStop(1, '#05070c');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '700 56px Inter';
+    ctx.textAlign = 'center';
+    ctx.fillText('3:14', w / 2, 110);
+    ctx.font = '600 15px Inter';
+    ctx.fillText('Saturday', w / 2, 136);
+    ctx.fillStyle = 'rgba(40,44,52,0.85)';
+    ctx.fillRect(16, 170, w - 32, 64);
+    ctx.fillStyle = '#e02020';
+    ctx.beginPath();
+    ctx.arc(36, 202, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.textAlign = 'left';
+    ctx.font = '700 14px Inter';
+    ctx.fillText('Recording saved', 52, 196);
+    ctx.font = '500 13px Inter';
+    ctx.fillText('VID_0302.mp4  0:52', 52, 216);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(w / 2 - 40, h - 22, 80, 4);
+    // the crack: a star of thin lines from one corner
+    ctx.strokeStyle = 'rgba(230,235,245,0.55)';
+    ctx.lineWidth = 1.4;
+    const cx = w * 0.72;
+    const cy = h * 0.62;
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + 0.3;
+      let x = cx;
+      let y = cy;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let k = 0; k < 5; k++) {
+        x += Math.cos(a + Math.sin(i * 3 + k) * 0.3) * (18 + ((i * 7 + k * 3) % 11) * 3);
+        y += Math.sin(a + Math.cos(i * 5 + k) * 0.3) * (18 + ((i * 5 + k * 7) % 13) * 3);
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  });
+
 // ============================================================== the forest
 const cone = new THREE.ConeGeometry(1, 1, 9);
 const cyl = new THREE.CylinderGeometry(1, 1, 1, 10);
@@ -355,14 +403,14 @@ const azEl = (v: V3): [number, number] => [Math.atan2(v[0], v[2]), Math.asin(cla
 
 /** How hard the hand presses (0..1), and where its palm is on the unit dome: it creeps slowly towards his head. */
 const handAt = (t: number) => {
-  const p = easeInOut(clamp((t - cue.press) / 1.6)) * (1 - easeInOut(clamp((t - cue.turn - 0.4) / 0.9)));
+  const p = easeInOut(clamp((t - cue.press) / 1.2)) * (1 - easeInOut(clamp((t - cue.flash + 0.3) / 0.9)));
   const slide = easeInOut(clamp((t - cue.press) / 10)) * 0.18;
   return {p, base: unit([PRESS_DIR[0], PRESS_DIR[1] + slide * 0.25, PRESS_DIR[2] - slide])};
 };
 /** The three taps: each a soft push in and out. */
 const tapAt = (t: number) => {
   let d = 0;
-  for (const k of cue.taps) {
+  for (const k of cue.knocks) {
     const a = t - k;
     if (a > -0.05 && a < 0.35) d = Math.max(d, Math.sin(clamp((a + 0.05) / 0.4) * Math.PI));
   }
@@ -460,7 +508,7 @@ const Dome: React.FC<{t: number; open: boolean; shot: ShotId; mood: Mood}> = ({t
   const phone = t >= cue.rec && t < cue.flash;
   fabric.emissive.set(mood !== 'night' ? '#000000' : inside ? '#3a5a6a' : phone ? '#c8d8e8' : '#2a3a4a');
   // (through the phone's camera the wall reads brighter: its sensor gain)
-  fabric.emissiveIntensity = mood !== 'night' ? 0 : ['rec', 'awake'].includes(shot) ? 1.3 : inside ? 0.62 : phone ? 0.1 : 0.05;
+  fabric.emissiveIntensity = mood !== 'night' ? 0 : shot === 'awake' ? 1.3 : inside ? 0.62 : phone ? 0.1 : 0.05;
   const sh = m('nc-shadow-mat', shadowMat) as THREE.ShaderMaterial;
   const pass = shot === 'awake' ? clamp((t - cue.shadow) / 2.8) : -1;
   sh.uniforms.uBodyA.value = pass >= 0 && pass < 1 ? 0.85 * Math.sin(pass * Math.PI) ** 0.6 : 0;
@@ -471,7 +519,7 @@ const Dome: React.FC<{t: number; open: boolean; shot: ShotId; mood: Mood}> = ({t
   sh.uniforms.uHandA.value = 0.9 * p;
   const [taz, tel] = azEl(unit(TAP_DIR));
   sh.uniforms.uTap.value.set(taz, tel + 0.16 * 0.3, 0.25, 0.3);
-  sh.uniforms.uTapA.value = 0.75 * clamp((t - cue.taps[0] + 0.5) / 0.4) * (1 - clamp((t - cue.taps[2] - 0.3) / 0.5));
+  sh.uniforms.uTapA.value = 0.75 * clamp((t - cue.knocks[0] + 0.5) / 0.4) * (1 - clamp((t - cue.knocks[2] - 0.3) / 0.5));
   return (
     <group position={TENT}>
       <mesh geometry={geo} material={fabric} scale={[W, HGT, W]} castShadow receiveShadow />
@@ -552,9 +600,9 @@ const People: React.FC<{t: number; shot: ShotId; mood: Mood}> = ({t, shot, mood}
   if (mood === 'dusk') {
     return (
       <group>
-        {/* either side of the fire; Jack grinning, Mike serious */}
-        <Character outfit="jack" face={shot === 'why' ? 'stare' : 'smirk'} faceHi position={JACK_DUSK} rotationY={JACK_DUSK_YAW} armR={-0.25} armL={-0.15} armROut={0.1} breathe={t} headYaw={shot === 'why' ? 0.12 : 0} />
-        <Character outfit="mike" face={['promise', 'only'].includes(shot) ? 'stare' : 'tired'} faceHi position={MIKE_DUSK} rotationY={MIKE_DUSK_YAW} armR={-0.15} armL={-0.35} breathe={t + 1.3} headPitch={shot === 'only' ? -0.04 : 0.03} headYaw={shot === 'only' ? -0.1 : 0} />
+        {/* either side of the fire; Mike serious with his warning, Jack laughing it off */}
+        <Character outfit="jack" face="smirk" faceHi position={add(JACK_DUSK, [0, shot === 'laugh' ? Math.abs(Math.sin(t * 9)) * 0.012 : 0, 0])} rotationY={JACK_DUSK_YAW} armR={shot === 'laugh' ? -0.45 : -0.25} armL={-0.15} armROut={0.1} breathe={t} headPitch={shot === 'laugh' ? -0.14 + Math.sin(t * 9) * 0.03 : 0} headYaw={shot === 'laugh' ? 0.12 : 0} />
+        <Character outfit="mike" face={shot === 'promise' ? 'stare' : 'tired'} faceHi position={MIKE_DUSK} rotationY={MIKE_DUSK_YAW} armR={-0.15} armL={-0.35} breathe={t + 1.3} headPitch={shot === 'promise' ? -0.04 : 0.03} headYaw={shot === 'promise' ? -0.1 : 0} />
       </group>
     );
   }
@@ -578,23 +626,48 @@ const People: React.FC<{t: number; shot: ShotId; mood: Mood}> = ({t, shot, mood}
           )}
         </group>
         <Character outfit="officer2" face="tired" faceHi position={[-1.9, 0, 3.4]} rotationY={0.7} armR={-0.2} armL={-0.2} breathe={t * 0.6} headYaw={0.3} />
-        {['silence', 'whisper'].includes(shot) && <Character outfit="jack" face="void" position={JACK_BEHIND} rotationY={JACK_BEHIND_YAW} armR={0.02} armL={0.02} headRoll={0.14} headPitch={0.06} breathe={0} />}
+        {!holding && (
+          // Jack's phone, face up in the leaves where it fell, a crack across the glass; an evidence marker beside it
+          <group position={PHONE_SPOT} rotation={[-Math.PI / 2, 0, 0.5]}>
+            <Box size={[0.08, 0.16, 0.01]} position={[0, 0, 0.005]} material={std('#0c0c0e', 0.35, 0.3)} cast={false} />
+            <mesh position={[0, 0, 0.0106]}>
+              <planeGeometry args={[0.072, 0.15]} />
+              <meshStandardMaterial map={crackedTex()} roughness={0.15} metalness={0.2} />
+            </mesh>
+          </group>
+        )}
+        {!holding && (
+          <group position={add(PHONE_SPOT, [0.34, 0, -0.3])}>
+            <mesh position={[0, 0.06, 0]} rotation={[0, 0.4, 0]} material={std('#f2cc1a', 0.5)}>
+              <coneGeometry args={[0.05, 0.12, 3]} />
+            </mesh>
+          </group>
+        )}
+        {['silence', 'whisper'].includes(shot) && (
+          <group>
+            {/* the thing that was Mike, grinning; Jack beside him, taken */}
+            <Character outfit="mike" face="voidGrin" position={JACK_BEHIND} rotationY={JACK_BEHIND_YAW} armR={0.02} armL={0.02} headRoll={0.1} headPitch={0.04} breathe={0} />
+            <Character outfit="jack" face="void" position={JACK_TAKEN} rotationY={JACK_BEHIND_YAW - 0.15} armR={0.02} armL={0.02} headRoll={-0.14} headPitch={0.06} breathe={0} />
+          </group>
+        )}
       </group>
     );
   }
   // --- night, inside the tent
-  const awake = !['night', 'taps', 'letme'].includes(shot) || (shot === 'taps' && t > cue.taps[2] + 0.25);
+  const awake = !['night', 'taps'].includes(shot) || (shot === 'taps' && t > cue.knocks[2] + 0.25);
   let jackFace: FaceKind = awake ? 'stare' : 'sleepwalk';
-  if (['name', 'press', 'dontmove', 'mike', 'itsme', 'turn', 'whos', 'flash', 'notsupposed'].includes(shot)) jackFace = 'fear';
-  // Mike (the thing beside him): awake and talking, then "asleep" and still, then the eyes
+  if (['name', 'turn', 'whos', 'grab', 'itsme', 'breathe', 'flash', 'notsupposed'].includes(shot)) jackFace = 'fear';
+  // Mike (the thing beside him): asleep, woken, then staring at Jack without a word; the smile; the eyes
   let mikeFace: FaceKind = 'sleepwalk';
-  if (['what', 'rec', 'impossible'].includes(shot)) mikeFace = 'tired';
-  const revealed = (shot === 'flash' && t >= cue.reveal) || shot === 'notsupposed';
-  if (revealed) mikeFace = 'voidGrin';
+  if (['what', 'letme', 'name', 'awake', 'turn'].includes(shot)) mikeFace = 'tired';
+  if (['whos', 'grab', 'itsme', 'breathe'].includes(shot)) mikeFace = 'stare';
+  if (shot === 'flash') mikeFace = t >= cue.reveal ? 'voidGrin' : t >= cue.smile ? 'smirk' : 'stare';
+  if (shot === 'notsupposed') mikeFace = 'voidGrin';
   const jYaw =
-    shot === 'turn' ? lerp(-0.45, 0.85, easeInOut(clamp((t - cue.turn) / TURN_SECS))) : ['whos', 'flash', 'notsupposed'].includes(shot) ? 0.85 : ['wake', 'name'].includes(shot) ? 0.6 : ['press', 'dontmove', 'mike', 'itsme'].includes(shot) ? -0.45 : 0.05;
-  const mTurn = shot === 'flash' ? easeInOut(clamp((t - cue.reveal) / 0.35)) : shot === 'notsupposed' ? 1 : 0;
-  const mYaw = ['what', 'impossible', 'rec'].includes(shot) ? -0.5 : -0.75 * mTurn;
+    shot === 'turn' ? lerp(-0.1, 0.85, easeInOut(clamp((t - cue.turn) / TURN_SECS))) : ['whos', 'grab', 'breathe', 'flash', 'notsupposed'].includes(shot) ? 0.85 : shot === 'wake' ? 0.6 : shot === 'itsme' ? lerp(0.85, -0.45, easeInOut(clamp((t - cue.press - 0.3) / 0.5))) : 0.05;
+  const mYaw = shot === 'what' ? -0.5 : ['whos', 'grab', 'itsme', 'breathe', 'flash', 'notsupposed'].includes(shot) ? -0.6 : ['letme', 'name', 'awake', 'turn'].includes(shot) ? -0.3 : 0;
+  // Mike's hand round Jack's arm, from "Mike grabbed my arm" until the flashlight
+  const grip = ['grab', 'itsme', 'breathe'].includes(shot) ? easeOut(clamp((t - cue.grab) / 0.3)) : 0;
   const recording = t >= cue.rec && t < cue.flash;
   const flashOn = shot === 'flash' || shot === 'notsupposed';
   // the flashlight stutters and dies on the last word (steps of 5 frames, never single-frame blips)
@@ -614,6 +687,8 @@ const People: React.FC<{t: number; shot: ShotId; mood: Mood}> = ({t, shot, mood}
         )}
       </Sleeper>
       <Sleeper outfit="mike" head={MIKE_HEAD} face={mikeFace} yaw={mYaw} bag="#24405e" />
+      {['whos', 'grab', 'itsme', 'breathe'].includes(shot) && <Arm from={JACK_SHOULDER} to={JACK_HAND} r={0.042} sleeve="#56633a" />}
+      {grip > 0 && <Arm from={MIKE_SHOULDER} to={lerp3V([0.2, 0.36, -0.3], GRIP, grip)} r={0.04} sleeve="#6a6e74" grip={grip} />}
       {/* the flashlight, from Jack's hand: swung onto Mike's face */}
       {flashOn && (
         <Spot position={add(JACK_HEAD, [0.25, 0.4, 0.3])} target={lerp3V([-0.9, 1.1, -0.3], add(MIKE_HEAD, [0, 0.08, 0]), flashAim)} angle={0.3} penumbra={0.7} intensity={1.1 * flashFlicker} color="#fff2d8" distance={4} decay={1.6} />
@@ -633,6 +708,44 @@ const People: React.FC<{t: number; shot: ShotId; mood: Mood}> = ({t, shot, mood}
   );
 };
 const lerp3V = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+
+// Arms out of the sleeping bags (world positions): Jack's right arm lies on top of his bag; Mike's hand closes round it.
+const JACK_SHOULDER: V3 = [-0.44, 0.25, -0.5];
+const JACK_HAND: V3 = [-0.36, 0.27, -0.02];
+const GRIP: V3 = [-0.37, 0.3, -0.2];
+const MIKE_SHOULDER: V3 = [0.44, 0.25, -0.48];
+/** A sleeve from one point to another, with a hand at the end (fingers curled round when it grips). */
+const Arm: React.FC<{from: V3; to: V3; r: number; sleeve: string; grip?: number}> = ({from, to, r, sleeve, grip = 0}) => {
+  const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+  const len = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+  const mid: V3 = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
+  const skin = std('#e2b48e', 0.7);
+  return (
+    <group>
+      <mesh position={mid} quaternion={q} material={std(sleeve, 0.85)} castShadow>
+        <capsuleGeometry args={[r, Math.max(0.01, len - 2 * r), 6, 14]} />
+      </mesh>
+      <group position={to} quaternion={q}>
+        <mesh position={[0, r * 0.9, 0]} scale={[1, 1.15, 0.7]} material={skin}>
+          <sphereGeometry args={[r * 0.95, 16, 12]} />
+        </mesh>
+      </group>
+      {grip > 0.6 &&
+        [-1.5, -0.5, 0.5, 1.5].map((k) => (
+          // long fingers over the top of his sleeve and curling down the far side
+          <group key={k} position={[to[0] - 0.005, to[1] - 0.004, to[2] + k * 0.021]}>
+            <mesh position={[-0.024, 0.0, 0]} rotation={[0, 0, Math.PI / 2 + 0.35]} material={skin}>
+              <capsuleGeometry args={[0.009, 0.05, 4, 8]} />
+            </mesh>
+            <mesh position={[-0.05, -0.04, 0]} rotation={[0, 0, 0.25]} material={skin}>
+              <capsuleGeometry args={[0.008, 0.04, 4, 8]} />
+            </mesh>
+          </group>
+        ))}
+    </group>
+  );
+};
 
 // ============================================================== the camp around the tent
 const Gear: React.FC<{t: number; mood: Mood}> = ({t, mood}) => (

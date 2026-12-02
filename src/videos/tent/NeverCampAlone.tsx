@@ -94,8 +94,8 @@ export const NeverCampAlone: React.FC = () => {
       {t < cue.cut && (
         <Captions
           words={timings.words}
-          emphasis={['outside', 'impossible', 'awake', 'name', 'move', 'next', 'supposed', 'something', 'two']}
-          accent={['outside', "don't", 'only', 'awake', 'name', 'move', 'sleeping', 'supposed', 'something', 'two']}
+          emphasis={['outside', 'knocks', 'awake', 'name', 'smiling', 'black', 'supposed', 'phone', 'screaming', 'something', 'two']}
+          accent={['outside', "don't", 'only', 'knocks', 'awake', 'name', 'grabbed', 'black', 'supposed', 'screaming', 'something', 'two']}
           accentColor="#e0302a"
           y={0.7}
         />
