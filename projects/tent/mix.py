@@ -91,10 +91,10 @@ def reverb(x, secs=1.2, bright=3000, seed=3):
 def through_wall(far):
     """The voice outside: the fabric takes the top off; from further off, more of the forest's air."""
     def fn(seg):
-        s = lowpass(highpass(seg, 140), 2300 if far else 3200)
-        wet = reverb(s, 1.4 if far else 0.7, 2200)
-        s = s * (0.75 if far else 0.92) + wet * (0.55 if far else 0.25)
-        return s * rms(seg) / rms(s) * db(-4 if far else -1.5)
+        s = lowpass(highpass(seg, 120), 3800 if far else 5200, order=2)
+        wet = reverb(s, 1.1 if far else 0.5, 3000)
+        s = s * (0.85 if far else 0.95) + wet * (0.3 if far else 0.12)
+        return s * rms(seg) / rms(s) * db(-1.5 if far else 0)
     return fn
 
 
@@ -105,6 +105,22 @@ def phone(seg):
     return s * rms(seg) / rms(s) * db(-2)
 
 
+# even the lines out: the takes swing ~10 dB from line to line, which buried the whispers under the beds.
+# Each line is brought to one level (whispers 2.5 dB under); timing and delivery are untouched.
+WHISPER = {4, 9, 11, 17}
+for i in range(len(LINES)):
+    a, b = line_range(i, 0.08, 0.3)
+    seg = voice[a:b]
+    loud = seg[np.abs(seg) > db(-38)]
+    if len(loud) < 100:
+        continue
+    g = np.clip(db(-20 - (2.5 if i in WHISPER else 0)) / rms(loud), db(-8), db(9))
+    f = int(0.02 * SR)
+    r = np.ones(b - a)
+    r[:f] = np.linspace(0, 1, f)
+    r[-f:] = np.linspace(1, 0, f)
+    voice[a:b] = seg * (1 + (g - 1) * r)
+
 voice = treat(voice, [line_range(7), line_range(9)], through_wall(True))
 voice = treat(voice, [line_range(11), line_range(13), line_range(14)], through_wall(False))
 voice = treat(voice, [line_range(16, 0.1, 0.25)], phone)
@@ -114,6 +130,22 @@ duck = 1 - 0.45 * np.clip(venv / (np.percentile(venv, 95) + 1e-9), 0, 1)
 
 
 # --- the forest ----------------------------------------------------------------------------------
+def crickets(d, seed=5):
+    """Crickets far off in the grass: narrow bands of noise chirping in pulse trains, each insect out of step."""
+    r = np.random.default_rng(seed)
+    t = t_axis(d)
+    out = np.zeros(len(t))
+    for k in range(9):
+        f = 3900 + r.random() * 1500
+        rate = 1.1 + r.random() * 1.4
+        ph = r.random()
+        chirp = np.clip((np.sin(2 * np.pi * (rate * t + ph)) - 0.5) * 3, 0, 1)
+        pulses = 0.5 + 0.5 * np.sin(2 * np.pi * (28 + r.random() * 12) * t + k)
+        band = bandpass(r.standard_normal(len(t)), f * 0.97, f * 1.03, order=2)
+        out += band * lowpass(chirp * pulses, 120) * (0.3 + r.random() * 0.7) * (0.4 if k > 5 else 1)
+    return norm(lowpass(out, 6500) + reverb(out, 0.8, 5000) * 0.6)
+
+
 def birds(start, end, rate, seed):
     """Song birds at dusk (and a few at dawn): short chirps and trills from different directions."""
     r = np.random.default_rng(seed)
@@ -207,11 +239,15 @@ def scream_and_tear(d=1.2):
     """In the dark: nylon ripping and a short, choked cry (formants sweeping up), then nothing."""
     t = t_axis(d)
     tear = bandpass(rng.standard_normal(len(t)), 900, 6000) * (np.sin(2 * np.pi * 23 * t) > -0.3) * np.exp(-t * 2.2)
-    f0 = 230 + 260 * (1 - np.exp(-t * 5))
-    src = np.sign(np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.02 * np.sin(2 * np.pi * 6 * t))) / SR))
-    cry = sum(bandpass(src, f * 0.85, f * 1.15) * a for f, a in [(800, 1.0), (1250, 0.7), (2600, 0.35)])
-    cry *= np.minimum(1, t / 0.05) * np.exp(-np.maximum(0, t - 0.55) * 9)
-    return fade(norm(norm(tear) * 0.7 + norm(cry) * 0.8), 0.003, 0.02)
+    f0 = 260 + 220 * (1 - np.exp(-t * 6))
+    ph = np.cumsum(f0 * (1 + 0.015 * np.sin(2 * np.pi * 5.5 * t) + 0.01 * rng.standard_normal(len(t)))) / SR
+    pulse = lowpass(np.maximum(0, np.sin(2 * np.pi * ph)) ** 6, 5000)  # a glottal-like pulse train, not a square wave
+    breath = rng.standard_normal(len(t)) * 0.35
+    src = pulse / rms(pulse) + breath
+    cry = sum(bandpass(src, f * 0.9, f * 1.1, order=2) * a for f, a in [(750, 1.0), (1150, 0.8), (2500, 0.3), (3400, 0.15)])
+    cry = lowpass(cry, 2600) * np.minimum(1, t / 0.06) * np.exp(-np.maximum(0, t - 0.45) * 7)  # behind the fabric, in the dark
+    thump = lowpass(rng.standard_normal(len(t)), 120) * np.exp(-t * 18)
+    return fade(norm(norm(tear) * 0.6 + norm(cry) * 0.7 + norm(thump) * 0.5), 0.003, 0.02)
 
 
 def radio(start, end, seed=21):
@@ -237,11 +273,9 @@ morning = env([(0, 0), (MORNING - 0.01, 0), (MORNING + 0.8, 1), (SILENCE - 0.5, 
 inside = env([(0, 0), (TAPS[0] - 0.9, 0), (TAPS[0] - 0.85, 1), (L(7) - 0.25, 1), (L(7) - 0.2, 0.0), (L(8) - 0.3, 0), (L(8) - 0.25, 1), (dur, 1)])  # the 'let me in' shot is outside
 
 # dusk: birds, crickets starting, the fire, a breeze in the pines
-beds += birds(0.2, NIGHT - 1.5, 1.4, 1) * env([(0, 1), (WATCH, 1), (WATCH + 1.5, 0.25), (dur, 0.25)]) * dusk * db(-24)
-beds += crickets(dur) * env([(0, 0.3), (WATCH, 0.6), (NIGHT, 1.0), (TAPS[0] - 0.4, 1.0), (TAPS[0] - 0.05, 0.0), (dur, 0)]) * db(-36)  # the crickets go quiet just before the taps
-beds += fire(dur) * dusk * db(-26)
+beds += crickets(dur) * env([(0, 0.3), (WATCH, 0.6), (NIGHT, 1.0), (TAPS[0] - 0.4, 1.0), (TAPS[0] - 0.05, 0.0), (dur, 0)]) * db(-33)  # the crickets go quiet just before the taps
+beds += fire(dur) * dusk * db(-24)
 beds += wind(dur) * (dusk * 0.8 + night * (1 - 0.6 * inside) + morning * 0.6) * db(-34)
-place(beds, owl(), NIGHT + 0.6, -30)
 # a low, creeping drone from the moment something watches them; it grows through the night
 pad = sfx.drone(dur, base=41)
 pad_lvl = env([(0, 0), (WATCH, 0), (WATCH + 2.5, 0.35), (NIGHT, 0.45), (TAPS[0], 0.6), (L(7), 0.8), (L(9), 0.9), (PRESS, 1.0), (TURN, 1.15), (L(14), 1.25), (FLASH, 1.3), (REVEAL - 0.02, 1.3), (REVEAL, 0), (dur, 0)])
@@ -251,7 +285,6 @@ beds += sub * env([(0, 0), (PRESS, 0), (TURN, 0.6), (L(14), 1.0), (REVEAL - 0.02
 # after the eyes: only a thin, high tone under his line until the light dies
 beds += sfx.drone(dur, base=82) * env([(0, 0), (REVEAL + 1.2, 0), (L(15), 0.7), (OUT, 0.9), (OUT + 0.01, 0), (dur, 0)]) * db(-26)
 # the morning: grey, a few birds, the police car's radio
-beds += birds(MORNING + 0.3, SILENCE - 0.6, 0.5, 2) * morning * db(-30)
 beds += radio(MORNING + 1.6, SILENCE - 1.0) * morning * db(-30)
 beds += sfx.drone(dur, base=38) * env([(0, 0), (MORNING, 0), (MORNING + 1.5, 0.5), (L(16), 0.8), (SILENCE - 0.3, 0.8), (SILENCE, 0), (dur, 0)]) * db(-24)
 beds *= duck
@@ -266,10 +299,10 @@ place(fx, fabric_strain(3.2), PRESS - 0.1, -24)  # the hand pushing into the wal
 place(fx, fabric_strain(2.5), L(13) - 0.4, -28)
 place(fx, sfx.hit(2.4, 60, 32), L(14) - 0.1, -16)  # "then who's sleeping next to you?"
 place(fx, click(), FLASH, -18)  # the flashlight
-place(fx, sfx.hit(3.8, 72, 26), REVEAL, 0)  # the eyes: the loudest sound of the film
+place(fx, sfx.hit(3.8, 72, 26), REVEAL, -4)  # the eyes: the loudest sound of the film
 place(fx, sfx.riser(1.0), REVEAL - 1.0, -20)
 place(fx, sfx.flicker_buzz(0.75), OUT - 0.75, -24)  # the flashlight stutters...
-place(fx, scream_and_tear(1.2), OUT, -6)  # ...dies: the scream in the dark
+place(fx, scream_and_tear(1.2), OUT, -9)  # ...dies: the scream in the dark
 place(fx, sfx.hit(2.2, 50, 30), OUT + 0.02, -12)
 
 # complete silence from SILENCE until the last whisper, and nothing after the cut
@@ -290,9 +323,19 @@ delay = int(0.012 * SR)
 right_beds = np.concatenate([np.zeros(delay), beds[:-delay]])
 stereo = np.stack([voice + beds + fx, voice + right_beds + fx], axis=1)
 active = np.abs(voice) > db(-40)
-stereo *= db(-14) / np.sqrt(np.mean(stereo[active] ** 2))
-ceiling = db(-1)
-stereo = np.tanh(stereo / ceiling) * ceiling
+stereo *= db(-15) / np.sqrt(np.mean(stereo[active] ** 2))
+ceiling = db(-1.2)
+from scipy.ndimage import maximum_filter1d, minimum_filter1d  # noqa: E402
+
+look = int(0.005 * SR)
+peak = maximum_filter1d(np.abs(stereo).max(1), size=2 * look + 1)
+gain = np.minimum(1.0, ceiling / (peak + 1e-12))
+gain = minimum_filter1d(gain, size=2 * look + 1)
+k = np.hanning(2 * look + 1)
+gain = np.convolve(gain, k / k.sum(), "same")  # smooth, no clicks
+stereo = stereo * gain[:, None]
+stereo = np.clip(stereo, -ceiling, ceiling)
+print(f"limiter: max reduction {20 * np.log10(gain.min()):.1f} dB")
 
 # report: the silence before the whisper must be digital zero for at least 2 s
 s0, s1 = int(SILENCE * SR), int((L(17) - 0.12) * SR)

@@ -233,3 +233,7 @@ interior cameras ~1.1 m away, vertical frames are only ~0.6 m wide there). Mike 
 you're awake" until the flashlight reveal (`voidGrin`). Morning: open tent, tape, cruiser, the officer with the paused
 recording; Jack (`void`) stands behind the tent at the tree line, then a close-up on the whisper; "NEVER CAMP ALONE."
 Interior exposure 1.75 (mean luma ~16); darker looked black on a phone.
+Audio fix (owner: "the audio is not good"): every line is levelled to one loudness (whispers 2.5 dB under; the takes
+swung ~10 dB), the outside voice is lighter (clear, little reverb), no sine-wave birds/owl (they sounded like beeps),
+crickets are narrow noise bands, the cry in the dark is muffled, and the master uses a clean look-ahead limiter (tanh
+was crunching the reveal hit). The new mix was put into the render with the video stream copied (no re-encode).
