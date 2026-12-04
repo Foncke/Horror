@@ -133,9 +133,11 @@ type Props = Pose & {
   faceHi?: boolean;
   /** leave the long hair off (lying down: it is drawn spread on the pillow instead) */
   noLongHair?: boolean;
+  /** something held in the right hand (drawn in the hand's own frame: the arm runs along +y to the shoulder) */
+  inHandR?: React.ReactNode;
 };
 
-export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, noLongHair = false, ...pose}) => {
+export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, noLongHair = false, inHandR, ...pose}) => {
   const o = OUTFIT[outfit];
   const walk = pose.walk ?? 0;
   const stride = pose.stride ?? (walk ? 0.45 : 0);
@@ -214,6 +216,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               <group key={s} position={[s * 0.25, 0.6, 0]} rotation={[base - s * swing * 0.8, 0, s * (0.1 + out)]} scale={[1, pose.armLength ?? 1, 1]}>
                 <mesh geometry={geo.limb} material={cloth(o.arm)} position={[0, -0.25, 0]} castShadow={cast} />
                 <mesh geometry={geo.hand} material={vinyl(o.hands)} position={[0, -0.5, 0]} castShadow={cast} />
+                {s === 1 && inHandR}
               </group>
             );
           })}

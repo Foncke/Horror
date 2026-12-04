@@ -526,7 +526,6 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   if (['told', 'pale', 'momline', 'react', 'turn', 'beside', 'reflection', 'smile'].includes(shot)) sonFace = 'fear';
   const inBed = !['told', 'pale', 'momline', 'react', 'turn', 'beside', 'reflection', 'smile', 'hallway', 'doorway'].includes(shot);
   const raising = shot === 'raise';
-  const checking = false;
   // standing: by the bed telling her, then in front of the mirror, turning round to face it
   const standYaw = shot === 'turn' ? lerp(SON_TO_MOM, Math.PI, turnAt(t)) : ['beside', 'reflection', 'smile'].includes(shot) ? Math.PI : shot === 'told' ? Math.PI - 0.2 : SON_TO_MOM;
 
@@ -552,25 +551,35 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       )}
       {inBed && !['hallway', 'tower'].includes(shot) && (
         <group position={SON_BED} rotation={[0, SON_BED_YAW, 0]}>
-          <Character outfit="sleeper" face={sonFace} faceHi sit armR={raising ? -1.35 : checking ? -0.95 : -0.15} armROut={raising ? -0.25 : checking ? -0.35 : 0} armL={checking ? -0.9 : -0.1} armLOut={checking ? -0.3 : 0} headPitch={checking ? 0.45 : 0} breathe={t} />
-          {(raising || checking) && (
-            // his phone: held up at the glass (camera app), then low in both hands (the photo)
-            <group position={raising ? [-0.22, 1.47, 0.55] : [-0.08, 1.0, 0.42]} rotation={raising ? [0.05, Math.PI - 0.5, 0] : [-1.05, Math.PI, 0]}>
-              <Box size={[0.085, 0.17, 0.012]} material={std('#2a2c34', 0.35, 0.5)} />
-              {/* the camera lens and flash on the back */}
-              <mesh position={[0.024, 0.06, -0.007]} rotation={[Math.PI / 2, 0, 0]} material={std('#050506', 0.2, 0.6)}>
-                <cylinderGeometry args={[0.009, 0.009, 0.004, 16]} />
-              </mesh>
-              <mesh position={[0.024, 0.035, -0.007]} material={shot === 'raise' && t >= cue.shutter && t < cue.shutter + 0.12 ? glow('#ffffff', 6) : std('#d8d0b0', 0.3)}>
-                <boxGeometry args={[0.008, 0.008, 0.002]} />
-              </mesh>
-              <mesh position={[0, 0, 0.0056]}>
-                <planeGeometry args={[0.072, 0.15]} />
-                <meshBasicMaterial map={photoTex()} toneMapped={false} color={raising ? '#555566' : '#ffffff'} />
-              </mesh>
-              {shot === 'raise' && t >= cue.shutter && t < cue.shutter + 0.12 && <pointLight position={[0, 0, -0.1]} intensity={3} distance={4} color="#ffffff" />}
-            </group>
-          )}
+          <Character
+            outfit="sleeper"
+            face={sonFace}
+            faceHi
+            sit
+            armR={raising ? -1.35 : -0.15}
+            armROut={raising ? -0.25 : 0}
+            armL={-0.1}
+            breathe={t}
+            inHandR={
+              raising ? (
+                // his phone, in his hand: the bottom edge in his grip, the screen towards him, the camera at the glass
+                <group position={[0, -0.53, 0.075]} rotation={[Math.PI / 2, Math.PI, 0]}>
+                  <Box size={[0.085, 0.17, 0.012]} material={std('#2a2c34', 0.35, 0.5)} />
+                  <mesh position={[0.024, 0.06, -0.007]} rotation={[Math.PI / 2, 0, 0]} material={std('#050506', 0.2, 0.6)}>
+                    <cylinderGeometry args={[0.009, 0.009, 0.004, 16]} />
+                  </mesh>
+                  <mesh position={[0.024, 0.035, -0.007]} material={t >= cue.shutter && t < cue.shutter + 0.12 ? glow('#ffffff', 6) : std('#d8d0b0', 0.3)}>
+                    <boxGeometry args={[0.008, 0.008, 0.002]} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.0065]}>
+                    <planeGeometry args={[0.077, 0.16]} />
+                    <meshBasicMaterial map={photoTex()} toneMapped={false} color="#555566" />
+                  </mesh>
+                  {t >= cue.shutter && t < cue.shutter + 0.12 && <pointLight position={[0, 0, -0.1]} intensity={3} distance={4} color="#ffffff" />}
+                </group>
+              ) : undefined
+            }
+          />
         </group>
       )}
       {['told', 'pale', 'momline', 'react'].includes(shot) && (
