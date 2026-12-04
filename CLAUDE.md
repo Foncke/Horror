@@ -256,3 +256,5 @@ Mix: city rumble, wind on the glass, a far siren, clock beep at 3:00, shutter, g
 letters are written, heartbeat (kept low: at -12 dB it drowned the lines), running feet and banging on her door, a riser
 into "two mothers" (the loudest hit), a sting on the smile, then digital silence before the whisper (asserted).
 Captions: only key words red (not "me"/"one", which also appear in other lines).
+Owner's fix (2026-12-04): his phone is held in his hand, not floating: `Character` has an optional `inHandR` slot drawn
+in the right hand's own frame (the arm runs along +y to the shoulder), so a prop follows the arm exactly.
