@@ -236,3 +236,23 @@ digital silence (asserted in mix.py), the whisper, cut, "NEVER CAMP ALONE." Toy 
 per frame and outside shadows are a shader layer inside the fabric; sleepers are `headOnly` at scale 0.8 (keep interior
 cameras ~1.1 m from heads). Mix: every line levelled (whispers 2.5 dB under), clear outside voice, noise-made crickets/fire,
 clean look-ahead limiter. Always transcribe the final soundtrack and check only the script's words are in it.
+
+## The mirror (thirteenth video: the woman at the 14th-floor window)
+`projects/mirror/` (script.txt with my accepted fixes, guide.md = owner's guide + casting, join_voices.py, mix.py),
+`src/videos/mirror/` (cues.ts, Room.tsx, Mirror.tsx), composition `Mirror`. `npm run mirror:render` → `out/Mirror.mp4`
+(86.8 s, 5,206 frames, 24.0 Mbps, ~263 MB); uploaded as `renders/Mirror.mp4`.
+Twist (my fix, accepted): the "window" is a mirror ("Honey… there's no window in your room. That's a mirror."). Voices
+(both read only the spoken text): Norbert narrates (a young man, outfit `sleeper`); Annie K is the mother, "LET ME IN."
+(her whisper from the glass, light glass treatment) and the last whisper "Which one is your mother?" (close, in total
+darkness). join_voices.py finds each line by speech recognition and lays them with Norbert's own pauses, plus `BEAT`
+gaps where the story needs room. New outfits in Character.tsx: `mom` (dusty-rose gown, long hair) and `pale` (the woman:
+grey-white skin, pale nightgown, long black hair, plain face). Her face: `stare`, then `gape` on "opened".
+The glass (Room.tsx `Glass`): a window frame with the city outside (towers with lit windows, the street 42 m below,
+the building's facade with a hole for the pane); condensation is a per-frame canvas (`fogTexture`) and "LET ME IN" is
+drawn stroke by stroke in three short rows so it fits the vertical frame. From "turn" on it is a real `Reflector` that
+also sees layer 1: the second mother (`mom`, calm then the glowing `grin` on "smiling") exists only on layer 1, behind his
+left shoulder, so she is only in the reflection. The photo he takes is an HTML phone overlay (the window empty).
+Mix: city rumble, wind on the glass, a far siren, clock beep at 3:00, shutter, glass creak, finger squeaks while the
+letters are written, heartbeat (kept low: at -12 dB it drowned the lines), running feet and banging on her door, a riser
+into "two mothers" (the loudest hit), a sting on the smile, then digital silence before the whisper (asserted).
+Captions: only key words red (not "me"/"one", which also appear in other lines).

@@ -43,6 +43,9 @@
     "tent:voice": "python3 projects/tent/join_voices.py",
     "tent:mix": "python3 projects/tent/mix.py",
     "tent:render": "remotion render NeverCampAlone out/NeverCampAlone.mp4",
+    "mirror:voice": "python3 projects/mirror/join_voices.py",
+    "mirror:mix": "python3 projects/mirror/mix.py",
+    "mirror:render": "remotion render Mirror out/Mirror.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },
