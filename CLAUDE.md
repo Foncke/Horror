@@ -275,3 +275,22 @@ captions sit in the black below it. Owner's direction: subtle static over the fi
 music lower from 15 s and gone by the friend's question, and a shadow for **one single frame** (`SHADOW_FRAME`, on
 "Nothing.": a black silhouette against the blinds; the owner's choice overrides the no-single-frame rule). Cut to black
 after "whispered:", digital silence, one slow breath, the whisper, black (both silences asserted in mix.py).
+
+## "The Pret" (fifteenth video: the Thai hungry ghost)
+`projects/pret/` (script.txt with my accepted fixes, guide.md = owner's timing + production notes, voice.mp3 = Declan Sage
+take 2, prep.py, mix.py), `src/videos/pret/` (cues.ts, Pret.tsx, Scene.tsx, PretFilm.tsx), composition `Pret`.
+`npm run pret:render` → `out/Pret.mp4` (97.4 s, 5,842 frames, 24.0 Mbps, 295 MB); uploaded as `renders/Pret.mp4`. One voice: Declan Sage ("Pret" said "prayt", close to the Thai เปรต). prep.py only
+adds 1.2 s of silence before the take and shifts the timings (the voice is otherwise untouched); the hook is made hushed in
+mix.py (the take isn't whispered). Same 3D painted look as Phi Pop/Krasue/Nang Tani (`Post` paint/grade) with a red-grey
+tint. The Pret (`Pret.tsx`) is ~14 m tall: its head and torso are **sculpted displaced meshes** (`headShape`: deep eye
+sockets with red pins of light, brow, sunken cheeks, a puckered pinhole mouth; `getTorsoGeo`: ribs, a belly sunk to the
+spine, spine and shoulder blades), limbs are tapered segments with knotted joints, huge jointed hands with black nails,
+a long ridged neck, lank hair kept off the face. Head pitch is absolute (`headPitch`), not added to the neck bend.
+Sets drawn one at a time: forest (trees with buttress roots and vines, ferns, banana trees, grey mist so it reads as a
+silhouette, a cleared sight line to where it rises), temple (ubosot with three roof tiers, chofa and naga bargeboards,
+chedis, bodhi tree, outer wall and tiered gate with red lanterns, offerings, kneeling villagers in a wai), the gates of
+hell (red glow, doors opening, a procession of Pret walking out towards us), and a lamp-lit room for the sins (greedy,
+cruel, a hand raised against his mother). Glitches last 3–6 frames (`GLITCHES`). Mix: wind, insects, a dark saw pad and
+a moaning formant choir, temple bells/gong, footfalls, the Pret's shriek (thin, high, wavering), hard cut to black and
+one boom as "WOULD YOU SURVIVE AN ENCOUNTER WITH A PRET?" appears. Keep the moon a crisp disc (a soft halo turns blotchy
+under the brush filter).

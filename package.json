@@ -49,6 +49,9 @@
     "news:voice": "python3 projects/news/join_voices.py",
     "news:mix": "python3 projects/news/mix.py",
     "news:render": "remotion render NewsTomorrow out/NewsTomorrow.mp4",
+    "pret:prep": "python3 projects/pret/prep.py",
+    "pret:mix": "python3 projects/pret/mix.py",
+    "pret:render": "remotion render Pret out/Pret.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

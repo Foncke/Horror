@@ -12,6 +12,7 @@ import {DURATION_FRAMES as NS_FRAMES, FPS as NS_FPS, NightShift} from './videos/
 import {DURATION_FRAMES as NCA_FRAMES, FPS as NCA_FPS, NeverCampAlone} from './videos/tent/NeverCampAlone';
 import {DURATION_FRAMES as MIR_FRAMES, FPS as MIR_FPS, MirrorFilm} from './videos/mirror/Mirror';
 import {DURATION_FRAMES as NEWS_FRAMES, FPS as NEWS_FPS, NewsFilm} from './videos/news/News';
+import {DURATION_FRAMES as PRET_FRAMES, FPS as PRET_FPS, PretFilm} from './videos/pret/PretFilm';
 import {DURATION_FRAMES as NT_FRAMES, FPS as NT_FPS, NangTani} from './videos/nangtani/NangTani';
 import {DURATION_FRAMES as THREE_AM_FRAMES, FPS as THREE_AM_FPS, ThreeAM} from './videos/3am/ThreeAM';
 
@@ -31,5 +32,6 @@ export const Root: React.FC = () => (
     <Composition id="NeverCampAlone" component={NeverCampAlone} durationInFrames={NCA_FRAMES} fps={NCA_FPS} width={1080} height={1920} />
     <Composition id="Mirror" component={MirrorFilm} durationInFrames={MIR_FRAMES} fps={MIR_FPS} width={1080} height={1920} />
     <Composition id="NewsTomorrow" component={NewsFilm} durationInFrames={NEWS_FRAMES} fps={NEWS_FPS} width={1080} height={1920} />
+    <Composition id="Pret" component={PretFilm} durationInFrames={PRET_FRAMES} fps={PRET_FPS} width={1080} height={1920} />
   </>
 );
