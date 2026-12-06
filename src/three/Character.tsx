@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, canvasTexture, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale' | 'reader';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -105,11 +105,12 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   // Never Camp Alone: Jack (an olive field jacket, jeans) and Mike (a grey hoodie, a dark beanie)
   jack: {skin: '#ebe2d6', body: '#56633a', arm: '#56633a', legs: '#2c3a52', hands: '#ebe2d6'},
   mike: {skin: '#e6dccf', body: '#6a6e74', arm: '#6a6e74', legs: '#25272c', hands: '#e6dccf'},
+  reader: {skin: '#ebe4da', body: '#6a6e74', arm: '#6a6e74', legs: '#202329', hands: '#ebe4da'},
   // the mirror: his mother (a dusty-rose dressing gown) and the woman in the glass (a pale nightgown, grey-white skin)
   mom: {skin: '#ecdfd2', body: '#8c5f6a', arm: '#8c5f6a', legs: '#3a2f35', hands: '#ecdfd2'},
   pale: {skin: '#cfd1cc', body: '#c4c6c0', arm: '#cfd1cc', legs: '#bfc1bb', hands: '#c9cbc5'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -238,7 +239,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               </mesh>
             </group>
           )}
-          {outfit === 'mike' && !headOnly && (
+          {(outfit === 'mike' || outfit === 'reader') && !headOnly && (
             <group>
               {/* the hood bunched at the neck, two drawstrings, a front pocket */}
               <mesh material={cloth('#5e6268')} position={[0, 0.58, -0.04]} rotation={[0.4, 0, 0]} scale={[1, 0.6, 0.9]}>

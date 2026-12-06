@@ -258,3 +258,20 @@ into "two mothers" (the loudest hit), a sting on the smile, then digital silence
 Captions: only key words red (not "me"/"one", which also appear in other lines).
 Owner's fix (2026-12-04): his phone is held in his hand, not floating: `Character` has an optional `inHandR` slot drawn
 in the right hand's own frame (the arm runs along +y to the shoulder), so a prop follows the arm exactly.
+
+## "The News Tomorrow" (fourteenth video: the article about his own death)
+`projects/news/` (script.txt with my accepted fixes, guide.md = owner's direction, join_voices.py, mix.py),
+`src/videos/news/` (cues.ts, Scene.tsx, News.tsx), composition `NewsTomorrow`. `npm run news:render` → `out/NewsTomorrow.mp4` (104.1 s, 6,248 frames, 24.0 Mbps, 316 MB); uploaded as `renders/NewsTomorrow.mp4`.
+Voices (owner, 2026-12-06): Norbert narrates; Chris is the best friend on the phone (lines 22, 25, speakerphone band in
+mix.py) and the last whisper (close, dry). Both takes read the whole script; Chris's also says "cut to black, no music, one
+slow breath" (never used). Toy look: outfit `reader` (new: grey hoodie like `mike` without the beanie, dark jeans), faces
+stare/smirk/fear (`faceHi`). Set: one dark studio apartment (bed with its headboard on the east wall, he sits up in the
+middle facing the front door; window with real blind slats that throw stripes; kitchenette, fridge, microwave clock
+2:47 → 2:51; front door with deadbolt and chain; glass of water on the nightstand). The phone screens are HTML (lock
+screen, "The Metro Ledger" article v1/v2, call screen, breaking-news banner); the 3D canvas is laid into the article's
+photo slot (`PHOTO`): a portrait set far away (`PORTRAIT`, daylight, brick wall) for v1, and the live view from behind
+him (`BEHIND_CAM`) for v2, which becomes the full-frame 'behind' shot. The phone is drawn at 0.8 scale and raised so the
+captions sit in the black below it. Owner's direction: subtle static over the first 15 s (changes every 2 frames), the
+music lower from 15 s and gone by the friend's question, and a shadow for **one single frame** (`SHADOW_FRAME`, on
+"Nothing.": a black silhouette against the blinds; the owner's choice overrides the no-single-frame rule). Cut to black
+after "whispered:", digital silence, one slow breath, the whisper, black (both silences asserted in mix.py).

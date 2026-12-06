@@ -46,6 +46,9 @@
     "mirror:voice": "python3 projects/mirror/join_voices.py",
     "mirror:mix": "python3 projects/mirror/mix.py",
     "mirror:render": "remotion render Mirror out/Mirror.mp4",
+    "news:voice": "python3 projects/news/join_voices.py",
+    "news:mix": "python3 projects/news/mix.py",
+    "news:render": "remotion render NewsTomorrow out/NewsTomorrow.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },
