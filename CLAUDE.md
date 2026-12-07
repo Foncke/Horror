@@ -294,3 +294,20 @@ cruel, a hand raised against his mother). Glitches last 3–6 frames (`GLITCHES`
 a moaning formant choir, temple bells/gong, footfalls, the Pret's shriek (thin, high, wavering), hard cut to black and
 one boom as "WOULD YOU SURVIVE AN ENCOUNTER WITH A PRET?" appears. Keep the moon a crisp disc (a soft halo turns blotchy
 under the brush filter).
+
+## "The Fifth Person" (sixteenth video: the woman in white in the photo)
+`projects/photo/` (script.txt with my accepted fixes, guide.md = owner's direction, voice.mp3 = Lauren - Immersive,
+Gripping Narrator, prep.py = 1 s lead-in only, mix.py), `src/videos/photo/` (cues.ts, Scene.tsx, PhotoFilm.tsx),
+composition `FifthPerson`. `npm run photo:render` → `out/FifthPerson.mp4` (104.4 s, 6,263 frames, 24.0 Mbps, 316 MB); uploaded as `renders/FifthPerson.mp4`.
+Fixes (owner accepted): the twist is the time ("taken at 3:16 AM. Her clock read 3:12."), not "tomorrow" (The News
+Tomorrow used that); the final photo is "the photograph from the abandoned house. Four people." Toy look: friends Mia
+(`hiker`), Sarah (`tenant`), Leo (`brother`), Jake (`jack`); new outfit `lady` (old-fashioned long white dress with a
+full skirt, grey-white skin) and a new `veil` prop on Character (a sheer veil over the whole face), both additions only.
+She is drawn at `WOMAN_SCALE` 1.2 (a head taller); her hand on Sarah's shoulder is a separate drawn arm (`ReachingArm`).
+The photographs are the 3D canvas laid into the phone's photo rect (P1 veiled behind them, P2 closer and grinning, P3 in
+Sarah's bedroom from the doorway, P4 Sarah asleep from directly above, P5 the house photo with her in Sarah's place).
+Photo cameras show the middle 3:4 of the 9:16 canvas, so their vertical fov is wide (82-92). Counting rings (1-5, then
+1-4) are projected from the heads (`project()`), fading before the zooms. The flash at the house reveals her silhouette
+for 0.14 s. Owner's direction: shutter on each zoom step towards her face, the final photo held 2 s, cut to black,
+"ALWAYS COUNT THE PEOPLE IN YOUR PHOTOS." The recogniser hears a phantom word where the final hit is cut off at the
+cut to black: it is not speech (the voice ends 2 s earlier).

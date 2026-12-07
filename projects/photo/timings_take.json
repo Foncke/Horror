@@ -1,0 +1,1570 @@
+{
+ "duration": 97.881,
+ "lines": [
+  {
+   "text": "Four friends took a photograph together at an abandoned house.",
+   "start": 0.0,
+   "end": 3.57
+  },
+  {
+   "text": "When they looked at the picture, there were five people.",
+   "start": 3.8,
+   "end": 6.92
+  },
+  {
+   "text": "The fifth person was standing directly behind them.",
+   "start": 7.2,
+   "end": 10.5
+  },
+  {
+   "text": "And nobody remembered seeing her.",
+   "start": 10.72,
+   "end": 12.95
+  },
+  {
+   "text": "They laughed at first, thinking it was a stranger walking past.",
+   "start": 13.28,
+   "end": 16.81
+  },
+  {
+   "text": "But when they zoomed in, something felt wrong.",
+   "start": 17.271,
+   "end": 20.32
+  },
+  {
+   "text": "The woman was wearing an old-fashioned white dress.",
+   "start": 20.671,
+   "end": 23.96
+  },
+  {
+   "text": "Her face was completely hidden.",
+   "start": 24.191,
+   "end": 26.4
+  },
+  {
+   "text": "And she was holding the shoulder of one of the friends.",
+   "start": 26.631,
+   "end": 29.58
+  },
+  {
+   "text": "A girl named Sarah.",
+   "start": 29.911,
+   "end": 31.28
+  },
+  {
+   "text": "Sarah immediately deleted the photograph.",
+   "start": 31.831,
+   "end": 34.42
+  },
+  {
+   "text": "But that night, she received a message from an unknown number.",
+   "start": 34.856,
+   "end": 38.4
+  },
+  {
+   "text": "It was the same photograph.",
+   "start": 38.736,
+   "end": 40.73
+  },
+  {
+   "text": "Except this time...",
+   "start": 40.976,
+   "end": 42.3
+  },
+  {
+   "text": "The woman was standing closer.",
+   "start": 42.456,
+   "end": 44.42
+  },
+  {
+   "text": "And her face was visible.",
+   "start": 44.616,
+   "end": 46.23
+  },
+  {
+   "text": "She was smiling.",
+   "start": 46.656,
+   "end": 47.68
+  },
+  {
+   "text": "Sarah called her friends.",
+   "start": 48.376,
+   "end": 49.89
+  },
+  {
+   "text": "Nobody answered.",
+   "start": 50.199,
+   "end": 51.15
+  },
+  {
+   "text": "Then another photograph arrived.",
+   "start": 51.639,
+   "end": 53.74
+  },
+  {
+   "text": "This time, the woman was standing inside Sarah's bedroom.",
+   "start": 54.039,
+   "end": 57.82
+  },
+  {
+   "text": "Sarah dropped her phone.",
+   "start": 58.199,
+   "end": 59.63
+  },
+  {
+   "text": "She looked around.",
+   "start": 59.799,
+   "end": 60.84
+  },
+  {
+   "text": "The room was empty.",
+   "start": 61.079,
+   "end": 62.3
+  },
+  {
+   "text": "Then came another notification.",
+   "start": 62.799,
+   "end": 64.99
+  },
+  {
+   "text": "A new photograph.",
+   "start": 65.278,
+   "end": 66.42
+  },
+  {
+   "text": "It showed Sarah sleeping in her bed.",
+   "start": 66.638,
+   "end": 68.84
+  },
+  {
+   "text": "Taken from directly above her.",
+   "start": 69.198,
+   "end": 71.518
+  },
+  {
+   "text": "She ran out of the bedroom screaming.",
+   "start": 71.518,
+   "end": 73.71
+  },
+  {
+   "text": "But the strangest part wasn't the photograph.",
+   "start": 73.918,
+   "end": 76.49
+  },
+  {
+   "text": "It was the time.",
+   "start": 76.798,
+   "end": 77.91
+  },
+  {
+   "text": "The picture had been taken at 3:16 AM.",
+   "start": 78.078,
+   "end": 81.51
+  },
+  {
+   "text": "Her clock read 3:12.",
+   "start": 81.889,
+   "end": 83.57
+  },
+  {
+   "text": "The next morning, her friends received one final photograph.",
+   "start": 84.009,
+   "end": 87.89
+  },
+  {
+   "text": "It was the photograph from the abandoned house.",
+   "start": 88.169,
+   "end": 90.78
+  },
+  {
+   "text": "Four people.",
+   "start": 91.249,
+   "end": 92.18
+  },
+  {
+   "text": "Sarah was gone.",
+   "start": 92.609,
+   "end": 93.98
+  },
+  {
+   "text": "And the woman in white...",
+   "start": 94.249,
+   "end": 95.53
+  },
+  {
+   "text": "Was standing in her place.",
+   "start": 95.809,
+   "end": 97.57
+  }
+ ],
+ "words": [
+  {
+   "text": "Four",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "text": "friends",
+   "line": 0,
+   "start": 0.36,
+   "end": 0.8
+  },
+  {
+   "text": "took",
+   "line": 0,
+   "start": 0.8,
+   "end": 1.0
+  },
+  {
+   "text": "a",
+   "line": 0,
+   "start": 1.0,
+   "end": 1.12
+  },
+  {
+   "text": "photograph",
+   "line": 0,
+   "start": 1.12,
+   "end": 1.76
+  },
+  {
+   "text": "together",
+   "line": 0,
+   "start": 1.76,
+   "end": 2.2
+  },
+  {
+   "text": "at",
+   "line": 0,
+   "start": 2.2,
+   "end": 2.32
+  },
+  {
+   "text": "an",
+   "line": 0,
+   "start": 2.32,
+   "end": 2.52
+  },
+  {
+   "text": "abandoned",
+   "line": 0,
+   "start": 2.52,
+   "end": 3.2
+  },
+  {
+   "text": "house.",
+   "line": 0,
+   "start": 3.2,
+   "end": 3.57
+  },
+  {
+   "text": "When",
+   "line": 1,
+   "start": 3.8,
+   "end": 4.08
+  },
+  {
+   "text": "they",
+   "line": 1,
+   "start": 4.08,
+   "end": 4.32
+  },
+  {
+   "text": "looked",
+   "line": 1,
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "at",
+   "line": 1,
+   "start": 4.64,
+   "end": 4.76
+  },
+  {
+   "text": "the",
+   "line": 1,
+   "start": 4.72,
+   "end": 4.92
+  },
+  {
+   "text": "picture,",
+   "line": 1,
+   "start": 4.92,
+   "end": 5.39
+  },
+  {
+   "text": "there",
+   "line": 1,
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "text": "were",
+   "line": 1,
+   "start": 5.76,
+   "end": 6.08
+  },
+  {
+   "text": "five",
+   "line": 1,
+   "start": 6.08,
+   "end": 6.6
+  },
+  {
+   "text": "people.",
+   "line": 1,
+   "start": 6.6,
+   "end": 6.92
+  },
+  {
+   "text": "The",
+   "line": 2,
+   "start": 7.2,
+   "end": 7.52
+  },
+  {
+   "text": "fifth",
+   "line": 2,
+   "start": 7.52,
+   "end": 8.08
+  },
+  {
+   "text": "person",
+   "line": 2,
+   "start": 8.08,
+   "end": 8.48
+  },
+  {
+   "text": "was",
+   "line": 2,
+   "start": 8.48,
+   "end": 8.72
+  },
+  {
+   "text": "standing",
+   "line": 2,
+   "start": 8.72,
+   "end": 9.2
+  },
+  {
+   "text": "directly",
+   "line": 2,
+   "start": 9.2,
+   "end": 9.88
+  },
+  {
+   "text": "behind",
+   "line": 2,
+   "start": 9.88,
+   "end": 10.36
+  },
+  {
+   "text": "them.",
+   "line": 2,
+   "start": 10.36,
+   "end": 10.5
+  },
+  {
+   "text": "And",
+   "line": 3,
+   "start": 10.72,
+   "end": 11.04
+  },
+  {
+   "text": "nobody",
+   "line": 3,
+   "start": 11.04,
+   "end": 11.68
+  },
+  {
+   "text": "remembered",
+   "line": 3,
+   "start": 11.68,
+   "end": 12.32
+  },
+  {
+   "text": "seeing",
+   "line": 3,
+   "start": 12.32,
+   "end": 12.76
+  },
+  {
+   "text": "her.",
+   "line": 3,
+   "start": 12.76,
+   "end": 12.95
+  },
+  {
+   "text": "They",
+   "line": 4,
+   "start": 13.28,
+   "end": 13.68
+  },
+  {
+   "text": "laughed",
+   "line": 4,
+   "start": 13.68,
+   "end": 14.08
+  },
+  {
+   "text": "at",
+   "line": 4,
+   "start": 14.08,
+   "end": 14.28
+  },
+  {
+   "text": "first,",
+   "line": 4,
+   "start": 14.28,
+   "end": 14.68
+  },
+  {
+   "text": "thinking",
+   "line": 4,
+   "start": 14.68,
+   "end": 15.08
+  },
+  {
+   "text": "it",
+   "line": 4,
+   "start": 15.08,
+   "end": 15.24
+  },
+  {
+   "text": "was",
+   "line": 4,
+   "start": 15.24,
+   "end": 15.36
+  },
+  {
+   "text": "a",
+   "line": 4,
+   "start": 15.36,
+   "end": 15.52
+  },
+  {
+   "text": "stranger",
+   "line": 4,
+   "start": 15.52,
+   "end": 16.04
+  },
+  {
+   "text": "walking",
+   "line": 4,
+   "start": 16.04,
+   "end": 16.48
+  },
+  {
+   "text": "past.",
+   "line": 4,
+   "start": 16.48,
+   "end": 16.81
+  },
+  {
+   "text": "But",
+   "line": 5,
+   "start": 17.271,
+   "end": 17.431
+  },
+  {
+   "text": "when",
+   "line": 5,
+   "start": 17.431,
+   "end": 17.631
+  },
+  {
+   "text": "they",
+   "line": 5,
+   "start": 17.631,
+   "end": 17.831
+  },
+  {
+   "text": "zoomed",
+   "line": 5,
+   "start": 17.831,
+   "end": 18.311
+  },
+  {
+   "text": "in,",
+   "line": 5,
+   "start": 18.311,
+   "end": 18.58
+  },
+  {
+   "text": "something",
+   "line": 5,
+   "start": 18.871,
+   "end": 19.36
+  },
+  {
+   "text": "felt",
+   "line": 5,
+   "start": 19.511,
+   "end": 19.911
+  },
+  {
+   "text": "wrong.",
+   "line": 5,
+   "start": 19.911,
+   "end": 20.32
+  },
+  {
+   "text": "The",
+   "line": 6,
+   "start": 20.671,
+   "end": 21.071
+  },
+  {
+   "text": "woman",
+   "line": 6,
+   "start": 21.071,
+   "end": 21.431
+  },
+  {
+   "text": "was",
+   "line": 6,
+   "start": 21.431,
+   "end": 21.711
+  },
+  {
+   "text": "wearing",
+   "line": 6,
+   "start": 21.711,
+   "end": 22.071
+  },
+  {
+   "text": "an",
+   "line": 6,
+   "start": 22.071,
+   "end": 22.351
+  },
+  {
+   "text": "old-fashioned",
+   "line": 6,
+   "start": 22.351,
+   "end": 23.231
+  },
+  {
+   "text": "white",
+   "line": 6,
+   "start": 23.231,
+   "end": 23.551
+  },
+  {
+   "text": "dress.",
+   "line": 6,
+   "start": 23.551,
+   "end": 23.96
+  },
+  {
+   "text": "Her",
+   "line": 7,
+   "start": 24.191,
+   "end": 24.551
+  },
+  {
+   "text": "face",
+   "line": 7,
+   "start": 24.551,
+   "end": 24.951
+  },
+  {
+   "text": "was",
+   "line": 7,
+   "start": 24.951,
+   "end": 25.231
+  },
+  {
+   "text": "completely",
+   "line": 7,
+   "start": 25.231,
+   "end": 26.031
+  },
+  {
+   "text": "hidden.",
+   "line": 7,
+   "start": 26.031,
+   "end": 26.4
+  },
+  {
+   "text": "And",
+   "line": 8,
+   "start": 26.631,
+   "end": 26.871
+  },
+  {
+   "text": "she",
+   "line": 8,
+   "start": 26.871,
+   "end": 27.111
+  },
+  {
+   "text": "was",
+   "line": 8,
+   "start": 27.111,
+   "end": 27.311
+  },
+  {
+   "text": "holding",
+   "line": 8,
+   "start": 27.311,
+   "end": 27.751
+  },
+  {
+   "text": "the",
+   "line": 8,
+   "start": 27.751,
+   "end": 27.991
+  },
+  {
+   "text": "shoulder",
+   "line": 8,
+   "start": 27.991,
+   "end": 28.471
+  },
+  {
+   "text": "of",
+   "line": 8,
+   "start": 28.471,
+   "end": 28.631
+  },
+  {
+   "text": "one",
+   "line": 8,
+   "start": 28.631,
+   "end": 28.871
+  },
+  {
+   "text": "of",
+   "line": 8,
+   "start": 28.871,
+   "end": 28.991
+  },
+  {
+   "text": "the",
+   "line": 8,
+   "start": 28.991,
+   "end": 29.151
+  },
+  {
+   "text": "friends.",
+   "line": 8,
+   "start": 29.151,
+   "end": 29.58
+  },
+  {
+   "text": "A",
+   "line": 9,
+   "start": 29.911,
+   "end": 30.151
+  },
+  {
+   "text": "girl",
+   "line": 9,
+   "start": 30.151,
+   "end": 30.511
+  },
+  {
+   "text": "named",
+   "line": 9,
+   "start": 30.511,
+   "end": 30.951
+  },
+  {
+   "text": "Sarah.",
+   "line": 9,
+   "start": 30.951,
+   "end": 31.28
+  },
+  {
+   "text": "Sarah",
+   "line": 10,
+   "start": 31.831,
+   "end": 32.511
+  },
+  {
+   "text": "immediately",
+   "line": 10,
+   "start": 32.511,
+   "end": 33.311
+  },
+  {
+   "text": "deleted",
+   "line": 10,
+   "start": 33.311,
+   "end": 33.711
+  },
+  {
+   "text": "the",
+   "line": 10,
+   "start": 33.711,
+   "end": 33.831
+  },
+  {
+   "text": "photograph.",
+   "line": 10,
+   "start": 33.831,
+   "end": 34.42
+  },
+  {
+   "text": "But",
+   "line": 11,
+   "start": 34.856,
+   "end": 35.056
+  },
+  {
+   "text": "that",
+   "line": 11,
+   "start": 35.056,
+   "end": 35.376
+  },
+  {
+   "text": "night,",
+   "line": 11,
+   "start": 35.376,
+   "end": 35.65
+  },
+  {
+   "text": "she",
+   "line": 11,
+   "start": 35.776,
+   "end": 36.016
+  },
+  {
+   "text": "received",
+   "line": 11,
+   "start": 36.016,
+   "end": 36.536
+  },
+  {
+   "text": "a",
+   "line": 11,
+   "start": 36.536,
+   "end": 36.696
+  },
+  {
+   "text": "message",
+   "line": 11,
+   "start": 36.696,
+   "end": 37.176
+  },
+  {
+   "text": "from",
+   "line": 11,
+   "start": 37.176,
+   "end": 37.336
+  },
+  {
+   "text": "an",
+   "line": 11,
+   "start": 37.336,
+   "end": 37.496
+  },
+  {
+   "text": "unknown",
+   "line": 11,
+   "start": 37.496,
+   "end": 38.056
+  },
+  {
+   "text": "number.",
+   "line": 11,
+   "start": 38.056,
+   "end": 38.4
+  },
+  {
+   "text": "It",
+   "line": 12,
+   "start": 38.736,
+   "end": 39.056
+  },
+  {
+   "text": "was",
+   "line": 12,
+   "start": 39.056,
+   "end": 39.256
+  },
+  {
+   "text": "the",
+   "line": 12,
+   "start": 39.256,
+   "end": 39.536
+  },
+  {
+   "text": "same",
+   "line": 12,
+   "start": 39.536,
+   "end": 39.936
+  },
+  {
+   "text": "photograph.",
+   "line": 12,
+   "start": 39.936,
+   "end": 40.73
+  },
+  {
+   "text": "Except",
+   "line": 13,
+   "start": 40.976,
+   "end": 41.656
+  },
+  {
+   "text": "this",
+   "line": 13,
+   "start": 41.656,
+   "end": 41.976
+  },
+  {
+   "text": "time...",
+   "line": 13,
+   "start": 41.976,
+   "end": 42.3
+  },
+  {
+   "text": "The",
+   "line": 14,
+   "start": 42.456,
+   "end": 42.816
+  },
+  {
+   "text": "woman",
+   "line": 14,
+   "start": 42.816,
+   "end": 43.176
+  },
+  {
+   "text": "was",
+   "line": 14,
+   "start": 43.176,
+   "end": 43.416
+  },
+  {
+   "text": "standing",
+   "line": 14,
+   "start": 43.416,
+   "end": 43.976
+  },
+  {
+   "text": "closer.",
+   "line": 14,
+   "start": 43.976,
+   "end": 44.42
+  },
+  {
+   "text": "And",
+   "line": 15,
+   "start": 44.616,
+   "end": 44.896
+  },
+  {
+   "text": "her",
+   "line": 15,
+   "start": 44.896,
+   "end": 45.176
+  },
+  {
+   "text": "face",
+   "line": 15,
+   "start": 45.176,
+   "end": 45.496
+  },
+  {
+   "text": "was",
+   "line": 15,
+   "start": 45.496,
+   "end": 45.816
+  },
+  {
+   "text": "visible.",
+   "line": 15,
+   "start": 45.816,
+   "end": 46.23
+  },
+  {
+   "text": "She",
+   "line": 16,
+   "start": 46.656,
+   "end": 46.976
+  },
+  {
+   "text": "was",
+   "line": 16,
+   "start": 46.976,
+   "end": 47.256
+  },
+  {
+   "text": "smiling.",
+   "line": 16,
+   "start": 47.256,
+   "end": 47.68
+  },
+  {
+   "text": "Sarah",
+   "line": 17,
+   "start": 48.376,
+   "end": 48.896
+  },
+  {
+   "text": "called",
+   "line": 17,
+   "start": 48.896,
+   "end": 49.296
+  },
+  {
+   "text": "her",
+   "line": 17,
+   "start": 49.296,
+   "end": 49.576
+  },
+  {
+   "text": "friends.",
+   "line": 17,
+   "start": 49.576,
+   "end": 49.89
+  },
+  {
+   "text": "Nobody",
+   "line": 18,
+   "start": 50.199,
+   "end": 50.839
+  },
+  {
+   "text": "answered.",
+   "line": 18,
+   "start": 50.839,
+   "end": 51.15
+  },
+  {
+   "text": "Then",
+   "line": 19,
+   "start": 51.639,
+   "end": 52.119
+  },
+  {
+   "text": "another",
+   "line": 19,
+   "start": 52.119,
+   "end": 52.599
+  },
+  {
+   "text": "photograph",
+   "line": 19,
+   "start": 52.599,
+   "end": 53.359
+  },
+  {
+   "text": "arrived.",
+   "line": 19,
+   "start": 53.359,
+   "end": 53.74
+  },
+  {
+   "text": "This",
+   "line": 20,
+   "start": 54.039,
+   "end": 54.439
+  },
+  {
+   "text": "time,",
+   "line": 20,
+   "start": 54.439,
+   "end": 54.839
+  },
+  {
+   "text": "the",
+   "line": 20,
+   "start": 54.839,
+   "end": 54.959
+  },
+  {
+   "text": "woman",
+   "line": 20,
+   "start": 55.119,
+   "end": 55.479
+  },
+  {
+   "text": "was",
+   "line": 20,
+   "start": 55.479,
+   "end": 55.679
+  },
+  {
+   "text": "standing",
+   "line": 20,
+   "start": 55.679,
+   "end": 56.239
+  },
+  {
+   "text": "inside",
+   "line": 20,
+   "start": 56.239,
+   "end": 56.759
+  },
+  {
+   "text": "Sarah's",
+   "line": 20,
+   "start": 56.759,
+   "end": 57.319
+  },
+  {
+   "text": "bedroom.",
+   "line": 20,
+   "start": 57.319,
+   "end": 57.82
+  },
+  {
+   "text": "Sarah",
+   "line": 21,
+   "start": 58.199,
+   "end": 58.759
+  },
+  {
+   "text": "dropped",
+   "line": 21,
+   "start": 58.759,
+   "end": 59.159
+  },
+  {
+   "text": "her",
+   "line": 21,
+   "start": 59.159,
+   "end": 59.319
+  },
+  {
+   "text": "phone.",
+   "line": 21,
+   "start": 59.319,
+   "end": 59.63
+  },
+  {
+   "text": "She",
+   "line": 22,
+   "start": 59.799,
+   "end": 60.119
+  },
+  {
+   "text": "looked",
+   "line": 22,
+   "start": 60.119,
+   "end": 60.439
+  },
+  {
+   "text": "around.",
+   "line": 22,
+   "start": 60.439,
+   "end": 60.84
+  },
+  {
+   "text": "The",
+   "line": 23,
+   "start": 61.079,
+   "end": 61.359
+  },
+  {
+   "text": "room",
+   "line": 23,
+   "start": 61.359,
+   "end": 61.719
+  },
+  {
+   "text": "was",
+   "line": 23,
+   "start": 61.719,
+   "end": 61.959
+  },
+  {
+   "text": "empty.",
+   "line": 23,
+   "start": 61.959,
+   "end": 62.3
+  },
+  {
+   "text": "Then",
+   "line": 24,
+   "start": 62.799,
+   "end": 63.239
+  },
+  {
+   "text": "came",
+   "line": 24,
+   "start": 63.239,
+   "end": 63.639
+  },
+  {
+   "text": "another",
+   "line": 24,
+   "start": 63.639,
+   "end": 64.119
+  },
+  {
+   "text": "notification.",
+   "line": 24,
+   "start": 64.119,
+   "end": 64.99
+  },
+  {
+   "text": "A",
+   "line": 25,
+   "start": 65.278,
+   "end": 65.438
+  },
+  {
+   "text": "new",
+   "line": 25,
+   "start": 65.438,
+   "end": 65.718
+  },
+  {
+   "text": "photograph.",
+   "line": 25,
+   "start": 65.718,
+   "end": 66.42
+  },
+  {
+   "text": "It",
+   "line": 26,
+   "start": 66.638,
+   "end": 66.918
+  },
+  {
+   "text": "showed",
+   "line": 26,
+   "start": 66.918,
+   "end": 67.358
+  },
+  {
+   "text": "Sarah",
+   "line": 26,
+   "start": 67.358,
+   "end": 67.758
+  },
+  {
+   "text": "sleeping",
+   "line": 26,
+   "start": 67.758,
+   "end": 68.318
+  },
+  {
+   "text": "in",
+   "line": 26,
+   "start": 68.318,
+   "end": 68.478
+  },
+  {
+   "text": "her",
+   "line": 26,
+   "start": 68.478,
+   "end": 68.638
+  },
+  {
+   "text": "bed.",
+   "line": 26,
+   "start": 68.638,
+   "end": 68.84
+  },
+  {
+   "text": "Taken",
+   "line": 27,
+   "start": 69.198,
+   "end": 69.638
+  },
+  {
+   "text": "from",
+   "line": 27,
+   "start": 69.638,
+   "end": 69.918
+  },
+  {
+   "text": "directly",
+   "line": 27,
+   "start": 69.918,
+   "end": 70.598
+  },
+  {
+   "text": "above",
+   "line": 27,
+   "start": 70.598,
+   "end": 71.118
+  },
+  {
+   "text": "her.",
+   "line": 27,
+   "start": 71.118,
+   "end": 71.518
+  },
+  {
+   "text": "She",
+   "line": 28,
+   "start": 71.518,
+   "end": 71.838
+  },
+  {
+   "text": "ran",
+   "line": 28,
+   "start": 71.838,
+   "end": 72.158
+  },
+  {
+   "text": "out",
+   "line": 28,
+   "start": 72.158,
+   "end": 72.358
+  },
+  {
+   "text": "of",
+   "line": 28,
+   "start": 72.358,
+   "end": 72.478
+  },
+  {
+   "text": "the",
+   "line": 28,
+   "start": 72.478,
+   "end": 72.598
+  },
+  {
+   "text": "bedroom",
+   "line": 28,
+   "start": 72.558,
+   "end": 73.118
+  },
+  {
+   "text": "screaming.",
+   "line": 28,
+   "start": 73.118,
+   "end": 73.71
+  },
+  {
+   "text": "But",
+   "line": 29,
+   "start": 73.918,
+   "end": 74.158
+  },
+  {
+   "text": "the",
+   "line": 29,
+   "start": 74.158,
+   "end": 74.398
+  },
+  {
+   "text": "strangest",
+   "line": 29,
+   "start": 74.398,
+   "end": 75.038
+  },
+  {
+   "text": "part",
+   "line": 29,
+   "start": 75.038,
+   "end": 75.318
+  },
+  {
+   "text": "wasn't",
+   "line": 29,
+   "start": 75.318,
+   "end": 75.678
+  },
+  {
+   "text": "the",
+   "line": 29,
+   "start": 75.678,
+   "end": 75.838
+  },
+  {
+   "text": "photograph.",
+   "line": 29,
+   "start": 75.838,
+   "end": 76.49
+  },
+  {
+   "text": "It",
+   "line": 30,
+   "start": 76.798,
+   "end": 77.038
+  },
+  {
+   "text": "was",
+   "line": 30,
+   "start": 77.038,
+   "end": 77.238
+  },
+  {
+   "text": "the",
+   "line": 30,
+   "start": 77.238,
+   "end": 77.518
+  },
+  {
+   "text": "time.",
+   "line": 30,
+   "start": 77.518,
+   "end": 77.91
+  },
+  {
+   "text": "The",
+   "line": 31,
+   "start": 78.078,
+   "end": 78.438
+  },
+  {
+   "text": "picture",
+   "line": 31,
+   "start": 78.438,
+   "end": 78.958
+  },
+  {
+   "text": "had",
+   "line": 31,
+   "start": 78.958,
+   "end": 79.118
+  },
+  {
+   "text": "been",
+   "line": 31,
+   "start": 79.118,
+   "end": 79.318
+  },
+  {
+   "text": "taken",
+   "line": 31,
+   "start": 79.318,
+   "end": 79.718
+  },
+  {
+   "text": "at",
+   "line": 31,
+   "start": 79.718,
+   "end": 79.85
+  },
+  {
+   "text": "3:16",
+   "line": 31,
+   "start": 79.958,
+   "end": 81.078
+  },
+  {
+   "text": "AM.",
+   "line": 31,
+   "start": 81.078,
+   "end": 81.51
+  },
+  {
+   "text": "Her",
+   "line": 32,
+   "start": 81.889,
+   "end": 82.169
+  },
+  {
+   "text": "clock",
+   "line": 32,
+   "start": 82.169,
+   "end": 82.51
+  },
+  {
+   "text": "read",
+   "line": 32,
+   "start": 82.609,
+   "end": 83.009
+  },
+  {
+   "text": "3:12.",
+   "line": 32,
+   "start": 83.009,
+   "end": 83.57
+  },
+  {
+   "text": "The",
+   "line": 33,
+   "start": 84.009,
+   "end": 84.369
+  },
+  {
+   "text": "next",
+   "line": 33,
+   "start": 84.369,
+   "end": 84.769
+  },
+  {
+   "text": "morning,",
+   "line": 33,
+   "start": 84.769,
+   "end": 85.2
+  },
+  {
+   "text": "her",
+   "line": 33,
+   "start": 85.249,
+   "end": 85.529
+  },
+  {
+   "text": "friends",
+   "line": 33,
+   "start": 85.529,
+   "end": 85.889
+  },
+  {
+   "text": "received",
+   "line": 33,
+   "start": 85.889,
+   "end": 86.489
+  },
+  {
+   "text": "one",
+   "line": 33,
+   "start": 86.489,
+   "end": 86.769
+  },
+  {
+   "text": "final",
+   "line": 33,
+   "start": 86.769,
+   "end": 87.249
+  },
+  {
+   "text": "photograph.",
+   "line": 33,
+   "start": 87.249,
+   "end": 87.89
+  },
+  {
+   "text": "It",
+   "line": 34,
+   "start": 88.169,
+   "end": 88.449
+  },
+  {
+   "text": "was",
+   "line": 34,
+   "start": 88.449,
+   "end": 88.569
+  },
+  {
+   "text": "the",
+   "line": 34,
+   "start": 88.569,
+   "end": 88.729
+  },
+  {
+   "text": "photograph",
+   "line": 34,
+   "start": 88.729,
+   "end": 89.489
+  },
+  {
+   "text": "from",
+   "line": 34,
+   "start": 89.489,
+   "end": 89.649
+  },
+  {
+   "text": "the",
+   "line": 34,
+   "start": 89.649,
+   "end": 89.769
+  },
+  {
+   "text": "abandoned",
+   "line": 34,
+   "start": 89.769,
+   "end": 90.489
+  },
+  {
+   "text": "house.",
+   "line": 34,
+   "start": 90.489,
+   "end": 90.78
+  },
+  {
+   "text": "Four",
+   "line": 35,
+   "start": 91.249,
+   "end": 91.809
+  },
+  {
+   "text": "people.",
+   "line": 35,
+   "start": 91.809,
+   "end": 92.18
+  },
+  {
+   "text": "Sarah",
+   "line": 36,
+   "start": 92.609,
+   "end": 93.329
+  },
+  {
+   "text": "was",
+   "line": 36,
+   "start": 93.329,
+   "end": 93.649
+  },
+  {
+   "text": "gone.",
+   "line": 36,
+   "start": 93.649,
+   "end": 93.98
+  },
+  {
+   "text": "And",
+   "line": 37,
+   "start": 94.249,
+   "end": 94.449
+  },
+  {
+   "text": "the",
+   "line": 37,
+   "start": 94.449,
+   "end": 94.689
+  },
+  {
+   "text": "woman",
+   "line": 37,
+   "start": 94.689,
+   "end": 95.049
+  },
+  {
+   "text": "in",
+   "line": 37,
+   "start": 95.049,
+   "end": 95.249
+  },
+  {
+   "text": "white...",
+   "line": 37,
+   "start": 95.249,
+   "end": 95.53
+  },
+  {
+   "text": "Was",
+   "line": 38,
+   "start": 95.809,
+   "end": 96.129
+  },
+  {
+   "text": "standing",
+   "line": 38,
+   "start": 96.129,
+   "end": 96.729
+  },
+  {
+   "text": "in",
+   "line": 38,
+   "start": 96.729,
+   "end": 96.929
+  },
+  {
+   "text": "her",
+   "line": 38,
+   "start": 96.929,
+   "end": 97.209
+  },
+  {
+   "text": "place.",
+   "line": 38,
+   "start": 97.209,
+   "end": 97.57
+  }
+ ]
+}

@@ -52,6 +52,9 @@
     "pret:prep": "python3 projects/pret/prep.py",
     "pret:mix": "python3 projects/pret/mix.py",
     "pret:render": "remotion render Pret out/Pret.mp4",
+    "photo:prep": "python3 projects/photo/prep.py",
+    "photo:mix": "python3 projects/photo/mix.py",
+    "photo:render": "remotion render FifthPerson out/FifthPerson.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

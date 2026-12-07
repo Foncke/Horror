@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, canvasTexture, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale' | 'reader';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale' | 'reader' | 'lady';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -109,14 +109,16 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   // the mirror: his mother (a dusty-rose dressing gown) and the woman in the glass (a pale nightgown, grey-white skin)
   mom: {skin: '#ecdfd2', body: '#8c5f6a', arm: '#8c5f6a', legs: '#3a2f35', hands: '#ecdfd2'},
   pale: {skin: '#cfd1cc', body: '#c4c6c0', arm: '#cfd1cc', legs: '#bfc1bb', hands: '#c9cbc5'},
+  // the fifth person in the photo: an old-fashioned long white dress (high collar, long sleeves), grey-white skin
+  lady: {skin: '#d4d4ce', body: '#e6e1d4', arm: '#e6e1d4', legs: '#ddd7c8', hands: '#cfcfc9'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14', lady: '#0b0a0a'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
-const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true, sis: true, tenant: true, drowned: true, mom: true, pale: true};
+const GIRLY: Partial<Record<Outfit, boolean>> = {pajamas: true, double: true, hiker: true, mimic: true, sis: true, tenant: true, drowned: true, mom: true, pale: true, lady: true};
 /** Grown women: long hair, but no hair bow. */
-const NO_BOW: Partial<Record<Outfit, boolean>> = {tenant: true, drowned: true, mom: true, pale: true};
+const NO_BOW: Partial<Record<Outfit, boolean>> = {tenant: true, drowned: true, mom: true, pale: true, lady: true};
 /** Police officers: cap, badge, shoulder radio, duty belt. */
 const POLICE: Partial<Record<Outfit, boolean>> = {officer: true, officer2: true};
 
@@ -136,9 +138,11 @@ type Props = Pose & {
   noLongHair?: boolean;
   /** something held in the right hand (drawn in the hand's own frame: the arm runs along +y to the shoulder) */
   inHandR?: React.ReactNode;
+  /** a sheer white veil over the whole face (the face is hidden) */
+  veil?: boolean;
 };
 
-export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, noLongHair = false, inHandR, ...pose}) => {
+export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0, 0, 0], rotationY = 0, faceGlow = 0, faceOpacity = 1, shadows = true, headOnly = false, faceHi = false, noLongHair = false, inHandR, veil = false, ...pose}) => {
   const o = OUTFIT[outfit];
   const walk = pose.walk ?? 0;
   const stride = pose.stride ?? (walk ? 0.45 : 0);
@@ -150,7 +154,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
   const hunch = pose.hunch ?? 0;
 
   const faceMat = useMemo(() => {
-    const girlyFace = (GIRLY[outfit] ?? false) && outfit !== 'drowned' && outfit !== 'pale';
+    const girlyFace = (GIRLY[outfit] ?? false) && outfit !== 'drowned' && outfit !== 'pale' && outfit !== 'lady';
     const tex = faceHi ? faceTextureHi(face, girlyFace) : faceTexture(face, girlyFace);
     if (face === 'grin') {
       return new THREE.MeshStandardMaterial({
@@ -179,6 +183,20 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
             <mesh geometry={geo.leg} material={cloth(o.legs)} position={[0, -0.27, 0]} castShadow={cast} />
           </group>
         ))}
+        {/* the long white dress: a full skirt to the ground, a ruffled hem, a band of lace at the waist */}
+        {outfit === 'lady' && !headOnly && !sit && (
+          <group>
+            <mesh material={cloth(o.legs)} position={[0, hip / 2 + 0.02, 0]} castShadow={cast}>
+              <cylinderGeometry args={[0.19, 0.33, hip + 0.04, 32, 1, true]} />
+            </mesh>
+            <mesh material={cloth('#d8d2c2')} position={[0, 0.03, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.33, 0.025, 8, 40]} />
+            </mesh>
+            <mesh material={cloth('#d8d2c2')} position={[0, hip + 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.19, 0.018, 8, 32]} />
+            </mesh>
+          </group>
+        )}
         {/* torso */}
         <group position={[0, hip, 0]} rotation={[hunch, 0, 0]}>
           {!headOnly && <mesh geometry={geo.torso} material={cloth(o.body)} position={[0, 0.36, 0]} scale={[1, 1 + breathe, 0.82]} castShadow={cast} />}
@@ -308,6 +326,19 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
           <group position={[0, 0.65, 0]} rotation={[0, 0, pose.neckRoll ?? 0]}>
           <group position={[0, 0.21, 0]} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, pose.headRoll ?? 0]}>
             <mesh geometry={geo.head} material={outfit === 'double' || outfit === 'mimic' ? cloth(o.skin) : vinyl(o.skin, outfit === 'bellhop' ? 0.12 : 0.38)} castShadow={cast} />
+            {veil && (
+              <group>
+                {/* a sheer white veil drawn down over the face and hanging to the shoulders */}
+                <mesh renderOrder={2} castShadow={cast}>
+                  <sphereGeometry args={[0.232, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+                  <meshStandardMaterial color="#eeebe2" roughness={0.9} transparent opacity={0.94} side={THREE.DoubleSide} depthWrite={false} />
+                </mesh>
+                <mesh position={[0, -0.2, 0]} renderOrder={2}>
+                  <cylinderGeometry args={[0.215, 0.27, 0.3, 40, 1, true]} />
+                  <meshStandardMaterial color="#eeebe2" roughness={0.9} transparent opacity={0.9} side={THREE.DoubleSide} depthWrite={false} />
+                </mesh>
+              </group>
+            )}
             {(face === 'double' || face === 'doubleWide' || face === 'void' || face === 'voidGrin' || face === 'gape') &&
               [-1, 1].map((s) => (
                 // pitch-black eyes: unlit, so no light ever reflects in them
