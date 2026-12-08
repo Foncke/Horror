@@ -14,6 +14,7 @@ import {DURATION_FRAMES as MIR_FRAMES, FPS as MIR_FPS, MirrorFilm} from './video
 import {DURATION_FRAMES as NEWS_FRAMES, FPS as NEWS_FPS, NewsFilm} from './videos/news/News';
 import {DURATION_FRAMES as PRET_FRAMES, FPS as PRET_FPS, PretFilm} from './videos/pret/PretFilm';
 import {DURATION_FRAMES as PHOTO_FRAMES, FPS as PHOTO_FPS, PhotoFilm} from './videos/photo/PhotoFilm';
+import {DURATION_FRAMES as SPK_FRAMES, FPS as SPK_FPS, SpeakerFilm} from './videos/speaker/SpeakerFilm';
 import {DURATION_FRAMES as NT_FRAMES, FPS as NT_FPS, NangTani} from './videos/nangtani/NangTani';
 import {DURATION_FRAMES as THREE_AM_FRAMES, FPS as THREE_AM_FPS, ThreeAM} from './videos/3am/ThreeAM';
 
@@ -35,5 +36,6 @@ export const Root: React.FC = () => (
     <Composition id="NewsTomorrow" component={NewsFilm} durationInFrames={NEWS_FRAMES} fps={NEWS_FPS} width={1080} height={1920} />
     <Composition id="Pret" component={PretFilm} durationInFrames={PRET_FRAMES} fps={PRET_FPS} width={1080} height={1920} />
     <Composition id="FifthPerson" component={PhotoFilm} durationInFrames={PHOTO_FRAMES} fps={PHOTO_FPS} width={1080} height={1920} />
+    <Composition id="SmartSpeaker" component={SpeakerFilm} durationInFrames={SPK_FRAMES} fps={SPK_FPS} width={1080} height={1920} />
   </>
 );

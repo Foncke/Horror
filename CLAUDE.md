@@ -311,3 +311,22 @@ Photo cameras show the middle 3:4 of the 9:16 canvas, so their vertical fov is w
 for 0.14 s. Owner's direction: shutter on each zoom step towards her face, the final photo held 2 s, cut to black,
 "ALWAYS COUNT THE PEOPLE IN YOUR PHOTOS." The recogniser hears a phantom word where the final hit is cut off at the
 cut to black: it is not speech (the voice ends 2 s earlier).
+
+## "The Smart Speaker" (seventeenth video: it talks at 3 AM to his double)
+`projects/speaker/` (script.txt with my accepted fixes, guide.md = owner's direction + who speaks what, voice_norbert.mp3,
+speaker_lines/ = the speaker's six lines made with the Windows voice **Microsoft Zira** (System.Speech, rate -1; the owner
+couldn't make a speaker voice in ElevenLabs), join_voices.py, mix.py), `src/videos/speaker/` (cues.ts, Scene.tsx,
+SpeakerFilm.tsx), composition `SmartSpeaker`. `npm run speaker:render` → `out/SmartSpeaker.mp4` (100.4 s, 6,026 frames, 24.0 Mbps, 304 MB); uploaded as `renders/SmartSpeaker.mp4`.
+join_voices.py cuts Norbert's take line by line (speech recognition) and lays Zira's lines in their places; it writes two
+stems on one timeline (voice_narrator.wav, voice_speaker.wav) so mix.py can treat them apart: the speaker is a small device
+in the room (light band-pass, a little bedroom reverb, otherwise flat, owner's tip "normal and emotionless"); the double is
+Norbert's own voice: line 25 hushed far down the hallway, line 40 close and layered with Zira. A soft wake tone before the
+speaker lines. Toy look: him and the double are both `reader`. Sets in one flat: bedroom (bed against the west wall, the
+nightstand with the smart speaker -- fabric cylinder, swirling blue ring -- clock, lamp, power cord to the outlet that is
+pulled out; closet door ajar; window blinds), hallway (runner, photos, bathroom door), living room (couch, TV, kitchenette,
+front door that swings open in the footage, the security camera in the corner), and the street outside. The CCTV shots are
+grey with the NightShift-style overlay (PLAYBACK, the "+5:00" jump, ZOOM, then LIVE). The double never looks at the
+camera in the footage (head turned away, face in profile) and turns to it on the live feed with `voidGrin`. A faint figure
+stands at the far end of the hallway for the whisper. The phone screens are HTML: the assistant's Activity (Recordings: 0,
+Commands: 0, Today: No activity), the call to Dan, the HomeCam app, Bluetooth connected, "New voice profile detected" with
+two profiles both named Ryan. The full-file speech recogniser skips some lines here; short excerpts show every line is there.

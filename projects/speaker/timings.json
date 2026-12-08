@@ -1,0 +1,1765 @@
+{
+ "duration": 98.975,
+ "lines": [
+  {
+   "text": "My smart speaker started talking at 3 AM.",
+   "start": 1.25,
+   "end": 4.09,
+   "voice": "narrator"
+  },
+  {
+   "text": "I thought it was a glitch.",
+   "start": 4.19,
+   "end": 5.82,
+   "voice": "narrator"
+  },
+  {
+   "text": "Until it said something I'll never forget.",
+   "start": 5.94,
+   "end": 8.72,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"He's sleeping. You can come out now.\"",
+   "start": 9.57,
+   "end": 12.495,
+   "voice": "speaker"
+  },
+  {
+   "text": "I live alone.",
+   "start": 13.145,
+   "end": 14.335,
+   "voice": "narrator"
+  },
+  {
+   "text": "So I checked the entire apartment.",
+   "start": 14.545,
+   "end": 16.715,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nobody was there.",
+   "start": 16.955,
+   "end": 18.195,
+   "voice": "narrator"
+  },
+  {
+   "text": "The next morning, I checked the voice assistant's activity history.",
+   "start": 18.323,
+   "end": 22.115,
+   "voice": "narrator"
+  },
+  {
+   "text": "There was no recording.",
+   "start": 22.283,
+   "end": 23.595,
+   "voice": "narrator"
+  },
+  {
+   "text": "No command.",
+   "start": 23.923,
+   "end": 24.845,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing.",
+   "start": 25.203,
+   "end": 25.725,
+   "voice": "narrator"
+  },
+  {
+   "text": "I assumed I was just tired.",
+   "start": 26.203,
+   "end": 28.145,
+   "voice": "narrator"
+  },
+  {
+   "text": "The following night, it happened again.",
+   "start": 28.863,
+   "end": 31.415,
+   "voice": "narrator"
+  },
+  {
+   "text": "This time, the speaker said:",
+   "start": 31.593,
+   "end": 33.375,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"He's pretending to sleep.\"",
+   "start": 34.125,
+   "end": 35.721,
+   "voice": "speaker"
+  },
+  {
+   "text": "I sat up immediately.",
+   "start": 36.122,
+   "end": 37.861,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then, as if answering someone, it said:",
+   "start": 38.112,
+   "end": 40.771,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Don't worry. He can't see you.\"",
+   "start": 41.521,
+   "end": 44.268,
+   "voice": "speaker"
+  },
+  {
+   "text": "I grabbed the speaker and unplugged it.",
+   "start": 44.559,
+   "end": 46.588,
+   "voice": "narrator"
+  },
+  {
+   "text": "The blue light disappeared.",
+   "start": 46.719,
+   "end": 48.258,
+   "voice": "narrator"
+  },
+  {
+   "text": "But the voice continued.",
+   "start": 48.409,
+   "end": 49.998,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Why did you turn me off?\"",
+   "start": 50.648,
+   "end": 52.144,
+   "voice": "speaker"
+  },
+  {
+   "text": "I dropped it.",
+   "start": 52.52,
+   "end": 53.514,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then I heard something from the hallway.",
+   "start": 54.05,
+   "end": 56.004,
+   "voice": "narrator"
+  },
+  {
+   "text": "A second voice whispered:",
+   "start": 56.2,
+   "end": 57.764,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Because he knows we're here.\"",
+   "start": 58.72,
+   "end": 60.474,
+   "voice": "double"
+  },
+  {
+   "text": "I ran outside and called my friend.",
+   "start": 61.21,
+   "end": 63.554,
+   "voice": "narrator"
+  },
+  {
+   "text": "He told me to check my apartment's security camera.",
+   "start": 63.7,
+   "end": 66.384,
+   "voice": "narrator"
+  },
+  {
+   "text": "I opened the app.",
+   "start": 66.51,
+   "end": 67.604,
+   "voice": "narrator"
+  },
+  {
+   "text": "The footage from the night it all started showed me coming home alone.",
+   "start": 67.896,
+   "end": 72.024,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then, five minutes later...",
+   "start": 72.346,
+   "end": 74.254,
+   "voice": "narrator"
+  },
+  {
+   "text": "Someone else entered.",
+   "start": 74.816,
+   "end": 76.374,
+   "voice": "narrator"
+  },
+  {
+   "text": "It looked exactly like me.",
+   "start": 76.516,
+   "end": 78.464,
+   "voice": "narrator"
+  },
+  {
+   "text": "Same clothes.",
+   "start": 78.836,
+   "end": 79.854,
+   "voice": "narrator"
+  },
+  {
+   "text": "Same face.",
+   "start": 80.336,
+   "end": 81.184,
+   "voice": "narrator"
+  },
+  {
+   "text": "But it never once looked at the camera.",
+   "start": 81.556,
+   "end": 83.781,
+   "voice": "narrator"
+  },
+  {
+   "text": "My phone suddenly connected to the speaker.",
+   "start": 84.078,
+   "end": 86.981,
+   "voice": "narrator"
+  },
+  {
+   "text": "A notification appeared:",
+   "start": 87.168,
+   "end": 88.651,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"New voice profile detected.\"",
+   "start": 89.301,
+   "end": 91.143,
+   "voice": "speaker"
+  },
+  {
+   "text": "Then the speaker whispered:",
+   "start": 91.28,
+   "end": 92.763,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"We don't need to pretend anymore.\"",
+   "start": 94.013,
+   "end": 95.925,
+   "voice": "both"
+  }
+ ],
+ "words": [
+  {
+   "text": "My",
+   "start": 1.25,
+   "end": 1.41,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "smart",
+   "start": 1.41,
+   "end": 1.85,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "speaker",
+   "start": 1.85,
+   "end": 2.29,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "started",
+   "start": 2.29,
+   "end": 2.69,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "talking",
+   "start": 2.69,
+   "end": 3.09,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "at",
+   "start": 3.09,
+   "end": 3.33,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "3",
+   "start": 3.33,
+   "end": 3.33,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "AM.",
+   "start": 3.33,
+   "end": 4.09,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 4.19,
+   "end": 4.59,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "thought",
+   "start": 4.59,
+   "end": 4.87,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 4.87,
+   "end": 5.03,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 5.03,
+   "end": 5.19,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 5.19,
+   "end": 5.35,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "glitch.",
+   "start": 5.35,
+   "end": 5.82,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "Until",
+   "start": 5.94,
+   "end": 6.38,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 6.38,
+   "end": 6.62,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "said",
+   "start": 6.62,
+   "end": 6.94,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "something",
+   "start": 6.94,
+   "end": 7.42,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "I'll",
+   "start": 7.42,
+   "end": 7.78,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "never",
+   "start": 7.78,
+   "end": 8.22,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "forget.",
+   "start": 8.22,
+   "end": 8.72,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"He's",
+   "start": 9.57,
+   "end": 9.97,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "sleeping.",
+   "start": 9.97,
+   "end": 11.17,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "You",
+   "start": 11.17,
+   "end": 11.49,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "can",
+   "start": 11.49,
+   "end": 11.77,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "come",
+   "start": 11.77,
+   "end": 12.05,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "out",
+   "start": 12.05,
+   "end": 12.33,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "now.\"",
+   "start": 12.33,
+   "end": 12.495,
+   "line": 3,
+   "voice": "speaker"
+  },
+  {
+   "text": "I",
+   "start": 13.145,
+   "end": 13.545,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "live",
+   "start": 13.545,
+   "end": 13.905,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "alone.",
+   "start": 13.905,
+   "end": 14.335,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "So",
+   "start": 14.545,
+   "end": 14.785,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 14.785,
+   "end": 14.985,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "checked",
+   "start": 14.985,
+   "end": 15.345,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 15.345,
+   "end": 15.505,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "entire",
+   "start": 15.505,
+   "end": 16.105,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "apartment.",
+   "start": 16.105,
+   "end": 16.715,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nobody",
+   "start": 16.955,
+   "end": 17.715,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 17.715,
+   "end": 18.075,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "there.",
+   "start": 18.075,
+   "end": 18.195,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "The",
+   "start": 18.323,
+   "end": 18.563,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "next",
+   "start": 18.563,
+   "end": 19.043,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "morning,",
+   "start": 19.043,
+   "end": 19.443,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 19.443,
+   "end": 19.683,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "checked",
+   "start": 19.683,
+   "end": 20.003,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 20.003,
+   "end": 20.163,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "voice",
+   "start": 20.163,
+   "end": 20.403,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "assistant's",
+   "start": 20.403,
+   "end": 21.083,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "activity",
+   "start": 21.083,
+   "end": 21.683,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "history.",
+   "start": 21.683,
+   "end": 22.115,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "There",
+   "start": 22.283,
+   "end": 22.523,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 22.523,
+   "end": 22.723,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "no",
+   "start": 22.723,
+   "end": 23.003,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "recording.",
+   "start": 23.003,
+   "end": 23.595,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "No",
+   "start": 23.923,
+   "end": 24.243,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "command.",
+   "start": 24.243,
+   "end": 24.845,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing.",
+   "start": 25.203,
+   "end": 25.725,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 26.203,
+   "end": 26.483,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "assumed",
+   "start": 26.483,
+   "end": 27.123,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 27.123,
+   "end": 27.283,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 27.283,
+   "end": 27.483,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "just",
+   "start": 27.483,
+   "end": 27.763,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "tired.",
+   "start": 27.763,
+   "end": 28.145,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "The",
+   "start": 28.863,
+   "end": 29.263,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "following",
+   "start": 29.263,
+   "end": 29.903,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "night,",
+   "start": 29.903,
+   "end": 30.263,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 30.263,
+   "end": 30.543,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "happened",
+   "start": 30.543,
+   "end": 31.103,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "again.",
+   "start": 31.103,
+   "end": 31.415,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "This",
+   "start": 31.593,
+   "end": 31.953,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "time,",
+   "start": 31.953,
+   "end": 32.313,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 32.313,
+   "end": 32.633,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "speaker",
+   "start": 32.633,
+   "end": 33.193,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "said:",
+   "start": 33.193,
+   "end": 33.375,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"He's",
+   "start": 34.125,
+   "end": 34.485,
+   "line": 14,
+   "voice": "speaker"
+  },
+  {
+   "text": "pretending",
+   "start": 34.485,
+   "end": 35.125,
+   "line": 14,
+   "voice": "speaker"
+  },
+  {
+   "text": "to",
+   "start": 35.125,
+   "end": 35.325,
+   "line": 14,
+   "voice": "speaker"
+  },
+  {
+   "text": "sleep.\"",
+   "start": 35.325,
+   "end": 35.721,
+   "line": 14,
+   "voice": "speaker"
+  },
+  {
+   "text": "I",
+   "start": 36.122,
+   "end": 36.482,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "sat",
+   "start": 36.482,
+   "end": 36.842,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "up",
+   "start": 36.842,
+   "end": 37.082,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "immediately.",
+   "start": 37.082,
+   "end": 37.861,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then,",
+   "start": 38.112,
+   "end": 38.592,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "as",
+   "start": 38.592,
+   "end": 38.872,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "if",
+   "start": 38.872,
+   "end": 39.112,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "answering",
+   "start": 39.112,
+   "end": 39.712,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "someone,",
+   "start": 39.712,
+   "end": 40.272,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 40.272,
+   "end": 40.552,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "said:",
+   "start": 40.552,
+   "end": 40.771,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Don't",
+   "start": 41.521,
+   "end": 41.921,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "worry.",
+   "start": 41.921,
+   "end": 43.041,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "He",
+   "start": 43.041,
+   "end": 43.361,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "can't",
+   "start": 43.361,
+   "end": 43.801,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "see",
+   "start": 43.801,
+   "end": 44.041,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "you.\"",
+   "start": 44.041,
+   "end": 44.268,
+   "line": 17,
+   "voice": "speaker"
+  },
+  {
+   "text": "I",
+   "start": 44.559,
+   "end": 44.879,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "grabbed",
+   "start": 44.879,
+   "end": 45.279,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 45.279,
+   "end": 45.479,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "speaker",
+   "start": 45.479,
+   "end": 45.919,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "and",
+   "start": 45.919,
+   "end": 46.079,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "unplugged",
+   "start": 46.079,
+   "end": 46.719,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "it.",
+   "start": 46.719,
+   "end": 46.588,
+   "line": 18,
+   "voice": "narrator"
+  },
+  {
+   "text": "The",
+   "start": 46.719,
+   "end": 46.959,
+   "line": 19,
+   "voice": "narrator"
+  },
+  {
+   "text": "blue",
+   "start": 46.959,
+   "end": 47.319,
+   "line": 19,
+   "voice": "narrator"
+  },
+  {
+   "text": "light",
+   "start": 47.319,
+   "end": 47.639,
+   "line": 19,
+   "voice": "narrator"
+  },
+  {
+   "text": "disappeared.",
+   "start": 47.639,
+   "end": 48.258,
+   "line": 19,
+   "voice": "narrator"
+  },
+  {
+   "text": "But",
+   "start": 48.409,
+   "end": 48.649,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 48.649,
+   "end": 48.929,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "voice",
+   "start": 48.929,
+   "end": 49.329,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "continued.",
+   "start": 49.329,
+   "end": 49.998,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Why",
+   "start": 50.648,
+   "end": 50.888,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "did",
+   "start": 50.888,
+   "end": 51.088,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "you",
+   "start": 51.088,
+   "end": 51.368,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "turn",
+   "start": 51.368,
+   "end": 51.648,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "me",
+   "start": 51.648,
+   "end": 51.888,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "off?\"",
+   "start": 51.888,
+   "end": 52.144,
+   "line": 21,
+   "voice": "speaker"
+  },
+  {
+   "text": "I",
+   "start": 52.52,
+   "end": 52.88,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "dropped",
+   "start": 52.88,
+   "end": 53.36,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "it.",
+   "start": 53.36,
+   "end": 53.514,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then",
+   "start": 54.05,
+   "end": 54.37,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 54.37,
+   "end": 54.53,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "heard",
+   "start": 54.53,
+   "end": 54.89,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "something",
+   "start": 54.89,
+   "end": 55.25,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "from",
+   "start": 55.25,
+   "end": 55.37,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 55.37,
+   "end": 55.57,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "hallway.",
+   "start": 55.57,
+   "end": 56.004,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "A",
+   "start": 56.2,
+   "end": 56.4,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "second",
+   "start": 56.4,
+   "end": 56.96,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "voice",
+   "start": 56.96,
+   "end": 57.32,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "whispered:",
+   "start": 57.32,
+   "end": 57.764,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Because",
+   "start": 58.72,
+   "end": 59.12,
+   "line": 25,
+   "voice": "double"
+  },
+  {
+   "text": "he",
+   "start": 59.12,
+   "end": 59.36,
+   "line": 25,
+   "voice": "double"
+  },
+  {
+   "text": "knows",
+   "start": 59.36,
+   "end": 59.76,
+   "line": 25,
+   "voice": "double"
+  },
+  {
+   "text": "we're",
+   "start": 59.76,
+   "end": 60.12,
+   "line": 25,
+   "voice": "double"
+  },
+  {
+   "text": "here.\"",
+   "start": 60.12,
+   "end": 60.474,
+   "line": 25,
+   "voice": "double"
+  },
+  {
+   "text": "I",
+   "start": 61.21,
+   "end": 61.61,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "ran",
+   "start": 61.61,
+   "end": 61.93,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "outside",
+   "start": 61.93,
+   "end": 62.45,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "and",
+   "start": 62.45,
+   "end": 62.65,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "called",
+   "start": 62.65,
+   "end": 63.01,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 63.01,
+   "end": 63.25,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "friend.",
+   "start": 63.25,
+   "end": 63.554,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "He",
+   "start": 63.7,
+   "end": 63.934,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "told",
+   "start": 63.934,
+   "end": 64.171,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "me",
+   "start": 64.171,
+   "end": 64.324,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "to",
+   "start": 64.324,
+   "end": 64.48,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "check",
+   "start": 64.48,
+   "end": 64.759,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 64.759,
+   "end": 64.906,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "apartment's",
+   "start": 64.906,
+   "end": 65.445,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "security",
+   "start": 65.445,
+   "end": 66.02,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "camera.",
+   "start": 66.02,
+   "end": 66.384,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 66.51,
+   "end": 66.83,
+   "line": 28,
+   "voice": "narrator"
+  },
+  {
+   "text": "opened",
+   "start": 66.83,
+   "end": 67.23,
+   "line": 28,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 67.23,
+   "end": 67.43,
+   "line": 28,
+   "voice": "narrator"
+  },
+  {
+   "text": "app.",
+   "start": 67.43,
+   "end": 67.604,
+   "line": 28,
+   "voice": "narrator"
+  },
+  {
+   "text": "The",
+   "start": 67.896,
+   "end": 68.296,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "footage",
+   "start": 68.296,
+   "end": 68.816,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "from",
+   "start": 68.816,
+   "end": 68.976,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 68.976,
+   "end": 69.096,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "night",
+   "start": 69.096,
+   "end": 69.336,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 69.336,
+   "end": 69.496,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "all",
+   "start": 69.496,
+   "end": 69.696,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "started",
+   "start": 69.696,
+   "end": 70.216,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "showed",
+   "start": 70.216,
+   "end": 70.576,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "me",
+   "start": 70.576,
+   "end": 70.816,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "coming",
+   "start": 70.816,
+   "end": 71.176,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "home",
+   "start": 71.176,
+   "end": 71.536,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "alone.",
+   "start": 71.536,
+   "end": 72.024,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then,",
+   "start": 72.346,
+   "end": 72.866,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "five",
+   "start": 72.866,
+   "end": 73.346,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "minutes",
+   "start": 73.346,
+   "end": 73.946,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "later...",
+   "start": 73.946,
+   "end": 74.254,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "Someone",
+   "start": 74.816,
+   "end": 75.456,
+   "line": 31,
+   "voice": "narrator"
+  },
+  {
+   "text": "else",
+   "start": 75.456,
+   "end": 75.936,
+   "line": 31,
+   "voice": "narrator"
+  },
+  {
+   "text": "entered.",
+   "start": 75.936,
+   "end": 76.374,
+   "line": 31,
+   "voice": "narrator"
+  },
+  {
+   "text": "It",
+   "start": 76.516,
+   "end": 76.876,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "looked",
+   "start": 76.876,
+   "end": 77.236,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "exactly",
+   "start": 77.236,
+   "end": 78.076,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "like",
+   "start": 78.076,
+   "end": 78.356,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "me.",
+   "start": 78.356,
+   "end": 78.464,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "Same",
+   "start": 78.836,
+   "end": 79.236,
+   "line": 33,
+   "voice": "narrator"
+  },
+  {
+   "text": "clothes.",
+   "start": 79.236,
+   "end": 79.854,
+   "line": 33,
+   "voice": "narrator"
+  },
+  {
+   "text": "Same",
+   "start": 80.336,
+   "end": 80.736,
+   "line": 34,
+   "voice": "narrator"
+  },
+  {
+   "text": "face.",
+   "start": 80.736,
+   "end": 81.184,
+   "line": 34,
+   "voice": "narrator"
+  },
+  {
+   "text": "But",
+   "start": 81.556,
+   "end": 81.836,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 81.836,
+   "end": 82.076,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "never",
+   "start": 82.076,
+   "end": 82.396,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "once",
+   "start": 82.396,
+   "end": 82.836,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "looked",
+   "start": 82.836,
+   "end": 83.156,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "at",
+   "start": 83.156,
+   "end": 83.236,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 83.236,
+   "end": 83.396,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "camera.",
+   "start": 83.396,
+   "end": 83.781,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "My",
+   "start": 84.078,
+   "end": 84.718,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "phone",
+   "start": 84.718,
+   "end": 85.278,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "suddenly",
+   "start": 85.278,
+   "end": 85.758,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "connected",
+   "start": 85.758,
+   "end": 86.238,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "to",
+   "start": 86.238,
+   "end": 86.358,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 86.358,
+   "end": 86.558,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "speaker.",
+   "start": 86.558,
+   "end": 86.981,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "A",
+   "start": 87.168,
+   "end": 87.368,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "notification",
+   "start": 87.368,
+   "end": 88.288,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "appeared:",
+   "start": 88.288,
+   "end": 88.651,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"New",
+   "start": 89.301,
+   "end": 89.63,
+   "line": 38,
+   "voice": "speaker"
+  },
+  {
+   "text": "voice",
+   "start": 89.63,
+   "end": 89.978,
+   "line": 38,
+   "voice": "speaker"
+  },
+  {
+   "text": "profile",
+   "start": 89.978,
+   "end": 90.591,
+   "line": 38,
+   "voice": "speaker"
+  },
+  {
+   "text": "detected.\"",
+   "start": 90.591,
+   "end": 91.143,
+   "line": 38,
+   "voice": "speaker"
+  },
+  {
+   "text": "Then",
+   "start": 91.28,
+   "end": 91.6,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 91.6,
+   "end": 91.84,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "speaker",
+   "start": 91.84,
+   "end": 92.32,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "whispered:",
+   "start": 92.32,
+   "end": 92.763,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"We",
+   "start": 94.013,
+   "end": 94.173,
+   "line": 40,
+   "voice": "speaker"
+  },
+  {
+   "text": "don't",
+   "start": 94.173,
+   "end": 94.493,
+   "line": 40,
+   "voice": "speaker"
+  },
+  {
+   "text": "need",
+   "start": 94.493,
+   "end": 94.733,
+   "line": 40,
+   "voice": "speaker"
+  },
+  {
+   "text": "to",
+   "start": 94.733,
+   "end": 94.893,
+   "line": 40,
+   "voice": "speaker"
+  },
+  {
+   "text": "pretend",
+   "start": 94.893,
+   "end": 95.373,
+   "line": 40,
+   "voice": "speaker"
+  },
+  {
+   "text": "anymore.\"",
+   "start": 95.373,
+   "end": 95.925,
+   "line": 40,
+   "voice": "speaker"
+  }
+ ]
+}

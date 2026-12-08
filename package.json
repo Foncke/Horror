@@ -55,6 +55,9 @@
     "photo:prep": "python3 projects/photo/prep.py",
     "photo:mix": "python3 projects/photo/mix.py",
     "photo:render": "remotion render FifthPerson out/FifthPerson.mp4",
+    "speaker:voice": "python3 projects/speaker/join_voices.py",
+    "speaker:mix": "python3 projects/speaker/mix.py",
+    "speaker:render": "remotion render SmartSpeaker out/SmartSpeaker.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },
