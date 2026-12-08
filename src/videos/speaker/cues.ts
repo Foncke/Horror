@@ -86,8 +86,8 @@ type V3 = [number, number, number];
 export const H = 2.5;
 export const BED = {x: -1.0, z: 0, len: 2.0, wid: 1.4}; // headboard on the west wall (x = -2)
 export const STAND: V3 = [-1.72, 0, -1.12];
-export const SPEAKER: V3 = [-1.62, 0.5, -1.06];
-export const CLOCK: V3 = [-1.84, 0.5, -1.2];
+export const SPEAKER: V3 = [-1.64, 0.505, -1.08];
+export const CLOCK: V3 = [-1.79, 0.505, -1.24];
 /** Lying in bed (head on the pillow, face up), or sitting up against the headboard facing the room (+x). */
 export const LIE: V3 = [-0.25, 0.6, 0];
 export const SIT: V3 = [-1.55, 0.04, 0];
@@ -97,7 +97,7 @@ export const FRONT_DOOR: V3 = [12, 0, 0.5];
 /** The living-room camera, high in the corner by the hallway, looking at the front door. */
 export const CAM_POS: V3 = [7.25, 2.35, 2.75];
 /** The footage: he comes in, crosses the room and goes down the hallway; five minutes later, it does the same. */
-export const WALK_IN: V3[] = [[11.4, 0, 0.5], [9.6, 0, 0.9], [7.6, 0, 1.3], [6.0, 0, 1.3]];
+export const WALK_IN: V3[] = [[11.4, 0, 0.5], [9.6, 0, 0.45], [7.8, 0, 0.55], [7.2, 0, 1.3], [6.0, 0, 1.3]];
 export const walkPos = (u: number): V3 => {
   const n = WALK_IN.length - 1;
   const k = Math.min(n - 1, Math.floor(u * n));
@@ -135,13 +135,13 @@ export const cameraAt = (t: number): Cam => {
   switch (s.id) {
     case 'speaker':
       // extreme close: the speaker on the nightstand in the dark, the clock beside it
-      return push({pos: add(spk, [0.5, 0.22, 0.42]), target: add(spk, [-0.02, -0.03, 0]), fov: 30}, {pos: add(spk, [0.36, 0.16, 0.3]), target: add(spk, [-0.02, -0.03, 0]), fov: 27}, u, t, 0.0006);
+      return push({pos: add(spk, [0.6, 0.24, 0.12]), target: add(spk, [-0.05, -0.01, -0.06]), fov: 32}, {pos: add(spk, [0.46, 0.19, 0.09]), target: add(spk, [-0.05, -0.01, -0.06]), fov: 29}, u, t, 0.0006);
     case 'bed':
       // over the foot of the bed: him lying there, the blue glow on his face
       return push({pos: [-0.45, 1.75, 0.15], target: [-1.62, 0.66, 0], fov: 38}, {pos: [-0.55, 1.68, 0.12], target: [-1.62, 0.66, 0], fov: 35}, u, t, 0.001);
     case 'push':
     case 'said':
-      return push({pos: add(spk, [0.8, 0.35, 0.62]), target: add(spk, [0, -0.02, 0]), fov: 32}, {pos: add(spk, [0.42, 0.18, 0.33]), target: add(spk, [0, -0.02, 0]), fov: 28}, u, t, 0.0008);
+      return push({pos: add(spk, [0.85, 0.35, 0.2]), target: add(spk, [-0.04, -0.01, -0.05]), fov: 32}, {pos: add(spk, [0.5, 0.2, 0.12]), target: add(spk, [-0.04, -0.01, -0.05]), fov: 28}, u, t, 0.0008);
     case 'says1':
       // past the glowing speaker to the closet door, left ajar on the dark
       return push({pos: [-1.83, 0.78, -1.52], target: [-0.3, 0.55, 2.0], fov: 52}, {pos: [-1.82, 0.8, -1.5], target: [-0.3, 0.62, 2.0], fov: 46}, u, t, 0.001);
@@ -194,8 +194,10 @@ export const cameraAt = (t: number): Cam => {
       return SEC;
     case 'cctvzoom': {
       // a digital zoom on its face (the camera never moves)
+      // the zoom follows its head along the walk
       const k = easeInOut(clamp(u * 1.4));
-      return {...SEC, target: [lerp(10.2, 9.7, k), lerp(0.9, 1.3, k), lerp(0.6, 0.85, k)], fov: lerp(72, 32, k)};
+      const p = walkPos(footageWalk(t, 'cctvzoom'));
+      return {...SEC, target: [lerp(10.2, p[0], k), lerp(0.9, 1.3, k), lerp(0.6, p[2], k)], fov: lerp(72, 32, k)};
     }
     case 'live': {
       const k = easeInOut(clamp((t - cue.turn) / 2.2));

@@ -194,31 +194,25 @@ const Bedroom: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
           </mesh>
         ))}
       </group>
-      {/* nightstand: the speaker (until he grabs it), the clock, a lamp (off), a book, a charging phone */}
+      {/* nightstand: the clock (back, window side), a lamp (off, back, bed side); the speaker stands in front */}
       <group position={STAND}>
         <Box size={[0.42, 0.5, 0.38]} position={[0, 0.25, 0]} material={std('#3a3530', 0.65)} />
         <Box size={[0.38, 0.015, 0.02]} position={[0.21, 0.36, 0]} material={std('#2a2420', 0.5)} cast={false} />
-        <mesh position={[0.06, 0.52, 0.12]} material={std('#6a2a24', 0.8)} rotation={[0, 0.3, 0]}>
-          <boxGeometry args={[0.15, 0.03, 0.2]} />
+        <Box size={[0.02, 0.025, 0.08]} position={[0.212, 0.3, 0]} material={std('#9a968c', 0.3, 0.7)} cast={false} />
+        <mesh position={[-0.12, 0.515, 0.12]} material={std('#2a2c30', 0.4, 0.6)}>
+          <cylinderGeometry args={[0.05, 0.055, 0.03, 18]} />
         </mesh>
-        <mesh position={[-0.12, 0.52, -0.12]} material={std('#2a2c30', 0.4, 0.6)}>
-          <cylinderGeometry args={[0.05, 0.06, 0.03, 18]} />
-        </mesh>
-        <mesh position={[-0.12, 0.65, -0.12]} material={std('#2a2c30', 0.4, 0.6)}>
+        <mesh position={[-0.12, 0.65, 0.12]} material={std('#2a2c30', 0.4, 0.6)}>
           <cylinderGeometry args={[0.007, 0.007, 0.24, 8]} />
         </mesh>
-        <mesh position={[-0.12, 0.78, -0.12]} material={std('#d8d0bc', 0.9, 0, {side: THREE.DoubleSide})}>
+        <mesh position={[-0.12, 0.78, 0.12]} material={std('#d8d0bc', 0.9, 0, {side: THREE.DoubleSide})}>
           <cylinderGeometry args={[0.06, 0.1, 0.12, 22, 1, true]} />
         </mesh>
       </group>
-      <group position={CLOCK} rotation={[0, -0.55, 0]}>
-        <Box size={[0.17, 0.08, 0.07]} position={[0, 0.04, 0]} material={std('#0c0c0e', 0.4)} />
-        <mesh position={[0.0355, 0.04, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[0.055, 0.15]} />
-          <meshBasicMaterial color="#000" />
-        </mesh>
-        <mesh position={[0.0365, 0.04, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[0.15, 0.066]} />
+      <group position={CLOCK} rotation={[0, -0.45, 0]}>
+        <Box size={[0.07, 0.08, 0.16]} position={[0, 0.04, 0]} material={std('#0c0c0e', 0.4)} />
+        <mesh position={[0.0355, 0.042, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[0.14, 0.062]} />
           <meshBasicMaterial map={clockTex(clock)} toneMapped={false} />
         </mesh>
         <pointLight position={[0.15, 0.06, 0]} intensity={0.07} distance={1.2} decay={2} color="#ff3a20" />
@@ -296,10 +290,10 @@ export const speakerGlow = (t: number) => {
 
 /** The power cord from the speaker down the back of the nightstand to the wall outlet; pulled out, it lies on the floor. */
 const Cord: React.FC<{unplugged: boolean; t: number}> = ({unplugged}) => {
-  const outlet: V3 = [-1.98, 0.3, -1.45];
+  const outlet: V3 = [-1.985, 0.3, -1.12];
   const pts = unplugged
-    ? [new THREE.Vector3(-1.55, 0.52, -1.0), new THREE.Vector3(-1.5, 0.25, -0.95), new THREE.Vector3(-1.6, 0.01, -1.15), new THREE.Vector3(-1.85, 0.01, -1.35)]
-    : [new THREE.Vector3(...add(SPEAKER, [-0.04, 0.02, -0.03])), new THREE.Vector3(-1.85, 0.45, -1.3), new THREE.Vector3(-1.95, 0.2, -1.4), new THREE.Vector3(outlet[0] + 0.04, outlet[1], outlet[2])];
+    ? [new THREE.Vector3(-1.955, 0.4, -1.2), new THREE.Vector3(-1.95, 0.2, -1.35), new THREE.Vector3(-1.9, 0.008, -1.45), new THREE.Vector3(-1.75, 0.008, -1.5)]
+    : [new THREE.Vector3(-1.69, 0.509, -1.09), new THREE.Vector3(-1.86, 0.509, -1.1), new THREE.Vector3(-1.93, 0.505, -1.11), new THREE.Vector3(-1.955, 0.45, -1.115), new THREE.Vector3(-1.965, 0.33, -1.12), new THREE.Vector3(outlet[0] + 0.03, outlet[1], outlet[2])];
   return (
     <group>
       {/* the outlet plate */}
@@ -308,7 +302,7 @@ const Cord: React.FC<{unplugged: boolean; t: number}> = ({unplugged}) => {
         <tubeGeometry args={[new THREE.CatmullRomCurve3(pts), 24, 0.004, 6, false]} />
       </mesh>
       {/* the plug: in the outlet, or lying loose at the cord's end */}
-      <Box size={[0.03, 0.03, 0.02]} position={unplugged ? [-1.85, 0.015, -1.35] : [outlet[0] + 0.025, outlet[1], outlet[2]]} material={std('#1a1a1a', 0.5)} />
+      <Box size={[0.02, 0.03, 0.03]} position={unplugged ? [-1.74, 0.016, -1.5] : [outlet[0] + 0.02, outlet[1], outlet[2]]} material={std('#1a1a1a', 0.5)} />
     </group>
   );
 };
@@ -700,8 +694,8 @@ const GrabbingHand: React.FC<{t: number}> = ({t}) => {
   const reach = easeInOut(clamp((t - cue.grab + 0.5) / 0.8));
   const lift = easeInOut(clamp((t - cue.grab - 0.35) / 0.6));
   const pull = easeInOut(clamp((t - cue.unplug) / 0.3));
-  const hand: V3 = add(SPEAKER, [lerp(0.12, 0.0, reach), lerp(0.5, 0.16, reach) + 0.45 * lift + 0.05 * pull, lerp(-0.25, 0.0, reach)]);
-  const elbow: V3 = add(hand, [0.12, 0.42, -0.28]);
+  const hand: V3 = add(SPEAKER, [lerp(0.1, 0.0, reach), lerp(0.5, 0.175, reach) + 0.45 * lift + 0.05 * pull, lerp(0.25, 0.0, reach)]);
+  const elbow: V3 = add(hand, [0.06, 0.42, 0.24]);
   const a = new THREE.Vector3(...hand);
   const b = new THREE.Vector3(...elbow);
   const d = b.clone().sub(a);
@@ -716,7 +710,7 @@ const GrabbingHand: React.FC<{t: number}> = ({t}) => {
         <sphereGeometry args={[0.065, 20, 14]} />
       </mesh>
       {holding && (
-        <group position={add(hand, [0, -0.16, 0])}>
+        <group position={add(hand, [0, -0.175, 0])}>
           <SmartSpeaker glow={speakerGlow(t)} t={t} />
         </group>
       )}
