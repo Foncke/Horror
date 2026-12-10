@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {hash} from '../lib/timeline';
 
 const cache = new Map<string, THREE.CanvasTexture>();
 
@@ -29,7 +30,9 @@ export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 
   // Still Upstairs: the grandmother
   | 'grannySmile' | 'grannyDead'
   // the gas station: her mouth stretching open, far too wide
-  | 'gape';
+  | 'gape'
+  // The Person Who Never Left: the man who never left (sunken eyes, pinprick pupils) and the landlord
+  | 'lodger' | 'lodgerWhisper' | 'oldman' | 'oldmanGrave';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -274,7 +277,7 @@ export const faceTexture = (kind: FaceKind, girly = false) =>
     if (girly) drawGirly(kind, ctx, w, h);
   });
 
-const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead'];
+const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead', 'lodger', 'lodgerWhisper', 'oldman', 'oldmanGrave'];
 /** Still Upstairs: the grandmother's faces. Glasses are separate meshes (Character, outfit 'grandma'). */
 const drawGranny = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.clearRect(0, 0, w, h);
@@ -640,10 +643,192 @@ export const phoneScreenUB = (mode: string) =>
   });
 
 
+/** The Person Who Never Left: the man in the apartment, and the landlord. Same 1024x512 layout as drawFace. */
+const drawNeverLeft = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const eyeY = h * 0.5;
+  const ink = '#111114';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (kind === 'lodger' || kind === 'lodgerWhisper') {
+    // grey, gaunt: deep bruised sockets, small wet eyes with pinprick pupils that never blink, hollow cheeks,
+    // cracked thin lips; whispering, the mouth hangs a little open on darkness
+    for (const s of [-1, 1]) {
+      const ex = cx + s * 108;
+      const g = ctx.createRadialGradient(ex, eyeY - 4, 20, ex, eyeY - 4, 110);
+      g.addColorStop(0, 'rgba(30,26,30,0.9)');
+      g.addColorStop(0.5, 'rgba(52,44,50,0.55)');
+      g.addColorStop(1, 'rgba(60,52,58,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY - 4, 112, 104, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // the eye: small, wet, bloodshot, the lid sagging over the top of it; a pinprick pupil staring straight out
+      ctx.fillStyle = '#d2ccbc';
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY + 4, 32, 21, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(150,40,40,0.55)';
+      ctx.lineWidth = 2;
+      for (const k of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(ex + k * 30, eyeY + 4);
+        ctx.quadraticCurveTo(ex + k * 18, eyeY + k * 6, ex + k * 10, eyeY + 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#3a3630';
+      ctx.beginPath();
+      ctx.arc(ex, eyeY + 6, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#050404';
+      ctx.beginPath();
+      ctx.arc(ex, eyeY + 6, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.beginPath();
+      ctx.arc(ex + 5, eyeY + 1, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      // the heavy upper lid cuts across the top of the eye
+      ctx.fillStyle = '#5a5450';
+      ctx.beginPath();
+      ctx.moveTo(ex - 38, eyeY - 6);
+      ctx.quadraticCurveTo(ex, eyeY - 30, ex + 38, eyeY - 6);
+      ctx.quadraticCurveTo(ex, eyeY - 2, ex - 38, eyeY - 6);
+      ctx.fill();
+      ctx.strokeStyle = '#1a1614';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(ex - 36, eyeY - 4);
+      ctx.quadraticCurveTo(ex, eyeY - 1, ex + 36, eyeY - 4);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(60,40,40,0.6)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY + 4, 33, 22, 0, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+      // hollow cheeks
+      const c = ctx.createRadialGradient(cx + s * 132, eyeY + 120, 10, cx + s * 132, eyeY + 120, 90);
+      c.addColorStop(0, 'rgba(60,56,58,0.45)');
+      c.addColorStop(1, 'rgba(60,56,58,0)');
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 132, eyeY + 120, 70, 100, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // heavy, flat brows
+      ctx.strokeStyle = '#1a1614';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 56, eyeY - 44);
+      ctx.lineTo(cx + s * 150, eyeY - 66);
+      ctx.stroke();
+    }
+    // the lips: cracked, grey-mauve; whispering, a thin dark slit hangs open
+    if (kind === 'lodgerWhisper') {
+      ctx.fillStyle = '#120606';
+      ctx.beginPath();
+      ctx.moveTo(cx - 50, eyeY + 142);
+      ctx.quadraticCurveTo(cx, eyeY + 128, cx + 50, eyeY + 142);
+      ctx.quadraticCurveTo(cx, eyeY + 158, cx - 50, eyeY + 142);
+      ctx.fill();
+      ctx.strokeStyle = '#5e4a4e';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#5e4a4e';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(cx - 46, eyeY + 140);
+      ctx.quadraticCurveTo(cx, eyeY + 134, cx + 46, eyeY + 141);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(40,20,22,0.7)';
+      ctx.lineWidth = 3;
+      for (const x of [-22, 4, 26]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + x, eyeY + 132);
+        ctx.lineTo(cx + x + 3, eyeY + 146);
+        ctx.stroke();
+      }
+    }
+    // stubble and grime along the jaw
+    for (let i = 0; i < 900; i++) {
+      const a = (i / 900) * Math.PI;
+      const r = 150 + hash(i * 3.3) * 70;
+      ctx.fillStyle = `rgba(40,36,34,${0.12 + hash(i * 1.9) * 0.2})`;
+      ctx.fillRect(cx + Math.cos(a) * r * 1.3, eyeY + 70 + Math.sin(a) * r * 0.55, 3, 3);
+    }
+    return;
+  }
+  // the landlord: an old man -- small eyes behind glasses (meshes), crow's feet, a grey moustache
+  const grave = kind === 'oldmanGrave';
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 112;
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.ellipse(ex, eyeY + 2, 17, grave ? 15 : 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(ex + 6, eyeY - 6, 4, 0, Math.PI * 2);
+    ctx.fill();
+    // heavy lids
+    ctx.strokeStyle = 'rgba(90,64,54,0.8)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(ex - 30, eyeY - 18);
+    ctx.quadraticCurveTo(ex, eyeY - 30, ex + 30, eyeY - 16);
+    ctx.stroke();
+    // crow's feet and bags
+    ctx.strokeStyle = 'rgba(120,90,78,0.55)';
+    ctx.lineWidth = 4;
+    for (const k of [-1, 0, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(ex + s * 44, eyeY + k * 12);
+      ctx.lineTo(ex + s * 70, eyeY + k * 22);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(ex - 26, eyeY + 34);
+    ctx.quadraticCurveTo(ex, eyeY + 46, ex + 26, eyeY + 34);
+    ctx.stroke();
+    // bushy grey brows, drawn together when grave
+    ctx.strokeStyle = '#9a958d';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(cx + s * (grave ? 48 : 62), eyeY - (grave ? 58 : 70));
+    ctx.lineTo(cx + s * 150, eyeY - (grave ? 70 : 74));
+    ctx.stroke();
+  }
+  // forehead lines
+  ctx.strokeStyle = 'rgba(120,90,78,0.45)';
+  ctx.lineWidth = 4;
+  for (const y of [-120, -100]) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 90, eyeY + y);
+    ctx.quadraticCurveTo(cx, eyeY + y - 8, cx + 90, eyeY + y);
+    ctx.stroke();
+  }
+  // the moustache, and a thin mouth under it
+  ctx.fillStyle = '#b4afa6';
+  ctx.beginPath();
+  ctx.moveTo(cx - 80, eyeY + 120);
+  ctx.quadraticCurveTo(cx - 40, eyeY + 82, cx, eyeY + 96);
+  ctx.quadraticCurveTo(cx + 40, eyeY + 82, cx + 80, eyeY + 120);
+  ctx.quadraticCurveTo(cx, eyeY + 108, cx - 80, eyeY + 120);
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(cx - 34, eyeY + 134);
+  ctx.quadraticCurveTo(cx, grave ? eyeY + 128 : eyeY + 138, cx + 34, eyeY + 134);
+  ctx.stroke();
+};
+
 /** 17 Seconds faces, drawn in the same 1024x512 layout as drawFace. */
 const drawFace17 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   if (kind.startsWith('sis')) return drawSis(kind, ctx, w, h);
   if (kind.startsWith('granny')) return drawGranny(kind, ctx, w, h);
+  if (kind.startsWith('lodger') || kind.startsWith('oldman')) return drawNeverLeft(kind, ctx, w, h);
   ctx.clearRect(0, 0, w, h);
   const cx = w / 2;
   const eyeY = h * 0.5;

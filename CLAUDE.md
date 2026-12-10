@@ -330,3 +330,22 @@ camera in the footage (head turned away, face in profile) and turns to it on the
 stands at the far end of the hallway for the whisper. The phone screens are HTML: the assistant's Activity (Recordings: 0,
 Commands: 0, Today: No activity), the call to Dan, the HomeCam app, Bluetooth connected, "New voice profile detected" with
 two profiles both named Ryan. The full-file speech recogniser skips some lines here; short excerpts show every line is there.
+
+## "The Person Who Never Left" (eighteenth video: someone unlocks his door from the inside)
+`projects/neverleft/` (script.txt with my accepted fixes, guide.md = owner's direction + casting, join_voices.py, mix.py),
+`src/videos/neverleft/` (cues.ts, Scene.tsx, NeverLeftFilm.tsx), composition `NeverLeft`. `npm run neverleft:render` →
+`out/NeverLeft.mp4` (118.5 s, 7,111 frames, 24.0 Mbps, 359 MB); uploaded as `renders/NeverLeft.mp4`.
+Voices: Adam narrates, Brad is the landlord (lines 14, 17-19, phone line in mix.py), Darkness the man's whisper (28, off
+the old phone's mic). All three read the whole script (Adam also says "landlord" before the landlord's lines: never used);
+join_voices.py writes three stems on one timeline. Toy look: new outfits `renter` (him: red flannel, a canvas check texture),
+`lodger` (the man: grey skin, a yellowed vest, bare thin arms, lank hair kept off the eyes) and `landlord` (grey hair, dark
+glasses, a cardigan); new faces `lodger`/`lodgerWhisper` (heavy lids over small bloodshot eyes, pinprick pupils) and
+`oldman`/`oldmanGrave`. Sets: the flat (living room with the front door -- deadbolt thumbturn, chain, peephole --, the
+shelf where the old phone records, bedroom with a hollow closet, bathroom with a real `Reflector` mirror; the soap writing
+is a plane hidden from the reflection in `onBeforeRender`), the landlord's office (key board with 4B's hook empty, the
+tenant card with MOVED OUT left blank), a motel room. Brass/steel use metalness <= 0.5 (full metal renders black: no env map).
+The footage is a fixed camera on the shelf, night-mode green, REC 02:17, tears of 3-7 frames, and it freezes on his face
+(`cue.freeze`) while the whisper plays. Hidden detail: in "I live alone" a grey face looks out of the gap of the bedroom door.
+Owner's direction: music silent from the police on; three slow knocks, cut to black on the third, which rings 1 s
+(silence after it asserted in mix.py). The open front door swings to the north: film it from the south side.
+

@@ -58,6 +58,9 @@
     "speaker:voice": "python3 projects/speaker/join_voices.py",
     "speaker:mix": "python3 projects/speaker/mix.py",
     "speaker:render": "remotion render SmartSpeaker out/SmartSpeaker.mp4",
+    "neverleft:voice": "python3 projects/neverleft/join_voices.py",
+    "neverleft:mix": "python3 projects/neverleft/mix.py",
+    "neverleft:render": "remotion render NeverLeft out/NeverLeft.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

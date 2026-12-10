@@ -1,0 +1,2000 @@
+{
+ "duration": 115.715,
+ "lines": [
+  {
+   "text": "Every night, before going to bed, I check that my apartment door is locked.",
+   "start": 1.42,
+   "end": 5.87,
+   "voice": "narrator"
+  },
+  {
+   "text": "Last week, I noticed something strange.",
+   "start": 6.17,
+   "end": 9.02,
+   "voice": "narrator"
+  },
+  {
+   "text": "Every morning, it was unlocked.",
+   "start": 9.52,
+   "end": 12.03,
+   "voice": "narrator"
+  },
+  {
+   "text": "From the inside.",
+   "start": 12.63,
+   "end": 13.98,
+   "voice": "narrator"
+  },
+  {
+   "text": "I live alone.",
+   "start": 14.55,
+   "end": 15.82,
+   "voice": "narrator"
+  },
+  {
+   "text": "I checked the lock.",
+   "start": 15.87,
+   "end": 17.13,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing was broken.",
+   "start": 17.374,
+   "end": 18.41,
+   "voice": "narrator"
+  },
+  {
+   "text": "But the next morning, my shoes were facing the door.",
+   "start": 18.824,
+   "end": 22.33,
+   "voice": "narrator"
+  },
+  {
+   "text": "I always leave them facing the wall.",
+   "start": 22.364,
+   "end": 24.48,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then I noticed my bathroom mirror had a message written on it:",
+   "start": 24.624,
+   "end": 28.5,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"I know you can see me.\"",
+   "start": 29.164,
+   "end": 31.1,
+   "voice": "narrator"
+  },
+  {
+   "text": "I immediately called my landlord.",
+   "start": 32.054,
+   "end": 33.95,
+   "voice": "narrator"
+  },
+  {
+   "text": "He went completely silent when I described what happened.",
+   "start": 34.024,
+   "end": 37.16,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then he asked me one question:",
+   "start": 37.674,
+   "end": 39.91,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Did you ever find out who lived in your apartment before you?\"",
+   "start": 40.354,
+   "end": 43.33,
+   "voice": "landlord"
+  },
+  {
+   "text": "I said no.",
+   "start": 44.034,
+   "end": 45.14,
+   "voice": "narrator"
+  },
+  {
+   "text": "He replied:",
+   "start": 45.184,
+   "end": 46.18,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"That's strange.",
+   "start": 46.594,
+   "end": 47.704,
+   "voice": "landlord"
+  },
+  {
+   "text": "The previous tenant never moved out.",
+   "start": 48.057,
+   "end": 50.164,
+   "voice": "landlord"
+  },
+  {
+   "text": "We just... never found him.\"",
+   "start": 50.877,
+   "end": 52.554,
+   "voice": "landlord"
+  },
+  {
+   "text": "That night, I decided to sleep somewhere else.",
+   "start": 53.667,
+   "end": 56.614,
+   "voice": "narrator"
+  },
+  {
+   "text": "Before leaving, I set my old phone on the shelf, recording.",
+   "start": 56.887,
+   "end": 60.724,
+   "voice": "narrator"
+  },
+  {
+   "text": "When I watched the footage later, I noticed something.",
+   "start": 61.197,
+   "end": 64.364,
+   "voice": "narrator"
+  },
+  {
+   "text": "At exactly two-seventeen A.M., my bedroom door slowly opened.",
+   "start": 65.018,
+   "end": 70.124,
+   "voice": "narrator"
+  },
+  {
+   "text": "A man walked out.",
+   "start": 70.718,
+   "end": 72.024,
+   "voice": "narrator"
+  },
+  {
+   "text": "He looked around the apartment.",
+   "start": 72.008,
+   "end": 73.684,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then he walked straight towards the camera.",
+   "start": 74.308,
+   "end": 77.034,
+   "voice": "narrator"
+  },
+  {
+   "text": "And whispered:",
+   "start": 77.218,
+   "end": 78.144,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Why are you showing people my house?\"",
+   "start": 78.924,
+   "end": 81.434,
+   "voice": "man"
+  },
+  {
+   "text": "I called the police.",
+   "start": 82.648,
+   "end": 84.024,
+   "voice": "narrator"
+  },
+  {
+   "text": "They checked the apartment.",
+   "start": 84.148,
+   "end": 85.474,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing.",
+   "start": 86.328,
+   "end": 86.884,
+   "voice": "narrator"
+  },
+  {
+   "text": "No fingerprints.",
+   "start": 87.008,
+   "end": 88.238,
+   "voice": "narrator"
+  },
+  {
+   "text": "No evidence.",
+   "start": 88.502,
+   "end": 89.418,
+   "voice": "narrator"
+  },
+  {
+   "text": "No one inside.",
+   "start": 89.672,
+   "end": 91.028,
+   "voice": "narrator"
+  },
+  {
+   "text": "I thought it was over.",
+   "start": 91.412,
+   "end": 92.918,
+   "voice": "narrator"
+  },
+  {
+   "text": "Until I got home the next evening.",
+   "start": 93.292,
+   "end": 95.458,
+   "voice": "narrator"
+  },
+  {
+   "text": "There was a new message on my bathroom mirror.",
+   "start": 96.152,
+   "end": 98.648,
+   "voice": "narrator"
+  },
+  {
+   "text": "This time, it said:",
+   "start": 98.792,
+   "end": 100.288,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"You were supposed to leave.\"",
+   "start": 101.015,
+   "end": 102.765,
+   "voice": "narrator"
+  },
+  {
+   "text": "And underneath it...",
+   "start": 103.231,
+   "end": 104.535,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"I never did.\"",
+   "start": 105.371,
+   "end": 106.595,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then someone knocked on my bedroom door.",
+   "start": 107.761,
+   "end": 110.475,
+   "voice": "narrator"
+  },
+  {
+   "text": "From the inside.",
+   "start": 111.351,
+   "end": 112.665,
+   "voice": "narrator"
+  }
+ ],
+ "words": [
+  {
+   "text": "Every",
+   "start": 1.42,
+   "end": 1.78,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "night,",
+   "start": 1.78,
+   "end": 2.18,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "before",
+   "start": 2.18,
+   "end": 2.58,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "going",
+   "start": 2.58,
+   "end": 2.9,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "to",
+   "start": 2.9,
+   "end": 3.1,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "bed,",
+   "start": 3.1,
+   "end": 3.5,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 3.5,
+   "end": 3.78,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "check",
+   "start": 3.78,
+   "end": 4.1,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "that",
+   "start": 4.1,
+   "end": 4.26,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 4.26,
+   "end": 4.46,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "apartment",
+   "start": 4.46,
+   "end": 5.02,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "door",
+   "start": 5.02,
+   "end": 5.34,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "is",
+   "start": 5.34,
+   "end": 5.54,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "locked.",
+   "start": 5.54,
+   "end": 5.87,
+   "line": 0,
+   "voice": "narrator"
+  },
+  {
+   "text": "Last",
+   "start": 6.17,
+   "end": 6.69,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "week,",
+   "start": 6.69,
+   "end": 7.09,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 7.09,
+   "end": 7.33,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "noticed",
+   "start": 7.33,
+   "end": 7.93,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "something",
+   "start": 7.93,
+   "end": 8.41,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "strange.",
+   "start": 8.41,
+   "end": 9.02,
+   "line": 1,
+   "voice": "narrator"
+  },
+  {
+   "text": "Every",
+   "start": 9.52,
+   "end": 10.12,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "morning,",
+   "start": 10.12,
+   "end": 10.76,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 10.76,
+   "end": 11.0,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 11.0,
+   "end": 11.32,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "unlocked.",
+   "start": 11.32,
+   "end": 12.03,
+   "line": 2,
+   "voice": "narrator"
+  },
+  {
+   "text": "From",
+   "start": 12.63,
+   "end": 12.95,
+   "line": 3,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 12.95,
+   "end": 13.27,
+   "line": 3,
+   "voice": "narrator"
+  },
+  {
+   "text": "inside.",
+   "start": 13.27,
+   "end": 13.98,
+   "line": 3,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 14.55,
+   "end": 15.03,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "live",
+   "start": 15.03,
+   "end": 15.35,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "alone.",
+   "start": 15.35,
+   "end": 15.82,
+   "line": 4,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 15.87,
+   "end": 16.147,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "checked",
+   "start": 16.147,
+   "end": 16.625,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 16.625,
+   "end": 16.79,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "lock.",
+   "start": 16.79,
+   "end": 17.13,
+   "line": 5,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing",
+   "start": 17.374,
+   "end": 17.734,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 17.734,
+   "end": 17.974,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "broken.",
+   "start": 17.974,
+   "end": 18.41,
+   "line": 6,
+   "voice": "narrator"
+  },
+  {
+   "text": "But",
+   "start": 18.824,
+   "end": 19.144,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 19.144,
+   "end": 19.384,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "next",
+   "start": 19.384,
+   "end": 19.904,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "morning,",
+   "start": 19.904,
+   "end": 20.384,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 20.384,
+   "end": 20.624,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "shoes",
+   "start": 20.624,
+   "end": 21.104,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "were",
+   "start": 21.104,
+   "end": 21.384,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "facing",
+   "start": 21.384,
+   "end": 21.784,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 21.784,
+   "end": 21.984,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "door.",
+   "start": 21.984,
+   "end": 22.33,
+   "line": 7,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 22.364,
+   "end": 22.684,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "always",
+   "start": 22.684,
+   "end": 23.084,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "leave",
+   "start": 23.084,
+   "end": 23.284,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "them",
+   "start": 23.284,
+   "end": 23.484,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "facing",
+   "start": 23.484,
+   "end": 23.884,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 23.884,
+   "end": 24.124,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "wall.",
+   "start": 24.124,
+   "end": 24.48,
+   "line": 8,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then",
+   "start": 24.624,
+   "end": 25.184,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 25.184,
+   "end": 25.504,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "noticed",
+   "start": 25.504,
+   "end": 25.984,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 25.984,
+   "end": 26.224,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "bathroom",
+   "start": 26.224,
+   "end": 26.744,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "mirror",
+   "start": 26.744,
+   "end": 27.144,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "had",
+   "start": 27.144,
+   "end": 27.304,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 27.304,
+   "end": 27.424,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "message",
+   "start": 27.424,
+   "end": 27.904,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "written",
+   "start": 27.904,
+   "end": 28.264,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "on",
+   "start": 28.264,
+   "end": 28.464,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "it:",
+   "start": 28.464,
+   "end": 28.5,
+   "line": 9,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"I",
+   "start": 29.164,
+   "end": 29.524,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "know",
+   "start": 29.524,
+   "end": 29.924,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "you",
+   "start": 29.924,
+   "end": 30.244,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "can",
+   "start": 30.244,
+   "end": 30.604,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "see",
+   "start": 30.604,
+   "end": 30.924,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "me.\"",
+   "start": 30.924,
+   "end": 31.1,
+   "line": 10,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 32.054,
+   "end": 32.214,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "immediately",
+   "start": 32.214,
+   "end": 32.894,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "called",
+   "start": 32.894,
+   "end": 33.174,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 33.174,
+   "end": 33.374,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "landlord.",
+   "start": 33.374,
+   "end": 33.95,
+   "line": 11,
+   "voice": "narrator"
+  },
+  {
+   "text": "He",
+   "start": 34.024,
+   "end": 34.304,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "went",
+   "start": 34.304,
+   "end": 34.584,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "completely",
+   "start": 34.584,
+   "end": 35.264,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "silent",
+   "start": 35.264,
+   "end": 35.744,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "when",
+   "start": 35.744,
+   "end": 35.904,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 35.904,
+   "end": 36.024,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "described",
+   "start": 36.024,
+   "end": 36.544,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "what",
+   "start": 36.544,
+   "end": 36.784,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "happened.",
+   "start": 36.784,
+   "end": 37.16,
+   "line": 12,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then",
+   "start": 37.674,
+   "end": 38.114,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "he",
+   "start": 38.114,
+   "end": 38.434,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "asked",
+   "start": 38.434,
+   "end": 38.794,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "me",
+   "start": 38.794,
+   "end": 39.074,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "one",
+   "start": 39.074,
+   "end": 39.394,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "question:",
+   "start": 39.394,
+   "end": 39.91,
+   "line": 13,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Did",
+   "start": 40.354,
+   "end": 40.634,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "you",
+   "start": 40.634,
+   "end": 40.834,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "ever",
+   "start": 40.834,
+   "end": 41.074,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "find",
+   "start": 41.074,
+   "end": 41.354,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "out",
+   "start": 41.354,
+   "end": 41.514,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "who",
+   "start": 41.514,
+   "end": 41.674,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "lived",
+   "start": 41.674,
+   "end": 41.954,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "in",
+   "start": 41.954,
+   "end": 42.074,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "your",
+   "start": 42.074,
+   "end": 42.234,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "apartment",
+   "start": 42.234,
+   "end": 42.794,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "before",
+   "start": 42.794,
+   "end": 43.154,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "you?\"",
+   "start": 43.154,
+   "end": 43.33,
+   "line": 14,
+   "voice": "landlord"
+  },
+  {
+   "text": "I",
+   "start": 44.034,
+   "end": 44.354,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "said",
+   "start": 44.354,
+   "end": 44.754,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "no.",
+   "start": 44.754,
+   "end": 45.14,
+   "line": 15,
+   "voice": "narrator"
+  },
+  {
+   "text": "He",
+   "start": 45.184,
+   "end": 45.584,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "replied:",
+   "start": 45.584,
+   "end": 46.18,
+   "line": 16,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"That's",
+   "start": 46.594,
+   "end": 47.154,
+   "line": 17,
+   "voice": "landlord"
+  },
+  {
+   "text": "strange.",
+   "start": 47.154,
+   "end": 47.704,
+   "line": 17,
+   "voice": "landlord"
+  },
+  {
+   "text": "The",
+   "start": 48.057,
+   "end": 48.297,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "previous",
+   "start": 48.297,
+   "end": 48.817,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "tenant",
+   "start": 48.817,
+   "end": 49.257,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "never",
+   "start": 49.257,
+   "end": 49.537,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "moved",
+   "start": 49.537,
+   "end": 49.937,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "out.",
+   "start": 49.937,
+   "end": 50.164,
+   "line": 18,
+   "voice": "landlord"
+  },
+  {
+   "text": "We",
+   "start": 50.877,
+   "end": 51.157,
+   "line": 19,
+   "voice": "landlord"
+  },
+  {
+   "text": "just...",
+   "start": 51.157,
+   "end": 51.637,
+   "line": 19,
+   "voice": "landlord"
+  },
+  {
+   "text": "never",
+   "start": 51.637,
+   "end": 52.037,
+   "line": 19,
+   "voice": "landlord"
+  },
+  {
+   "text": "found",
+   "start": 52.037,
+   "end": 52.437,
+   "line": 19,
+   "voice": "landlord"
+  },
+  {
+   "text": "him.\"",
+   "start": 52.437,
+   "end": 52.554,
+   "line": 19,
+   "voice": "landlord"
+  },
+  {
+   "text": "That",
+   "start": 53.667,
+   "end": 54.107,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "night,",
+   "start": 54.107,
+   "end": 54.467,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 54.467,
+   "end": 54.747,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "decided",
+   "start": 54.747,
+   "end": 55.347,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "to",
+   "start": 55.347,
+   "end": 55.467,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "sleep",
+   "start": 55.467,
+   "end": 55.827,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "somewhere",
+   "start": 55.827,
+   "end": 56.307,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "else.",
+   "start": 56.307,
+   "end": 56.614,
+   "line": 20,
+   "voice": "narrator"
+  },
+  {
+   "text": "Before",
+   "start": 56.887,
+   "end": 57.287,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "leaving,",
+   "start": 57.287,
+   "end": 57.847,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 57.847,
+   "end": 58.087,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "set",
+   "start": 58.087,
+   "end": 58.367,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 58.367,
+   "end": 58.567,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "old",
+   "start": 58.567,
+   "end": 58.847,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "phone",
+   "start": 58.847,
+   "end": 59.247,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "on",
+   "start": 59.247,
+   "end": 59.367,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 59.367,
+   "end": 59.527,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "shelf,",
+   "start": 59.527,
+   "end": 60.047,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "recording.",
+   "start": 60.047,
+   "end": 60.724,
+   "line": 21,
+   "voice": "narrator"
+  },
+  {
+   "text": "When",
+   "start": 61.197,
+   "end": 61.477,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 61.477,
+   "end": 61.677,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "watched",
+   "start": 61.677,
+   "end": 62.037,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 62.037,
+   "end": 62.197,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "footage",
+   "start": 62.197,
+   "end": 62.677,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "later,",
+   "start": 62.677,
+   "end": 63.117,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 63.117,
+   "end": 63.357,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "noticed",
+   "start": 63.357,
+   "end": 63.997,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "something.",
+   "start": 63.997,
+   "end": 64.364,
+   "line": 22,
+   "voice": "narrator"
+  },
+  {
+   "text": "At",
+   "start": 65.018,
+   "end": 65.258,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "exactly",
+   "start": 65.258,
+   "end": 65.938,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "two-seventeen",
+   "start": 65.938,
+   "end": 67.018,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "A.M.,",
+   "start": 67.018,
+   "end": 67.578,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 67.578,
+   "end": 67.858,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "bedroom",
+   "start": 67.858,
+   "end": 68.458,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "door",
+   "start": 68.458,
+   "end": 68.938,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "slowly",
+   "start": 68.938,
+   "end": 69.698,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "opened.",
+   "start": 69.698,
+   "end": 70.124,
+   "line": 23,
+   "voice": "narrator"
+  },
+  {
+   "text": "A",
+   "start": 70.718,
+   "end": 70.998,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "man",
+   "start": 70.998,
+   "end": 71.398,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "walked",
+   "start": 71.398,
+   "end": 71.838,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "out.",
+   "start": 71.838,
+   "end": 72.024,
+   "line": 24,
+   "voice": "narrator"
+  },
+  {
+   "text": "He",
+   "start": 72.008,
+   "end": 72.328,
+   "line": 25,
+   "voice": "narrator"
+  },
+  {
+   "text": "looked",
+   "start": 72.328,
+   "end": 72.608,
+   "line": 25,
+   "voice": "narrator"
+  },
+  {
+   "text": "around",
+   "start": 72.608,
+   "end": 72.968,
+   "line": 25,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 72.968,
+   "end": 73.128,
+   "line": 25,
+   "voice": "narrator"
+  },
+  {
+   "text": "apartment.",
+   "start": 73.128,
+   "end": 73.684,
+   "line": 25,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then",
+   "start": 74.308,
+   "end": 74.748,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "he",
+   "start": 74.748,
+   "end": 75.108,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "walked",
+   "start": 75.108,
+   "end": 75.508,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "straight",
+   "start": 75.508,
+   "end": 75.948,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "towards",
+   "start": 75.948,
+   "end": 76.388,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 76.388,
+   "end": 76.588,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "camera.",
+   "start": 76.588,
+   "end": 77.034,
+   "line": 26,
+   "voice": "narrator"
+  },
+  {
+   "text": "And",
+   "start": 77.218,
+   "end": 77.498,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "whispered:",
+   "start": 77.498,
+   "end": 78.144,
+   "line": 27,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"Why",
+   "start": 78.924,
+   "end": 79.244,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "are",
+   "start": 79.244,
+   "end": 79.404,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "you",
+   "start": 79.404,
+   "end": 79.684,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "showing",
+   "start": 79.684,
+   "end": 80.164,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "people",
+   "start": 80.164,
+   "end": 80.564,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "my",
+   "start": 80.564,
+   "end": 80.924,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "house?\"",
+   "start": 80.924,
+   "end": 81.434,
+   "line": 28,
+   "voice": "man"
+  },
+  {
+   "text": "I",
+   "start": 82.648,
+   "end": 82.888,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "called",
+   "start": 82.888,
+   "end": 83.288,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 83.288,
+   "end": 83.448,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "police.",
+   "start": 83.448,
+   "end": 84.024,
+   "line": 29,
+   "voice": "narrator"
+  },
+  {
+   "text": "They",
+   "start": 84.148,
+   "end": 84.388,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "checked",
+   "start": 84.388,
+   "end": 84.748,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 84.748,
+   "end": 84.908,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "apartment.",
+   "start": 84.908,
+   "end": 85.474,
+   "line": 30,
+   "voice": "narrator"
+  },
+  {
+   "text": "Nothing.",
+   "start": 86.328,
+   "end": 86.884,
+   "line": 31,
+   "voice": "narrator"
+  },
+  {
+   "text": "No",
+   "start": 87.008,
+   "end": 87.368,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "fingerprints.",
+   "start": 87.368,
+   "end": 88.238,
+   "line": 32,
+   "voice": "narrator"
+  },
+  {
+   "text": "No",
+   "start": 88.502,
+   "end": 88.782,
+   "line": 33,
+   "voice": "narrator"
+  },
+  {
+   "text": "evidence.",
+   "start": 88.782,
+   "end": 89.418,
+   "line": 33,
+   "voice": "narrator"
+  },
+  {
+   "text": "No",
+   "start": 89.672,
+   "end": 90.072,
+   "line": 34,
+   "voice": "narrator"
+  },
+  {
+   "text": "one",
+   "start": 90.072,
+   "end": 90.432,
+   "line": 34,
+   "voice": "narrator"
+  },
+  {
+   "text": "inside.",
+   "start": 90.432,
+   "end": 91.028,
+   "line": 34,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 91.412,
+   "end": 91.852,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "thought",
+   "start": 91.852,
+   "end": 92.172,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 92.172,
+   "end": 92.372,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 92.372,
+   "end": 92.612,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "over.",
+   "start": 92.612,
+   "end": 92.918,
+   "line": 35,
+   "voice": "narrator"
+  },
+  {
+   "text": "Until",
+   "start": 93.292,
+   "end": 93.772,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "I",
+   "start": 93.772,
+   "end": 93.932,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "got",
+   "start": 93.932,
+   "end": 94.252,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "home",
+   "start": 94.252,
+   "end": 94.492,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 94.492,
+   "end": 94.652,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "next",
+   "start": 94.652,
+   "end": 95.052,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "evening.",
+   "start": 95.052,
+   "end": 95.458,
+   "line": 36,
+   "voice": "narrator"
+  },
+  {
+   "text": "There",
+   "start": 96.152,
+   "end": 96.392,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "was",
+   "start": 96.392,
+   "end": 96.592,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "a",
+   "start": 96.592,
+   "end": 96.712,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "new",
+   "start": 96.712,
+   "end": 97.032,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "message",
+   "start": 97.032,
+   "end": 97.472,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "on",
+   "start": 97.472,
+   "end": 97.592,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 97.592,
+   "end": 97.792,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "bathroom",
+   "start": 97.792,
+   "end": 98.312,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "mirror.",
+   "start": 98.312,
+   "end": 98.648,
+   "line": 37,
+   "voice": "narrator"
+  },
+  {
+   "text": "This",
+   "start": 98.792,
+   "end": 99.232,
+   "line": 38,
+   "voice": "narrator"
+  },
+  {
+   "text": "time,",
+   "start": 99.232,
+   "end": 99.632,
+   "line": 38,
+   "voice": "narrator"
+  },
+  {
+   "text": "it",
+   "start": 99.632,
+   "end": 99.992,
+   "line": 38,
+   "voice": "narrator"
+  },
+  {
+   "text": "said:",
+   "start": 99.992,
+   "end": 100.288,
+   "line": 38,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"You",
+   "start": 101.015,
+   "end": 101.255,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "were",
+   "start": 101.255,
+   "end": 101.415,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "supposed",
+   "start": 101.415,
+   "end": 102.055,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "to",
+   "start": 102.055,
+   "end": 102.295,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "leave.\"",
+   "start": 102.295,
+   "end": 102.765,
+   "line": 39,
+   "voice": "narrator"
+  },
+  {
+   "text": "And",
+   "start": 103.231,
+   "end": 103.631,
+   "line": 40,
+   "voice": "narrator"
+  },
+  {
+   "text": "underneath",
+   "start": 103.631,
+   "end": 104.431,
+   "line": 40,
+   "voice": "narrator"
+  },
+  {
+   "text": "it...",
+   "start": 104.431,
+   "end": 104.535,
+   "line": 40,
+   "voice": "narrator"
+  },
+  {
+   "text": "\"I",
+   "start": 105.371,
+   "end": 105.691,
+   "line": 41,
+   "voice": "narrator"
+  },
+  {
+   "text": "never",
+   "start": 105.691,
+   "end": 106.211,
+   "line": 41,
+   "voice": "narrator"
+  },
+  {
+   "text": "did.\"",
+   "start": 106.211,
+   "end": 106.595,
+   "line": 41,
+   "voice": "narrator"
+  },
+  {
+   "text": "Then",
+   "start": 107.761,
+   "end": 108.281,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "someone",
+   "start": 108.281,
+   "end": 108.921,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "knocked",
+   "start": 108.921,
+   "end": 109.321,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "on",
+   "start": 109.321,
+   "end": 109.481,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "my",
+   "start": 109.481,
+   "end": 109.641,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "bedroom",
+   "start": 109.641,
+   "end": 110.161,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "door.",
+   "start": 110.161,
+   "end": 110.475,
+   "line": 42,
+   "voice": "narrator"
+  },
+  {
+   "text": "From",
+   "start": 111.351,
+   "end": 111.631,
+   "line": 43,
+   "voice": "narrator"
+  },
+  {
+   "text": "the",
+   "start": 111.631,
+   "end": 111.911,
+   "line": 43,
+   "voice": "narrator"
+  },
+  {
+   "text": "inside.",
+   "start": 111.911,
+   "end": 112.665,
+   "line": 43,
+   "voice": "narrator"
+  }
+ ]
+}
