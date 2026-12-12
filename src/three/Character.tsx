@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {FaceKind, canvasTexture, faceTexture, faceTextureHi} from './textures';
 
 /** Toy-like vinyl figure: big sphere head, soft capsule body. Feet at the group origin, ~1.6 m tall. */
-export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale' | 'reader' | 'lady' | 'renter' | 'lodger' | 'landlord';
+export type Outfit = 'you' | 'clerk' | 'bellhop' | 'guest' | 'guest2' | 'guest3' | 'pajamas' | 'double' | 'hiker' | 'mimic' | 'sleeper' | 'brother' | 'sis' | 'suit' | 'mourner' | 'mourner2' | 'cop' | 'grandma' | 'grandmaGhost' | 'tenant' | 'officer' | 'officer2' | 'attendant' | 'nightman' | 'drowned' | 'jack' | 'mike' | 'mom' | 'pale' | 'reader' | 'lady' | 'renter' | 'lodger' | 'landlord' | 'pjs';
 
 export type Pose = {
   headPitch?: number; // + looks down
@@ -90,6 +90,31 @@ const flannel = () =>
     return new THREE.MeshStandardMaterial({map: tex, roughness: 0.95});
   });
 const bodyMat = (outfit: Outfit, color: string) => (outfit === 'renter' ? flannel() : cloth(color));
+/** Plaid pyjama trousers: navy with a green and pale check. */
+const plaid = () =>
+  mat('plaid', () => {
+    const tex = canvasTexture(
+      'plaid',
+      128,
+      128,
+      (ctx, w, h) => {
+        ctx.fillStyle = '#34445a';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(40,70,52,0.7)';
+        ctx.fillRect(0, 30, w, 26);
+        ctx.fillRect(30, 0, 26, h);
+        ctx.fillStyle = 'rgba(210,214,200,0.28)';
+        ctx.fillRect(0, 88, w, 4);
+        ctx.fillRect(88, 0, 4, h);
+        ctx.fillStyle = 'rgba(10,14,20,0.3)';
+        ctx.fillRect(0, 108, w, 10);
+        ctx.fillRect(108, 0, 10, h);
+      },
+      {repeat: [2, 3]},
+    );
+    return new THREE.MeshStandardMaterial({map: tex, roughness: 0.95});
+  });
+const legMat = (outfit: Outfit, color: string) => (outfit === 'pjs' ? plaid() : cloth(color));
 const gold = () => mat('gold', () => new THREE.MeshStandardMaterial({color: '#c99a45', metalness: 1, roughness: 0.3}));
 
 const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: string; hands: string}> = {
@@ -141,8 +166,10 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   renter: {skin: '#ebe1d4', body: '#7a2a26', arm: '#7a2a26', legs: '#2b3242', hands: '#ebe1d4'},
   lodger: {skin: '#b4b3ab', body: '#a69c84', arm: '#b4b3ab', legs: '#3e3831', hands: '#a9a8a0'},
   landlord: {skin: '#e9dccd', body: '#6a5440', arm: '#6a5440', legs: '#35333a', hands: '#e9dccd'},
+  // The Last House on the Street: him (and the thing wearing his face): a heather-grey tee, plaid pyjama trousers
+  pjs: {skin: '#ebe2d6', body: '#6c7078', arm: '#6c7078', legs: '#3a4a5e', hands: '#ebe2d6'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14', lady: '#0b0a0a', renter: '#2a1b12', lodger: '#141210', landlord: '#cdc8c0'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14', lady: '#0b0a0a', renter: '#2a1b12', lodger: '#141210', landlord: '#cdc8c0', pjs: '#2a1d14'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -210,7 +237,7 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
         {/* legs */}
         {!headOnly && [-1, 1].map((s) => (
           <group key={s} position={[s * 0.1, hip, 0]} rotation={[sit ? -Math.PI / 2 : s * swing, 0, 0]}>
-            <mesh geometry={geo.leg} material={cloth(o.legs)} position={[0, -0.27, 0]} castShadow={cast} />
+            <mesh geometry={geo.leg} material={legMat(outfit, o.legs)} position={[0, -0.27, 0]} castShadow={cast} />
           </group>
         ))}
         {/* the long white dress: a full skirt to the ground, a ruffled hem, a band of lace at the waist */}
@@ -301,6 +328,20 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
               <mesh material={cloth('#5c6066')} position={[0, 0.22, 0.17]} scale={[1, 0.6, 0.2]}>
                 <sphereGeometry args={[0.13, 16, 10]} />
               </mesh>
+            </group>
+          )}
+          {outfit === 'pjs' && !headOnly && (
+            <group>
+              {/* the tee's crew neck and a little henley placket */}
+              <mesh material={cloth('#7d8086')} position={[0, 0.6, 0.02]} rotation={[0.25, 0, 0]} scale={[1, 0.42, 0.85]}>
+                <torusGeometry args={[0.1, 0.018, 8, 24]} />
+              </mesh>
+              <mesh material={cloth('#7a7d83')} position={[0, 0.52, 0.163]}>
+                <boxGeometry args={[0.03, 0.12, 0.006]} />
+              </mesh>
+              {[0.55, 0.5].map((y) => (
+                <mesh key={y} geometry={geo.button} material={vinyl('#d8d4cc', 0.4)} position={[0, y, 0.167]} scale={[0.45, 0.45, 0.3]} />
+              ))}
             </group>
           )}
           {outfit === 'renter' && !headOnly && (

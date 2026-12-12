@@ -32,7 +32,9 @@ export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 
   // the gas station: her mouth stretching open, far too wide
   | 'gape'
   // The Person Who Never Left: the man who never left (sunken eyes, pinprick pupils) and the landlord
-  | 'lodger' | 'lodgerWhisper' | 'oldman' | 'oldmanGrave';
+  | 'lodger' | 'lodgerWhisper' | 'oldman' | 'oldmanGrave'
+  // The Last House on the Street: his reflection's eyes sliding to the door
+  | 'stareSide1' | 'stareSide2' | 'stareSide3';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -277,7 +279,7 @@ export const faceTexture = (kind: FaceKind, girly = false) =>
     if (girly) drawGirly(kind, ctx, w, h);
   });
 
-const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead', 'lodger', 'lodgerWhisper', 'oldman', 'oldmanGrave'];
+const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead', 'lodger', 'lodgerWhisper', 'oldman', 'oldmanGrave', 'stareSide1', 'stareSide2', 'stareSide3'];
 /** Still Upstairs: the grandmother's faces. Glasses are separate meshes (Character, outfit 'grandma'). */
 const drawGranny = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.clearRect(0, 0, w, h);
@@ -892,18 +894,21 @@ const drawFace17 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h:
     ctx.stroke();
     return;
   }
-  // the narrator: toy face with tired shadows under the eyes
+  // the narrator: toy face with tired shadows under the eyes (the reflection's eyes slide sideways: stareSide1..3)
+  const side = kind === 'stareSide1' ? 1 : kind === 'stareSide2' ? 2 : kind === 'stareSide3' ? 3 : 0;
+  if (side) kind = 'stare';
+  const look = -[0, 44, 84, 118][side];
   const big = kind === 'stare' || kind === 'fear';
   const rx = big ? 30 : 22;
   const ry = big ? 36 : 25;
   for (const s of [-1, 1]) {
-    const ex = cx + s * 105;
-    const g = ctx.createRadialGradient(ex, eyeY + 48, 4, ex, eyeY + 48, 62);
+    const ex = cx + s * 105 + look;
+    const g = ctx.createRadialGradient(ex - look, eyeY + 48, 4, ex - look, eyeY + 48, 62);
     g.addColorStop(0, 'rgba(120,95,110,0.33)');
     g.addColorStop(1, 'rgba(120,95,110,0)');
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.ellipse(ex, eyeY + 48, 64, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex - look, eyeY + 48, 64, 30, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = ink;
     ctx.beginPath();

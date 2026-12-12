@@ -349,3 +349,20 @@ The footage is a fixed camera on the shelf, night-mode green, REC 02:17, tears o
 Owner's direction: music silent from the police on; three slow knocks, cut to black on the third, which rings 1 s
 (silence after it asserted in mix.py). The open front door swings to the north: film it from the south side.
 
+## "The Last House on the Street" (nineteenth video: the double at his window)
+`projects/lasthouse/` (script.txt with my accepted fixes, guide.md = owner's direction + casting, join_voices.py, mix.py),
+`src/videos/lasthouse/` (cues.ts, Scene.tsx, LastHouseFilm.tsx), composition `LastHouse`. `npm run lasthouse:render` →
+`out/LastHouse.mp4` (120.9 s, 7,250 frames, 24.0 Mbps, 366 MB); uploaded as `renders/LastHouse.mp4`.
+Voices: James narrates and whispers the last line (made a whisper in mix.py: random-phase STFT blended with his take);
+Adam is the brother on a phone line (the scream breaks up through the speaker). Both read the whole script.
+One continuous set (only the house shell is hollow): the house at the end of a dead-end street against the woods, rain,
+a sodium street lamp; the bedroom behind the real front window (curtains with a glowing silhouette when closed), the
+hallway to the front door. Toy look: new outfit `pjs` (heather tee, plaid pyjama trousers), worn by him and the double.
+Layers: the real him and the double inside are on **layer 2** (main camera only), his reflection on **layer 1** (the
+mirror only, `getReflectionCamera` sets layers 0+1), so the double shows in the selfie but never in the mirror, and the
+reflection can look at the door (`headYaw`, faces `stareSide1..3`) while he doesn't. The mirror frame sits behind the glass
+(at the same depth it z-fought into a hatch pattern). Footprints (`PRINTS`) follow a route from the yard through the front
+door into his room and stop at his heels; inside they appear one by one with a wet step each. The selfie/photo/thread
+canvas is the 3D view laid into the phone (photo = the moment of the flash, zooming to the double).
+Ending: black after "my own voice whispered:", 1.8 s of digital silence (asserted), the whisper, nothing after (asserted).
+

@@ -61,6 +61,9 @@
     "neverleft:voice": "python3 projects/neverleft/join_voices.py",
     "neverleft:mix": "python3 projects/neverleft/mix.py",
     "neverleft:render": "remotion render NeverLeft out/NeverLeft.mp4",
+    "lasthouse:voice": "python3 projects/lasthouse/join_voices.py",
+    "lasthouse:mix": "python3 projects/lasthouse/mix.py",
+    "lasthouse:render": "remotion render LastHouse out/LastHouse.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

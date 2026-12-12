@@ -15,6 +15,7 @@ import {DURATION_FRAMES as NEWS_FRAMES, FPS as NEWS_FPS, NewsFilm} from './video
 import {DURATION_FRAMES as PRET_FRAMES, FPS as PRET_FPS, PretFilm} from './videos/pret/PretFilm';
 import {DURATION_FRAMES as PHOTO_FRAMES, FPS as PHOTO_FPS, PhotoFilm} from './videos/photo/PhotoFilm';
 import {DURATION_FRAMES as SPK_FRAMES, FPS as SPK_FPS, SpeakerFilm} from './videos/speaker/SpeakerFilm';
+import {DURATION_FRAMES as LH_FRAMES, FPS as LH_FPS, LastHouseFilm} from './videos/lasthouse/LastHouseFilm';
 import {DURATION_FRAMES as NL_FRAMES, FPS as NL_FPS, NeverLeftFilm} from './videos/neverleft/NeverLeftFilm';
 import {DURATION_FRAMES as NT_FRAMES, FPS as NT_FPS, NangTani} from './videos/nangtani/NangTani';
 import {DURATION_FRAMES as THREE_AM_FRAMES, FPS as THREE_AM_FPS, ThreeAM} from './videos/3am/ThreeAM';
@@ -39,5 +40,6 @@ export const Root: React.FC = () => (
     <Composition id="FifthPerson" component={PhotoFilm} durationInFrames={PHOTO_FRAMES} fps={PHOTO_FPS} width={1080} height={1920} />
     <Composition id="SmartSpeaker" component={SpeakerFilm} durationInFrames={SPK_FRAMES} fps={SPK_FPS} width={1080} height={1920} />
     <Composition id="NeverLeft" component={NeverLeftFilm} durationInFrames={NL_FRAMES} fps={NL_FPS} width={1080} height={1920} />
+    <Composition id="LastHouse" component={LastHouseFilm} durationInFrames={LH_FRAMES} fps={LH_FPS} width={1080} height={1920} />
   </>
 );

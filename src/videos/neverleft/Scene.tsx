@@ -19,7 +19,7 @@ const m = (key: string, make: () => THREE.Material) => {
 const basic = (key: string, color: string, extra: THREE.MeshBasicMaterialParameters = {}) => m(`b-${key}`, () => new THREE.MeshBasicMaterial({color, toneMapped: false, ...extra}));
 
 /** The scene's background and fog (a <color attach> inside a group does nothing). */
-const Atmos: React.FC<{color: string; density: number}> = ({color, density}) => {
+export const Atmos: React.FC<{color: string; density: number}> = ({color, density}) => {
   const {scene} = useThree();
   useLayoutEffect(() => {
     scene.background = new THREE.Color(color);
@@ -29,7 +29,7 @@ const Atmos: React.FC<{color: string; density: number}> = ({color, density}) => 
 };
 
 // ============================================================== textures
-const noisy = (ctx: CanvasRenderingContext2D, w: number, h: number, n: number, a: number, seed = 1) => {
+export const noisy = (ctx: CanvasRenderingContext2D, w: number, h: number, n: number, a: number, seed = 1) => {
   for (let i = 0; i < n; i++) {
     const v = Math.floor(hash(i * 3.1 + seed) * 60);
     ctx.fillStyle = `rgba(${v},${v},${v},${a * hash(i * 1.3 + seed)})`;
@@ -37,7 +37,7 @@ const noisy = (ctx: CanvasRenderingContext2D, w: number, h: number, n: number, a
   }
 };
 /** Old wallpaper: a faint stripe, a little grime. */
-const paperTex = (key: string, base: string, stripe: string) =>
+export const paperTex = (key: string, base: string, stripe: string) =>
   canvasTexture(
     `nl-paper-${key}`,
     256,
@@ -88,7 +88,7 @@ const floorTileTex = () =>
     },
     {repeat: [4, 4]},
   );
-const rugTex = () =>
+export const rugTex = () =>
   canvasTexture('nl-rug', 256, 384, (ctx, w, h) => {
     ctx.fillStyle = '#5a3a32';
     ctx.fillRect(0, 0, w, h);
@@ -108,7 +108,7 @@ const rugTex = () =>
     }
     noisy(ctx, w, h, 3000, 0.12);
   });
-const bookTex = () =>
+export const bookTex = () =>
   canvasTexture('nl-books', 512, 128, (ctx, w, h) => {
     ctx.fillStyle = '#1a1614';
     ctx.fillRect(0, 0, w, h);
@@ -345,7 +345,7 @@ const spillTex = () =>
     ctx.fillStyle = s;
     ctx.fillRect(0, 0, w, h);
   });
-const softShadowTex = () =>
+export const softShadowTex = () =>
   canvasTexture('nl-softshadow', 128, 128, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
     g.addColorStop(0, 'rgba(0,0,0,0.95)');
@@ -358,7 +358,7 @@ const softShadowTex = () =>
 // ============================================================== walls with holes
 type Hole = {a: number; b: number; y0: number; y1: number};
 /** A wall along z at x (from z0 to z1), thickness 0.1, with rectangular holes. */
-const WallX: React.FC<{x: number; z0: number; z1: number; holes?: Hole[]; mat: THREE.Material; h?: number}> = ({x, z0, z1, holes = [], mat, h = H}) => {
+export const WallX: React.FC<{x: number; z0: number; z1: number; holes?: Hole[]; mat: THREE.Material; h?: number}> = ({x, z0, z1, holes = [], mat, h = H}) => {
   const pieces: [number, number, number, number][] = []; // z0, z1, y0, y1
   let cur = z0;
   for (const o of [...holes].sort((p, q) => p.a - q.a)) {
@@ -376,7 +376,7 @@ const WallX: React.FC<{x: number; z0: number; z1: number; holes?: Hole[]; mat: T
     </group>
   );
 };
-const WallZ: React.FC<{z: number; x0: number; x1: number; holes?: Hole[]; mat: THREE.Material; h?: number}> = ({z, x0, x1, holes = [], mat, h = H}) => {
+export const WallZ: React.FC<{z: number; x0: number; x1: number; holes?: Hole[]; mat: THREE.Material; h?: number}> = ({z, x0, x1, holes = [], mat, h = H}) => {
   const pieces: [number, number, number, number][] = [];
   let cur = x0;
   for (const o of [...holes].sort((p, q) => p.a - q.a)) {
@@ -398,7 +398,7 @@ const WallZ: React.FC<{z: number; x0: number; x1: number; holes?: Hole[]; mat: T
 // ============================================================== doors
 /** A painted interior door in its own frame: the wall at local z = 0, the viewer's room towards +z.
  *  Hinged at local x = hinge * w/2; open (radians) swings it away from the viewer (into -z). */
-const DoorLeaf: React.FC<{w: number; hinge: 1 | -1; open: number; color: string; shake?: number; children?: React.ReactNode; knobs?: boolean}> = ({w, hinge, open, color, shake = 0, children, knobs = true}) => {
+export const DoorLeaf: React.FC<{w: number; hinge: 1 | -1; open: number; color: string; shake?: number; children?: React.ReactNode; knobs?: boolean}> = ({w, hinge, open, color, shake = 0, children, knobs = true}) => {
   const paint = std(color, 0.55);
   const panel = std(color, 0.7);
   const hx = (hinge * w) / 2;
@@ -550,7 +550,7 @@ const FrontDoor: React.FC<{open: number; turn: number; chainOn: boolean; t: numb
 
 // ============================================================== hands
 /** A forearm and hand reaching in: from `elbow` to `hand`. Grey and long-fingered for him; toy hands otherwise. */
-const Reach: React.FC<{elbow: V3; hand: V3; sleeve: THREE.Material; skin: THREE.Material; fingers?: boolean; roll?: number; children?: React.ReactNode}> = ({elbow, hand, sleeve, skin, fingers, roll = 0, children}) => {
+export const Reach: React.FC<{elbow: V3; hand: V3; sleeve: THREE.Material; skin: THREE.Material; fingers?: boolean; roll?: number; children?: React.ReactNode}> = ({elbow, hand, sleeve, skin, fingers, roll = 0, children}) => {
   const dir = new THREE.Vector3(hand[0] - elbow[0], hand[1] - elbow[1], hand[2] - elbow[2]);
   const len = dir.length();
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
@@ -582,7 +582,7 @@ const Reach: React.FC<{elbow: V3; hand: V3; sleeve: THREE.Material; skin: THREE.
 };
 
 // ============================================================== props
-const Mug: React.FC<{color?: string}> = ({color = '#e8e2d6'}) => (
+export const Mug: React.FC<{color?: string}> = ({color = '#e8e2d6'}) => (
   <group>
     <mesh material={std(color, 0.35)} castShadow>
       <cylinderGeometry args={[0.04, 0.036, 0.1, 24]} />
@@ -596,7 +596,7 @@ const Mug: React.FC<{color?: string}> = ({color = '#e8e2d6'}) => (
   </group>
 );
 /** A phone in the hand (the hand's frame: +y up the arm): screen facing the holder. */
-const HandPhone: React.FC<{glow?: number}> = ({glow = 1}) => (
+export const HandPhone: React.FC<{glow?: number}> = ({glow = 1}) => (
   <group position={[0, -0.47, 0.05]}>
     <Box size={[0.075, 0.009, 0.155]} material={std('#111114', 0.3)} />
     <mesh position={[0, 0.0052, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -616,7 +616,7 @@ const Torch: React.FC = () => (
     </mesh>
   </group>
 );
-const Painting: React.FC<{position: V3; rotationY: number; v: number; size: [number, number]}> = ({position, rotationY, v, size}) => (
+export const Painting: React.FC<{position: V3; rotationY: number; v: number; size: [number, number]}> = ({position, rotationY, v, size}) => (
   <group position={position} rotation={[0, rotationY, 0]}>
     <Box size={[size[0] + 0.08, size[1] + 0.08, 0.03]} material={std('#2a1e16', 0.5)} cast={false} />
     <mesh position={[0, 0, 0.017]}>
@@ -625,7 +625,7 @@ const Painting: React.FC<{position: V3; rotationY: number; v: number; size: [num
     </mesh>
   </group>
 );
-const Plant: React.FC<{position: V3}> = ({position}) => (
+export const Plant: React.FC<{position: V3}> = ({position}) => (
   <group position={position}>
     <mesh material={std('#8a4a2e', 0.8)} position={[0, 0.14, 0]} castShadow>
       <cylinderGeometry args={[0.13, 0.1, 0.28, 20]} />
