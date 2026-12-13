@@ -369,7 +369,7 @@ Ending: black after "my own voice whispered:", 1.8 s of digital silence (asserte
 ## "Phi Hua Khat" (twentieth video: the headless ghost of Thailand)
 `projects/huakhat/` (script.txt with my accepted fixes + the owner's head change and ending B, guide.md = owner's direction
 + casting, join_voices.py, mix.py), `src/videos/huakhat/` (cues.ts, Scene.tsx, HuaKhatFilm.tsx), composition `HuaKhat`.
-`npm run huakhat:render` → `out/HuaKhat.mp4`; uploaded as `renders/HuaKhat.mp4`.
+`npm run huakhat:render` → `out/HuaKhat.mp4` (139.7 s, 8,384 frames, 24.0 Mbps, 424 MB); uploaded as `renders/HuaKhat.mp4`.
 Voices: Declan Sage narrates; Maria Moody is Niran's mother (line 34, phone band); Adam the headless man (line 40, through
 the door: muffled but kept intelligible -- a heavier lowpass + reverb turned "need a new head" into mush). The short takes
 read only the two quoted lines plus spoken labels; join_voices.py searches each take only for its own lines. The script
@@ -384,3 +384,4 @@ his bedroom behind it (bed with a mosquito net, fan, his mother's photo). Owner'
 silence after "it was gone" (asserted in mix.py), three heavy knocks, the photo shown slowly with a zoom into the corner,
 the bass hit on "Niran's", cut to black.
 
+The mosquito net is tied up under the ceiling (let down, its box cut through his face and the photo).
