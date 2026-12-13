@@ -64,6 +64,9 @@
     "lasthouse:voice": "python3 projects/lasthouse/join_voices.py",
     "lasthouse:mix": "python3 projects/lasthouse/mix.py",
     "lasthouse:render": "remotion render LastHouse out/LastHouse.mp4",
+    "huakhat:voice": "python3 projects/huakhat/join_voices.py",
+    "huakhat:mix": "python3 projects/huakhat/mix.py",
+    "huakhat:render": "remotion render HuaKhat out/HuaKhat.mp4",
     "walls:render": "remotion render InsideMyWalls out/InsideMyWalls.mp4",
     "stills": "node tools/stills.mjs"
   },

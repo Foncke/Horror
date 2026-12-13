@@ -366,3 +366,21 @@ door into his room and stop at his heels; inside they appear one by one with a w
 canvas is the 3D view laid into the phone (photo = the moment of the flash, zooming to the double).
 Ending: black after "my own voice whispered:", 1.8 s of digital silence (asserted), the whisper, nothing after (asserted).
 
+## "Phi Hua Khat" (twentieth video: the headless ghost of Thailand)
+`projects/huakhat/` (script.txt with my accepted fixes + the owner's head change and ending B, guide.md = owner's direction
++ casting, join_voices.py, mix.py), `src/videos/huakhat/` (cues.ts, Scene.tsx, HuaKhatFilm.tsx), composition `HuaKhat`.
+`npm run huakhat:render` → `out/HuaKhat.mp4`; uploaded as `renders/HuaKhat.mp4`.
+Voices: Declan Sage narrates; Maria Moody is Niran's mother (line 34, phone band); Adam the headless man (line 40, through
+the door: muffled but kept intelligible -- a heavier lowpass + reverb turned "need a new head" into mush). The short takes
+read only the two quoted lines plus spoken labels; join_voices.py searches each take only for its own lines. The script
+says "Phi Hua Khat"/"Thailand"/"Niran" for the captions; `letters` maps the voice's pronunciation ("piho kat", "tyland").
+The painted Thai look (`Post` paint/grade, `Human` with NewHair on): the village road reuses Phi Pop's `VillageSet` with
+every house dark, a concrete streetlight with a flickering fluorescent tube (5-frame steps), a spirit house, fog. New in
+Human.tsx (additions only): outfit `ghost` (grey skin, soaked dark shirt and trousers) and face `deadstare`. The ghost
+(`Headless`): `noHead`, a dark wet collar over the neck, its head carried by the hair at its side (`HELD`), eyes open,
+water dripping, a puddle where the road is dry. In the photo it holds Niran's head (outfit `man` + `deadstare`).
+Niran's house: yard wall with a sliding gate and padlock, front door with a bolt, a living room with a shuttered window,
+his bedroom behind it (bed with a mosquito net, fan, his mother's photo). Owner's direction: a few seconds of digital
+silence after "it was gone" (asserted in mix.py), three heavy knocks, the photo shown slowly with a zoom into the corner,
+the bass hit on "Niran's", cut to black.
+

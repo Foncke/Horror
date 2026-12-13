@@ -8,8 +8,8 @@ import {canvasTexture} from '../../three/textures';
  * at the waist; the elder a white blouse, dark pha sin and a sabai shawl, hair cropped short.
  * Feet at the group origin, faces +z. About 1.58 m tall when standing.
  */
-export type HumanFace = 'smile' | 'neutral' | 'sleep' | 'possessed' | 'avert' | 'wake' | 'elder' | 'krasue' | 'tired' | 'tani' | 'scared' | 'elderFear' | 'elderCry';
-export type Outfit = 'woman' | 'man' | 'elder' | 'robe' | 'tani' | 'granny';
+export type HumanFace = 'smile' | 'neutral' | 'sleep' | 'possessed' | 'avert' | 'wake' | 'elder' | 'krasue' | 'tired' | 'tani' | 'scared' | 'elderFear' | 'elderCry' | 'deadstare';
+export type Outfit = 'woman' | 'man' | 'elder' | 'robe' | 'tani' | 'granny' | 'ghost';
 
 export type HumanPose = {
   hipY?: number; // 0.88 standing, ~0.45 crouching, ~0.14 sitting on a mat
@@ -42,6 +42,8 @@ type Look = {skin: string; top: string; skirt: string; pattern: 'woman' | 'elder
 const LOOKS = (outfit: Outfit, face: HumanFace): Look => {
   const possessed = isPossessed(face);
   if (outfit === 'man') return {skin: '#b5825a', top: '#2b3550', skirt: '#22232a', pattern: null, hair: '#121010', style: 'short', messy: false, sabai: false, waistCloth: true};
+  // Phi Hua Khat: grey, drowned-looking skin, a soaked dark shirt and trousers
+  if (outfit === 'ghost') return {skin: '#8f978f', top: '#262b2a', skirt: '#1b1e20', pattern: null, hair: '#0a0a0a', style: 'short', messy: false, sabai: false, waistCloth: false};
   if (outfit === 'robe') return {skin: '#8a6a52', top: '#2a2420', skirt: '#2a2420', pattern: null, hair: '#0d0b0a', style: 'hood', messy: false, sabai: false, waistCloth: false};
   // Nang Tani: a green silk chut thai (blouse, pha sin with a gold border, a gold sabai over the left shoulder), long black hair
   if (outfit === 'granny') return {skin: '#a8784f', top: '#b9b1a1', skirt: '#2a2434', pattern: 'elder', hair: '#5e5a56', style: 'bun', messy: false, sabai: true, waistCloth: false};
@@ -300,6 +302,11 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   if (kind === 'tired') {
     for (const s of [-1, 1]) shade(cx + s * 122, eyeY + 30, 80, 42, 0.55, '40,24,30'); // dark rings under the eyes
   }
+  if (kind === 'deadstare') {
+    // a severed head's stare: deep grey sockets, bloodless lips
+    for (const s of [-1, 1]) shade(cx + s * 122, eyeY + 4, 104, 76, 0.6, '30,32,34');
+    for (const s of [-1, 1]) shade(cx + s * 150, eyeY + 120, 70, 90, 0.35, '40,44,46');
+  }
   const elderly = kind === 'elder' || kind === 'elderFear' || kind === 'elderCry';
   const afraid = kind === 'scared' || kind === 'elderFear';
   if (kind === 'elderCry' || afraid) for (const s of [-1, 1]) shade(cx + s * 122, eyeY + 34, 76, 36, 0.35, '90,40,40'); // reddened, swollen lids
@@ -328,7 +335,7 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
   // eyes: almond-shaped; possessed eyes are solid black (the glowing pupil is a separate mesh)
   for (const s of [-1, 1]) {
     const ex = cx + s * 122;
-    const open = kind === 'sleep' ? 0 : kind === 'wake' || kind === 'krasue' ? 1.3 : afraid ? 1.35 : kind === 'elderCry' ? 0.42 : kind === 'tani' ? 0.62 : kind === 'smile' ? 0.55 : kind === 'tired' ? 0.5 : 0.85;
+    const open = kind === 'deadstare' ? 1.55 : kind === 'sleep' ? 0 : kind === 'wake' || kind === 'krasue' ? 1.3 : afraid ? 1.35 : kind === 'elderCry' ? 0.42 : kind === 'tani' ? 0.62 : kind === 'smile' ? 0.55 : kind === 'tired' ? 0.5 : 0.85;
     if (open === 0) {
       ctx.strokeStyle = ink;
       ctx.lineWidth = 6;
@@ -352,11 +359,11 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
       const ix = ex;
       ctx.fillStyle = '#2a1a10';
       ctx.beginPath();
-      ctx.arc(ix, eyeY - 4, 23, 0, Math.PI * 2);
+      ctx.arc(ix, eyeY - 4, kind === 'deadstare' ? 15 : 23, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#0a0706';
       ctx.beginPath();
-      ctx.arc(ix, eyeY - 4, 11, 0, Math.PI * 2);
+      ctx.arc(ix, eyeY - 4, kind === 'deadstare' ? 6 : 11, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.beginPath();
@@ -423,6 +430,17 @@ const drawFace = (kind: HumanFace, ctx: CanvasRenderingContext2D, w: number) => 
     ctx.beginPath();
     ctx.ellipse(cx + 10, my + 8, 14, 4, 0, 0, Math.PI * 2);
     ctx.fill();
+  } else if (kind === 'deadstare') {
+    // slack, a dark gap between grey lips
+    ctx.fillStyle = '#0c0808';
+    ctx.beginPath();
+    ctx.moveTo(cx - 50, my);
+    ctx.quadraticCurveTo(cx, my - 10, cx + 50, my + 2);
+    ctx.quadraticCurveTo(cx, my + 26, cx - 50, my);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(90,96,100,0.9)';
+    ctx.lineWidth = 6;
+    ctx.stroke();
   } else if (afraid) {
     // a small, open, frightened mouth
     ctx.fillStyle = '#1a0c0a';
