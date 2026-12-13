@@ -214,35 +214,46 @@ const Bike: React.FC<{p: V3; yaw: number; head: number; t: number; lean?: number
       <mesh material={chrome} position={[0.16, 0.36, -0.45]} rotation={[Math.PI / 2 - 0.15, 0, 0]}>
         <cylinderGeometry args={[0.04, 0.05, 0.6, 10]} />
       </mesh>
-      {/* fork, handlebars, headlight, mirrors */}
-      <mesh material={chrome} position={[0, 0.62, 0.66]} rotation={[0.35, 0, 0]}>
-        <cylinderGeometry args={[0.025, 0.025, 0.75, 8]} />
+      {/* fork (raked back from the front wheel), handlebars with grips, headlight, mirrors on stalks from the bar ends */}
+      <mesh material={chrome} position={[0, 0.645, 0.535]} rotation={[-0.235, 0, 0]}>
+        <cylinderGeometry args={[0.025, 0.025, 0.73, 8]} />
       </mesh>
-      <mesh material={black} position={[0, 1.0, 0.78]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.018, 0.018, 0.68, 8]} />
+      <mesh material={black} position={[0, 1.0, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.016, 0.016, 0.56, 8]} />
       </mesh>
-      <mesh material={red} position={[0, 0.98, 0.84]} castShadow>
-        <boxGeometry args={[0.3, 0.14, 0.18]} />
+      {[-1, 1].map((s) => (
+        <mesh key={s} material={plain('#1c1c1c', 0.9)} position={[s * 0.3, 1.0, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.022, 0.022, 0.11, 10]} />
+        </mesh>
+      ))}
+      <mesh material={red} position={[0, 0.97, 0.53]} castShadow>
+        <boxGeometry args={[0.28, 0.14, 0.16]} />
       </mesh>
-      <mesh position={[0, 0.98, 0.935]}>
+      <mesh position={[0, 0.97, 0.611]}>
         <circleGeometry args={[0.06, 20]} />
         <meshBasicMaterial color={new THREE.Color('#fff2d0').multiplyScalar(0.08 + head * 1.6)} toneMapped={false} />
       </mesh>
       {[-1, 1].map((s) => (
-        <group key={s} position={[s * 0.3, 1.12, 0.74]}>
-          <mesh material={chrome} position={[0, 0.06, 0]}>
-            <cylinderGeometry args={[0.006, 0.006, 0.14, 6]} />
+        <group key={s} position={[s * 0.22, 1.0, 0.45]} rotation={[0, 0, -s * 0.25]}>
+          <mesh material={chrome} position={[0, 0.12, 0]}>
+            <cylinderGeometry args={[0.006, 0.006, 0.24, 6]} />
           </mesh>
-          <mesh material={black} position={[0, 0.14, 0]} rotation={[0.3, 0, 0]}>
-            <circleGeometry args={[0.035, 14]} />
-          </mesh>
+          <group position={[0, 0.26, 0]} rotation={[0, 0, s * 0.25]}>
+            <mesh material={black} rotation={[Math.PI / 2, 0, 0]} scale={[1.25, 1, 0.85]}>
+              <cylinderGeometry args={[0.045, 0.045, 0.02, 16]} />
+            </mesh>
+            <mesh position={[0, 0, -0.011]} rotation={[0, Math.PI, 0]} scale={[1.2, 0.8, 1]}>
+              <circleGeometry args={[0.04, 16]} />
+              <meshStandardMaterial color="#7a8a96" roughness={0.15} metalness={0.4} />
+            </mesh>
+          </group>
         </group>
       ))}
       <mesh position={[0, 0.52, -0.79]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[0.2, 0.1]} />
         <meshStandardMaterial map={plateTex()} roughness={0.6} />
       </mesh>
-      {head > 0.02 && <Spot position={[0, 0.98, 0.95]} target={[0, 0.5, 9]} color="#fff0d0" intensity={26 * head} angle={0.4} penumbra={0.55} distance={26} decay={1.2} shadow />}
+      {head > 0.02 && <Spot position={[0, 0.97, 0.63]} target={[0, 0.5, 9]} color="#fff0d0" intensity={26 * head} angle={0.4} penumbra={0.55} distance={26} decay={1.2} shadow />}
     </group>
   );
 };
@@ -301,7 +312,8 @@ const Headless: React.FC<{p: V3; yaw: number; t: number; walk?: number; heldOutf
 );
 
 // ============================================================== Niran
-const NIRAN_RIDE = {hipY: 0.82, thigh: -1.25, knee: 1.35, spread: 0.12, armL: -1.1, armR: -1.1, outL: 0.12, outR: 0.12, elbowL: -0.35, elbowR: -0.35, curl: 0.85, hunch: 0.15};
+// hands on the grips: the arm angles are solved so each palm closes round its grip (bar at the bike's z 0.45, y 1.0)
+const NIRAN_RIDE = {hipY: 0.82, thigh: -1.25, knee: 1.35, spread: 0.12, armL: -0.945, armR: -0.945, outL: 0.227, outR: 0.227, elbowL: -0.521, elbowR: -0.521, curl: 0.9, hunch: 0.25};
 const Niran: React.FC<{p: V3; yaw: number; face?: HumanFace; t: number; pose?: Partial<React.ComponentProps<typeof Human>>}> = ({p, yaw, face = 'neutral', t, pose = {}}) => (
   <Human outfit="man" face={face} position={p} rotationY={yaw} breathe={t * 2} {...pose} />
 );
@@ -327,7 +339,7 @@ const Road: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
     const kick = shot === 'kick' ? Math.max(0, Math.sin((t - shotOf('kick').start) * 9)) : 0;
     const lookDown = shot === 'lookdown' ? 0.75 : shot === 'nothing' ? 0.6 : shot === 'lookup' ? lerp(0.6, -0.05, easeInOut(clamp((t - shotOf('lookup').start) / 0.4))) : shot === 'lookback' ? lerp(0.75, -0.05, easeInOut(clamp((t - shotOf('lookback').start) / 0.35))) : -0.02;
     bike = <Bike p={STOP} yaw={Math.PI} head={0} t={t} lean={kick * 0.03} />;
-    niran = <Niran p={add(STOP, [0, 0, 0.1])} yaw={Math.PI} face="scared" t={t} pose={{...NIRAN_RIDE, headPitch: lookDown, armR: -1.1 + kick * 0.15, knee: 1.35 - kick * 0.5, hunch: 0.15 + kick * 0.08}} />;
+    niran = <Niran p={add(STOP, [0, 0, 0.1])} yaw={Math.PI} face="scared" t={t} pose={{...NIRAN_RIDE, headPitch: lookDown, knee: 1.35 - kick * 0.5}} />;
   } else if (shot === 'push') {
     const z = lerp(STOP[2] - 0.5, STOP[2] - 4.5, clamp((t - shotOf('push').start) / (shotOf('push').end - shotOf('push').start)));
     bike = <Bike p={[STOP[0], 0, z]} yaw={Math.PI} head={0} t={t} />;
@@ -505,8 +517,16 @@ const ThaiHouse: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {tube([0, 2.35, -1.5], 0, 0.7)}
 
       {/* ---- the wall between, with the bedroom door; his bedroom behind it */}
-      <Box p={[-1.9, H / 2, DZ]} s={[2.8, H, 0.12]} mat={plaster} />
-      <Box p={[2.3, H / 2, DZ]} s={[2.5, H, 0.12]} mat={plaster} />
+      <Box p={[-1.565, H / 2, DZ]} s={[3.47, H, 0.12]} mat={plaster} />
+      <Box p={[2.29, H / 2, DZ]} s={[2.52, H, 0.12]} mat={plaster} />
+      {/* the door casing, on both faces of the wall */}
+      {[-1, 1].map((f) => (
+        <group key={f}>
+          <Box p={[BED_DOOR.x - BED_DOOR.w / 2 - 0.03, 1.06, DZ + f * 0.07]} s={[0.06, 2.12, 0.02]} mat={wood} />
+          <Box p={[BED_DOOR.x + BED_DOOR.w / 2 + 0.03, 1.06, DZ + f * 0.07]} s={[0.06, 2.12, 0.02]} mat={wood} />
+          <Box p={[BED_DOOR.x, 2.15, DZ + f * 0.07]} s={[BED_DOOR.w + 0.12, 0.06, 0.02]} mat={wood} />
+        </group>
+      ))}
       <Box p={[BED_DOOR.x, 2.4, DZ]} s={[0.9, H - 2.12, 0.12]} mat={plaster} />
       <group position={[BED_DOOR.x, 0, DZ]} rotation={[0, Math.PI, 0]}>
         <DoorLeaf w={BED_DOOR.w} hinge={1} open={0} color="#6a4a32" shake={shake} />
