@@ -34,7 +34,9 @@ export type FaceKind = 'calm' | 'worried' | 'scared' | 'scaredDown' | 'laugh' | 
   // The Person Who Never Left: the man who never left (sunken eyes, pinprick pupils) and the landlord
   | 'lodger' | 'lodgerWhisper' | 'oldman' | 'oldmanGrave'
   // The Last House on the Street: his reflection's eyes sliding to the door
-  | 'stareSide1' | 'stareSide2' | 'stareSide3';
+  | 'stareSide1' | 'stareSide2' | 'stareSide3'
+  // Room 414 (remake): the bellhop's smile, far too wide; the guests asleep on their feet
+  | 'bellhopGrin' | 'sleepwalker';
 
 /**
  * Face painted on the front of a sphere head. The texture covers a patch of
@@ -279,7 +281,7 @@ export const faceTexture = (kind: FaceKind, girly = false) =>
     if (girly) drawGirly(kind, ctx, w, h);
   });
 
-const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead', 'lodger', 'lodgerWhisper', 'oldman', 'oldmanGrave', 'stareSide1', 'stareSide2', 'stareSide3'];
+const NEW_FACES: FaceKind[] = ['stare', 'tired', 'smirk', 'fear', 'leaner', 'leanerTeeth', 'sisScared', 'sisWhisper', 'sisCry', 'sisScream', 'sisSmile', 'grannySmile', 'grannyDead', 'lodger', 'lodgerWhisper', 'oldman', 'oldmanGrave', 'stareSide1', 'stareSide2', 'stareSide3', 'bellhopGrin', 'sleepwalker'];
 /** Still Upstairs: the grandmother's faces. Glasses are separate meshes (Character, outfit 'grandma'). */
 const drawGranny = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.clearRect(0, 0, w, h);
@@ -645,6 +647,163 @@ export const phoneScreenUB = (mode: string) =>
   });
 
 
+/** Room 414: the bellhop (eyes that never blink, a smile stretched nearly ear to ear, two rows of teeth) and the guests
+ * walking in their sleep (eyes shut, mouths slack). Same 1024x512 layout as drawFace. */
+const drawRoom414 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const eyeY = h * 0.5;
+  const ink = '#151214';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (kind === 'sleepwalker') {
+    for (const s of [-1, 1]) {
+      const ex = cx + s * 108;
+      const g = ctx.createRadialGradient(ex, eyeY + 4, 10, ex, eyeY + 4, 80);
+      g.addColorStop(0, 'rgba(90,70,80,0.35)');
+      g.addColorStop(1, 'rgba(90,70,80,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY + 4, 80, 64, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // shut lids with lashes, a little puffy underneath
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(ex - 34, eyeY);
+      ctx.quadraticCurveTo(ex, eyeY + 16, ex + 34, eyeY);
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      for (const k of [-2, -1, 0, 1, 2]) {
+        ctx.beginPath();
+        ctx.moveTo(ex + k * 12, eyeY + 9 - Math.abs(k) * 2);
+        ctx.lineTo(ex + k * 13, eyeY + 18 - Math.abs(k) * 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(80,60,60,0.35)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(ex - 26, eyeY + 30);
+      ctx.quadraticCurveTo(ex, eyeY + 40, ex + 26, eyeY + 30);
+      ctx.stroke();
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 60, eyeY - 54);
+      ctx.quadraticCurveTo(cx + s * 108, eyeY - 62, cx + s * 150, eyeY - 52);
+      ctx.stroke();
+    }
+    // the mouth hangs a little open
+    ctx.fillStyle = '#2a1012';
+    ctx.beginPath();
+    ctx.ellipse(cx, eyeY + 140, 22, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(120,60,60,0.7)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    return;
+  }
+  // the bellhop
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 106;
+    // cheeks pushed up hard under the eyes by the smile
+    const c = ctx.createRadialGradient(cx + s * 150, eyeY + 70, 10, cx + s * 150, eyeY + 70, 90);
+    c.addColorStop(0, 'rgba(200,120,120,0.35)');
+    c.addColorStop(1, 'rgba(200,120,120,0)');
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.ellipse(cx + s * 150, eyeY + 70, 90, 70, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(70,50,50,0.5)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(ex - 36, eyeY + 40);
+    ctx.quadraticCurveTo(ex, eyeY + 52, ex + 36, eyeY + 40);
+    ctx.stroke();
+    // wide open, never blinking: white all round a small iris, a pinprick of light
+    ctx.fillStyle = '#f1ede4';
+    ctx.beginPath();
+    ctx.ellipse(ex, eyeY - 2, 42, 36, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(150,60,60,0.45)';
+    ctx.lineWidth = 2;
+    for (const k of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(ex + k * 40, eyeY - 2);
+      ctx.quadraticCurveTo(ex + k * 26, eyeY + k * 6, ex + k * 15, eyeY);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#2a1e18';
+    ctx.beginPath();
+    ctx.arc(ex, eyeY - 2, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#050404';
+    ctx.beginPath();
+    ctx.arc(ex, eyeY - 2, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath();
+    ctx.arc(ex + 5, eyeY - 7, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.ellipse(ex, eyeY - 2, 43, 37, 0, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.stroke();
+    // thin brows arched high, as if surprised to see you
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(ex - 46, eyeY - 66);
+    ctx.quadraticCurveTo(ex, eyeY - 100, ex + 46, eyeY - 68);
+    ctx.stroke();
+  }
+  // the smile: a crescent from far out on one cheek to the other, lips stretched thin, two rows of teeth
+  const L = 236;
+  const top = (x: number) => eyeY + 46 + 46 * (1 - (x / L) ** 2) - 22 * (Math.abs(x) / L) ** 4;
+  const bot = (x: number) => eyeY + 52 + 86 * (1 - (x / L) ** 2) - 26 * (Math.abs(x) / L) ** 4;
+  const path = () => {
+    ctx.beginPath();
+    for (let x = -L; x <= L; x += 4) ctx.lineTo(cx + x, top(x));
+    for (let x = L; x >= -L; x -= 4) ctx.lineTo(cx + x, bot(x));
+    ctx.closePath();
+  };
+  path();
+  ctx.fillStyle = '#1a0607';
+  ctx.fill();
+  ctx.save();
+  path();
+  ctx.clip();
+  // gums and teeth
+  ctx.fillStyle = '#9a4a4e';
+  for (const [f, sgn] of [[top, 1], [bot, -1]] as [(x: number) => number, number][]) {
+    ctx.beginPath();
+    for (let x = -L; x <= L; x += 4) ctx.lineTo(cx + x, f(x));
+    for (let x = L; x >= -L; x -= 4) ctx.lineTo(cx + x, f(x) + sgn * 12);
+    ctx.fill();
+  }
+  for (let k = -11; k <= 11; k++) {
+    const x = k * 20;
+    const tw = 17 - Math.abs(k) * 0.4;
+    ctx.fillStyle = Math.abs(k) > 8 ? '#cfc7b2' : '#ebe5d4';
+    ctx.fillRect(cx + x - tw / 2, top(x) + 6, tw, 30 - Math.abs(k) * 0.9);
+    ctx.fillRect(cx + x - tw / 2 + 10, bot(x + 10) - 34 + Math.abs(k) * 0.9, tw, 28 - Math.abs(k) * 0.9);
+  }
+  ctx.restore();
+  ctx.strokeStyle = '#7a3438';
+  ctx.lineWidth = 6;
+  path();
+  ctx.stroke();
+  // the corners dig into the cheeks
+  for (const s of [-1, 1]) {
+    ctx.strokeStyle = 'rgba(60,30,30,0.65)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx + s * (L - 4), top(L - 4) + 2);
+    ctx.quadraticCurveTo(cx + s * (L + 20), eyeY + 40, cx + s * (L + 8), eyeY + 10);
+    ctx.stroke();
+  }
+};
+
 /** The Person Who Never Left: the man in the apartment, and the landlord. Same 1024x512 layout as drawFace. */
 const drawNeverLeft = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.clearRect(0, 0, w, h);
@@ -831,6 +990,7 @@ const drawFace17 = (kind: FaceKind, ctx: CanvasRenderingContext2D, w: number, h:
   if (kind.startsWith('sis')) return drawSis(kind, ctx, w, h);
   if (kind.startsWith('granny')) return drawGranny(kind, ctx, w, h);
   if (kind.startsWith('lodger') || kind.startsWith('oldman')) return drawNeverLeft(kind, ctx, w, h);
+  if (kind === 'bellhopGrin' || kind === 'sleepwalker') return drawRoom414(kind, ctx, w, h);
   ctx.clearRect(0, 0, w, h);
   const cx = w / 2;
   const eyeY = h * 0.5;

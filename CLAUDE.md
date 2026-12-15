@@ -9,36 +9,26 @@
 - Don't start building or rendering a *new* video until the owner says so.
 - Keep the voiceover exactly as delivered (no trimming or speeding up) unless asked.
 
-## Current state: "Room 414" is finished and ready to render
-Everything needed is committed: script, ElevenLabs voiceover (`projects/room414/voice.mp3`),
-word timings (`timings.json`), mixed soundtrack (`public/room414/soundtrack.wav`), fonts, all 3D code.
-The cloud container has no GPU, so the owner renders on their own faster PC.
+## "Room 414" (first video) -- remade 2026-12-15 with everything learned since
+The owner asked to redo it "with all the infos I gave you": the first render was only 3 Mbps with faceless pill figures.
+`projects/room414/` (script, the original voice.mp3 untouched, timings.json, mix.py; `mix_v1.py` = the first mix),
+`src/videos/room414/` (cues.ts, Scene.tsx, Room414.tsx), composition `Room414`. `npm run room414:render` →
+`out/Room414.mp4` (90.8 s, 5,448 frames, 24.0 Mbps, 275 MB); uploaded as `renders/Room414.mp4` (replacing the old one).
+Toy look, detailed: new outfits (additions only) `traveler` (you: hair, navy jacket), `nightclerk` (grey hair, glasses,
+waistcoat, bow tie), `bellboy` (red jacket with two rows of buttons, pillbox hat with chin strap, white gloves, matte
+pale skin) and `robe`/`robe2` (hotel bathrobes); faces `bellhopGrin` (unblinking eyes, a smile nearly ear to ear with two
+rows of teeth -- kept high on the face, lower parts fall off the face patch) and `sleepwalker`. Use `faceHi` for every
+face in NEW_FACES (the low-res path doesn't draw them). Sets: the street (rain, the HOTEL sign whose T dies), the lobby
+(clock at 3:00, key board with 414's hook empty, the clerk never looking up, the key sliding over), the fourth-floor
+corridor (doors 411-437, sconces to the far end "like stars"), room 414 (entry passage with the bathroom door ajar and
+the wardrobe, bed with the rule card, the door's fire plan, chain and deadbolt). Peephole shots use `Post` peephole.
+Only doors he has already passed open, so the guests fall in behind him. Pale fingers curl round the bathroom door on
+the whisper. Under the door: a strip of light, dimmed on "dark", two foot shadows on "two". "He's back": his smile
+fills the peephole. A/B callouts on the door and the bathroom, then "A or B?" on black with one quiet knock.
+Mix: only "Room service." (through the door) and the whisper (random-phase) are processed; the drone cuts dead on
+"empty". The recogniser hears "he laugh"/"he looked" on the raw voice too (not a mix fault).
 
-**When a session starts on the owner's PC — check first, then wait for the go-ahead:**
-0. Before rendering anything, identify the graphics card and estimate the render time, then tell the
-   owner and **wait for them to say "render"**:
-   - Windows: `wmic path win32_VideoController get name,AdapterRAM` (or PowerShell
-     `Get-CimInstance Win32_VideoController | Select Name,AdapterRAM`); macOS:
-     `system_profiler SPDisplaysDataType`; Linux: `nvidia-smi` or `lspci | grep -i vga`. Also note CPU cores.
-   - Measure, don't guess: `npm ci`, then render one 3-second test clip
-     (`npx remotion render Room414 out/test.mp4 --frames=1800-1980`) and time it.
-     Full render time ≈ test time × 5360 / 181 (plus ~1 min for audio and muxing).
-   - Report: the GPU name, whether Chrome is using it (if the test is as slow as ~0.85 s/frame it is
-     falling back to the CPU — try `REMOTION_GL=egl` / `vulkan`), and the estimated total time.
-Then, once the owner says render:
-1. `npm ci` (needs Node 18+; Remotion downloads its own Chrome Headless Shell on first render).
-2. `npm run room414:render` → `out/Room414.mp4` (H.264 at 24 Mbps, max 25 Mbps, AAC 256k, 89 s, 5,360 frames).
-   `remotion.config.ts` picks the GPU (`angle`) automatically outside the cloud container.
-   If the GPU path fails, try `REMOTION_GL=egl` or `REMOTION_GL=vulkan`; last resort `swangle` (CPU, slow).
-3. Check it: `ffprobe out/Room414.mp4` (1080×1920, 60 fps, ~89.3 s, audio present, video bitrate 22–25 Mbps) and look at a few frames.
-4. Upload the full-quality file to GitHub **unchanged** (no re-encode, no compression), whatever its size:
-   - Plain Git rejects files over 100 MB, so use **Git LFS**: `git lfs install`,
-     `git lfs track "renders/*.mp4"`, copy the file to `renders/Room414.mp4`, commit `.gitattributes`
-     and the file, push to the working branch. (`*.mp4` is ignored at the top level; `renders/` is allowed.)
-   - LFS takes files up to 2 GB each (Free/Pro plans). If the file is bigger, split it losslessly:
-     `split -b 1900M -d renders/Room414.mp4 renders/Room414.mp4.part` and commit the parts plus a note
-     that `cat renders/Room414.mp4.part* > Room414.mp4` (Windows: `copy /b`) restores the exact file.
-   - Tell the owner the file size and that it is the untouched render.
+**On a new PC**: identify the GPU and time a short test render before any long render, then wait for "render".
 
 ## "3 A.M." (second video) is finished and rendered
 `projects/3am/` (script, ElevenLabs voice "Jessica", timings, mix.py), `src/videos/3am/`, composition `ThreeAM`.
