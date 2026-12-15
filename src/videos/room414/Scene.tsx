@@ -142,37 +142,61 @@ const signTex = () =>
     ctx.fillStyle = '#ff5a3c';
     ['H', 'O', 'T', 'E', 'L'].forEach((s, i) => ctx.fillText(s, w / 2, 112 + i * 120));
   });
-/** A light that spills under the door onto the carpet; with `feet`, two shadows break it. */
+/** The light that spills under the door onto the carpet. Canvas x runs across the doorway, canvas y from the far end
+ * (top) to the door (bottom). With `feet`, his two shoes block the gap and throw two long shadows into the room. */
+const SPILL = {w: 1.5, d: 1.2};
+const FEET_Z = [-0.1, 0.1];
 const stripTex = (feet: boolean) =>
-  canvasTexture(`r414-strip-${feet}`, 256, 256, (ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, w, 0);
+  canvasTexture(`r414-spill-${feet}`, 512, 512, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    const door = ENTRY_W / SPILL.w;
+    // the fan of light: as wide as the door at the gap, wider and fainter as it reaches into the room
+    ctx.save();
+    ctx.filter = 'blur(10px)';
+    ctx.beginPath();
+    ctx.moveTo(w * (0.5 - door / 2), h);
+    ctx.lineTo(w * (0.5 + door / 2), h);
+    ctx.lineTo(w * 0.95, 0);
+    ctx.lineTo(w * 0.05, 0);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, h, 0, 0);
     g.addColorStop(0, 'rgba(255,214,160,1)');
-    g.addColorStop(0.25, 'rgba(255,190,130,0.45)');
-    g.addColorStop(1, 'rgba(255,180,120,0)');
+    g.addColorStop(0.12, 'rgba(255,196,138,0.75)');
+    g.addColorStop(0.45, 'rgba(255,180,120,0.28)');
+    g.addColorStop(1, 'rgba(255,170,110,0)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-    const m = ctx.createLinearGradient(0, 0, 0, h);
-    m.addColorStop(0, 'rgba(0,0,0,1)');
-    m.addColorStop(0.08, 'rgba(0,0,0,0)');
-    m.addColorStop(0.92, 'rgba(0,0,0,0)');
-    m.addColorStop(1, 'rgba(0,0,0,1)');
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = m;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fill();
+    ctx.restore();
     if (feet) {
-      // two shoe-shaped shadows, spreading as they fall into the room
-      for (const y of [0.33, 0.62]) {
+      // two shoe shadows: narrow at the gap, long and spreading as they fall into the room
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.filter = 'blur(4px)';
+      for (const z of FEET_Z) {
+        const c = 0.5 + z / SPILL.w;
         ctx.beginPath();
-        ctx.moveTo(0, h * (y - 0.07));
-        ctx.lineTo(w * 0.9, h * (y - 0.13));
-        ctx.lineTo(w * 0.9, h * (y + 0.12));
-        ctx.lineTo(0, h * (y + 0.07));
+        ctx.moveTo(w * (c - 0.04), h);
+        ctx.lineTo(w * (c + 0.04), h);
+        ctx.lineTo(w * (c + 0.04 + z * 0.55), h * 0.05);
+        ctx.lineTo(w * (c - 0.09 + z * 0.55), h * 0.05);
         ctx.closePath();
-        ctx.fillStyle = 'rgba(0,0,0,0.97)';
+        ctx.fillStyle = 'rgba(0,0,0,0.96)';
         ctx.fill();
       }
+      ctx.restore();
     }
-    ctx.globalCompositeOperation = 'source-over';
+  });
+/** The bright gap itself, broken where his shoes stand. */
+const gapTex = (feet: boolean) =>
+  canvasTexture(`r414-gap-${feet}`, 512, 8, (ctx, w, h) => {
+    ctx.fillStyle = '#ffe4c0';
+    ctx.fillRect(0, 0, w, h);
+    if (feet)
+      for (const z of FEET_Z) {
+        const c = 0.5 + z / ENTRY_W;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(w * (c - 0.06), 0, w * 0.12, h);
+      }
   });
 
 // ============================================================== small props
@@ -293,9 +317,16 @@ const Street: React.FC<{t: number}> = ({t}) => {
       )}
       {/* the entrance: a canopy, brass doors, two lamps */}
       <Box size={[4.2, 0.25, 2.4]} position={[0, 3.0, 1.1]} material={std('#3a0c10', 0.7)} />
-      <mesh position={[0, 1.3, 0.05]} material={glow('#ffbe78', 0.4)}>
+      <mesh position={[0, 1.3, 0.05]} material={glow('#ffbe78', 0.35)}>
         <planeGeometry args={[2.0, 2.4]} />
       </mesh>
+      {[-1.0, -0.02, 0.02, 1.0].map((x) => (
+        <Box key={x} size={[0.07, 2.5, 0.08]} position={[x, 1.25, 0.1]} material={std('#2a1c10', 0.5)} />
+      ))}
+      <Box size={[2.14, 0.1, 0.08]} position={[0, 2.5, 0.1]} material={std('#2a1c10', 0.5)} />
+      {[-0.5, 0.5].map((x) => (
+        <Box key={x} size={[0.04, 0.4, 0.05]} position={[x * 0.3, 1.1, 0.16]} material={brassM()} />
+      ))}
       {[-1.4, 1.4].map((x) => (
         <group key={x} position={[x, 2.2, 0.2]}>
           <mesh material={glow('#ffd29a', 3)}>
@@ -353,7 +384,7 @@ const Rain: React.FC<{t: number}> = ({t}) => {
 // ============================================================== the lobby
 const Lobby: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   const slide = shot === 'slide' ? easeInOut(clamp((t - cue.slide) / 1.0)) : shot === 'fob' ? 1 : 0;
-  const keyZ = lerp(-0.18, 0.36, slide);
+  const keyZ = lerp(-0.18, 0.2, slide);
   return (
     <group position={LOBBY}>
       <Atmos color="#080506" density={0.02} />
@@ -518,6 +549,7 @@ const RoomDoor: React.FC<{t: number}> = ({t}) => {
             <meshStandardMaterial map={dndTex()} roughness={0.8} />
           </mesh>
         </group>
+        <Box size={[w - 0.08, 0.2, 0.004]} position={[0, 0.12, -0.025]} material={brassM()} cast={false} />
         {/* room side: the deadbolt, the chain, the fire plan */}
         <Box size={[0.07, 0.07, 0.03]} position={[w / 2 - 0.1, 1.18, -0.04]} material={brassM()} />
         <Box size={[0.012, 0.045, 0.02]} position={[w / 2 - 0.1, 1.18, -0.06]} material={brassM()} />
@@ -624,8 +656,8 @@ const Corridor: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       {[3, -5, -13].map((z, i) => (
         <Painting key={z} position={[-CX + 0.02, 1.55, z]} rotationY={Math.PI / 2} v={i} size={[0.6, 0.45]} />
       ))}
-      {/* the room-service cart he brought */}
-      <Cart position={[0.72, 0, 0.85]} yaw={0.05} />
+      {/* the room-service cart he brought (not there until he is) */}
+      {t > cue.service - 2 && <Cart position={[0.72, 0, 0.85]} yaw={0.05} />}
       {/* after they've gone: a slipper left on the carpet */}
       {after && <Slipper position={[0.15, 0, -5.2]} yaw={0.6} />}
       <hemisphereLight args={['#6a4a34', '#140a08', 0.45]} />
@@ -645,7 +677,7 @@ const Room414Set: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   const fingers = easeOut(clamp((t - cue.fingers) / 1.4));
   const showFingers = ['gap', 'choiceB'].includes(shot) && t > cue.fingers;
   // the light under the door: on while someone stands in the corridor light; dims on "dark", two shadows on "two"
-  const stripOn = t < cue.dark ? 1 : t < cue.two ? lerp(1, 0.35, easeInOut(clamp((t - cue.dark) / 0.4))) : 0.8;
+  const stripOn = t < cue.dark ? 1 : t < cue.two ? lerp(1, 0.12, easeInOut(clamp((t - cue.dark) / 0.25))) : 0.85;
   const feet = (t > cue.service - 0.5 && t < cue.moves + 0.6) || t > cue.two;
   const cardChars = shot === 'rule' ? ((t - shotOf('rule').start) / (shotOf('rule').end - shotOf('rule').start - 0.25)) * 78 : shot === 'card' ? -1 : 78;
   const bdx = BATH_DOOR.x - BATH_DOOR.w / 2;
@@ -750,11 +782,11 @@ const Room414Set: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         <Box size={[0.5, 0.09, 1.76]} position={[-0.55, 0.63, 0]} material={std('#6e1a1c', 0.8)} />
         {[-0.42, 0.42].map((z) => (
           <group key={z}>
-            <mesh material={std('#f4f1ea', 0.9)} position={[0.8, 0.68, z]} rotation={[0, 0, 0.5]} scale={[0.12, 0.2, 0.36]}>
-              <sphereGeometry args={[1, 20, 14]} />
+            <mesh material={std('#f4f1ea', 0.9)} position={[0.82, 0.72, z]} rotation={[0, 0, 0.55]} scale={[0.08, 0.2, 0.34]}>
+              <sphereGeometry args={[1, 24, 16]} />
             </mesh>
-            <mesh material={std('#ebe7de', 0.9)} position={[0.62, 0.66, z]} rotation={[0, 0, 0.3]} scale={[0.1, 0.17, 0.34]}>
-              <sphereGeometry args={[1, 20, 14]} />
+            <mesh material={std('#ffffff', 0.9)} position={[0.66, 0.68, z]} rotation={[0, 0, 0.32]} scale={[0.07, 0.17, 0.33]}>
+              <sphereGeometry args={[1, 24, 16]} />
             </mesh>
           </group>
         ))}
@@ -813,15 +845,16 @@ const Room414Set: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         ))}
       </group>
       <Suitcase position={[3.3, 0, -0.55]} yaw={0.2} />
-      {/* the entry: a wall light over the door, the light spilling under it */}
-      <mesh rotation={[-Math.PI / 2, 0, -Math.PI / 2]} position={[x0 + 0.26, 0.006, 0]}>
-        <planeGeometry args={[ENTRY_W, 0.52]} />
-        <meshBasicMaterial map={stripTex(feet)} transparent opacity={stripOn * 0.9} color={new THREE.Color(0.85, 0.62, 0.4)} toneMapped={false} depthWrite={false} />
+      {/* the entry: the light from the corridor spilling under the door */}
+      <mesh rotation={[-Math.PI / 2, 0, -Math.PI / 2]} position={[x0 + SPILL.d / 2, 0.006, 0]}>
+        <planeGeometry args={[SPILL.w, SPILL.d]} />
+        <meshBasicMaterial map={stripTex(feet)} transparent opacity={stripOn} color={new THREE.Color(1.15, 0.92, 0.66)} toneMapped={false} depthWrite={false} />
       </mesh>
-      <mesh position={[x0 + 0.004, 0.006, 0]} rotation={[0, Math.PI / 2, 0]}>
+      <mesh position={[x0 + 0.004, 0.007, 0]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[ENTRY_W - 0.02, 0.012]} />
-        <meshBasicMaterial color={new THREE.Color(0.7 * stripOn, 0.52 * stripOn, 0.34 * stripOn)} toneMapped={false} />
+        <meshBasicMaterial map={gapTex(feet)} color={new THREE.Color(2.0 * stripOn, 1.6 * stripOn, 1.15 * stripOn)} toneMapped={false} />
       </mesh>
+      {['service', 'under', 'knock'].includes(shot) && <pointLight position={[2.1, 0.55, 0.45]} intensity={0.32} distance={2.6} decay={1.8} color="#d8b890" />}
     </group>
   );
 };
@@ -847,9 +880,6 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   }
   if (shot === 'order' || shot === 'service') {
     out.push(<Character key="you" outfit="traveler" face="stare" faceHi position={[3.8, 0, 0.05]} rotationY={-Math.PI / 2} headPitch={0.05} breathe={t} />);
-  }
-  if (shot === 'lean') {
-    out.push(<Character key="you" outfit="traveler" face="stare" faceHi position={YOU_DOOR} rotationY={-Math.PI / 2} hunch={0.12} armL={-1.35} armR={-1.1} armROut={-0.2} breathe={t} />);
   }
   if (['behind', 'alone', 'choice', 'final'].includes(shot)) {
     const turn = shot === 'behind' ? easeInOut(clamp((t - cue.behind) / 0.9)) : 1;
@@ -922,6 +952,7 @@ export const Room414Scene: React.FC<{t: number; shot: ShotId; set: 'street' | 'l
       <Corridor t={t} shot={shot} />
       <Room414Set t={t} shot={shot} />
       {!corridorShot && <RoomLights t={t} shot={shot} />}
+      {(shot === 'card' || shot === 'rule') && <pointLight position={[PILLOW[0] - 0.7, PILLOW[1] + 0.6, PILLOW[2] - 0.3]} intensity={1.1} distance={2.2} decay={1.8} color="#ffe2b8" />}
       <People t={t} shot={shot} />
       {['peep', 'smile', 'moves', 'back', 'service'].includes(shot) && <Spot position={[0.98, 1.95, 0.45]} target={[0.4, 1.4, 0]} color="#ffd2a0" intensity={3} angle={0.5} penumbra={0.8} distance={4} decay={1.4} />}
       {corridorShot && <Spot position={[0, H - 0.1, 2.2]} target={[0, 0, -2]} color="#ffcf98" intensity={6} angle={0.9} distance={9} decay={1.5} shadow />}

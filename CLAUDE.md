@@ -17,7 +17,7 @@ The owner asked to redo it "with all the infos I gave you": the first render was
 Toy look, detailed: new outfits (additions only) `traveler` (you: hair, navy jacket), `nightclerk` (grey hair, glasses,
 waistcoat, bow tie), `bellboy` (red jacket with two rows of buttons, pillbox hat with chin strap, white gloves, matte
 pale skin) and `robe`/`robe2` (hotel bathrobes); faces `bellhopGrin` (unblinking eyes, a smile nearly ear to ear with two
-rows of teeth -- kept high on the face, lower parts fall off the face patch) and `sleepwalker`. Use `faceHi` for every
+rows of teeth -- kept high on the face, lower parts fall off the face patch) and `sleepwalker`. Under the door (owner asked for it): `stripTex` is mapped with canvas x across the doorway and canvas y into the room; a fan of light, a bright gap line, and his two feet breaking the gap with two long shadows. Use `faceHi` for every
 face in NEW_FACES (the low-res path doesn't draw them). Sets: the street (rain, the HOTEL sign whose T dies), the lobby
 (clock at 3:00, key board with 414's hook empty, the clerk never looking up, the key sliding over), the fourth-floor
 corridor (doors 411-437, sconces to the far end "like stars"), room 414 (entry passage with the bathroom door ajar and

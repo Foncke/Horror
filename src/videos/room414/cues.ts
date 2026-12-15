@@ -90,7 +90,7 @@ export const bellhopAt = (t: number) => {
 // yours), 411 at the end of the hall, and 416 as he walks past it
 export const GUESTS: {side: -1 | 1; z: number; open: number; outfit: 'robe' | 'robe2' | 'pjs' | 'tenant' | 'mom' | 'reader'; lane: number}[] = [
   {side: -1, z: -2, open: cue.opens, outfit: 'robe', lane: -0.22},
-  {side: -1, z: 2, open: cue.next1, outfit: 'tenant', lane: 0.24},
+  {side: -1, z: 2, open: cue.next1, outfit: 'tenant', lane: -0.26},
   {side: 1, z: 4, open: cue.next2, outfit: 'robe2', lane: -0.25},
   {side: -1, z: 6, open: cue.next2 + 0.6, outfit: 'pjs', lane: 0.2},
   {side: 1, z: -4, open: cue.next2 + 1.1, outfit: 'mom', lane: -0.2},
@@ -212,7 +212,7 @@ export const cameraAt = (t: number): Cam => {
     case 'slide':
       return push(P(lb([0.35, 1.75, 0.95]), lb([0.0, 1.06, 0.1]), 38), P(lb([0.3, 1.6, 0.85]), lb([0.0, 1.06, 0.25]), 34), u, t, 0.004);
     case 'fob':
-      return push(P(lb([0.12, 1.3, 0.95]), lb([0.0, 1.06, 0.45]), 30), P(lb([0.1, 1.22, 0.8]), lb([0.0, 1.06, 0.45]), 24), u, t, 0.003);
+      return push(P(lb([0.12, 1.32, 0.7]), lb([0.02, 1.07, 0.2]), 30), P(lb([0.1, 1.25, 0.56]), lb([0.02, 1.07, 0.2]), 24), u, t, 0.003);
     case 'hall':
       return push(P([0.1, 1.62, 6.7], [0, 1.35, -40], 46), P([0.05, 1.6, 6.1], [0, 1.35, -40], 44), u, t, 0.007, lin);
     case 'doors':
@@ -222,7 +222,7 @@ export const cameraAt = (t: number): Cam => {
     case 'card':
       return push(P(add(PILLOW, [-0.6, 0.32, -0.15]), PILLOW, 32), P(add(PILLOW, [-0.48, 0.26, -0.1]), PILLOW, 28), u, t, 0.003);
     case 'rule':
-      return push(P(add(PILLOW, [-0.4, 0.17, 0]), add(PILLOW, [0, 0.02, 0]), 30), P(add(PILLOW, [-0.34, 0.15, 0]), add(PILLOW, [0, 0.02, 0]), 28), u, t, 0.002);
+      return push(P(add(PILLOW, [-0.38, 0.15, 0]), add(PILLOW, [0, 0.0, 0]), 30), P(add(PILLOW, [-0.52, 0.2, 0]), add(PILLOW, [0, -0.01, 0]), 30), u, t, 0.002);
     case 'laugh':
       return push(P([2.15, 1.35, -0.75], add(YOU_BED, [0, 1.05, 0]), 34), P([2.3, 1.33, -0.65], add(YOU_BED, [0, 1.05, 0]), 32), u, t, 0.004);
     case 'knock': {
@@ -230,11 +230,11 @@ export const cameraAt = (t: number): Cam => {
       return {...p, pos: add(p.pos, jolt(t, cue.knocks1, 0.05))};
     }
     case 'service':
-      return push(P([2.0, 0.3, 0.55], [CX, 0.05, 0], 42), P([1.85, 0.27, 0.45], [CX, 0.05, 0], 38), u, t, 0.002);
+      return push(P([2.15, 0.2, 0.42], [CX, 0.14, -0.02], 48), P([1.9, 0.17, 0.34], [CX, 0.12, -0.02], 42), u, t, 0.002);
     case 'order':
       return push(P([2.15, 1.45, 0.45], [3.8, 1.35, 0.05], 38), P([2.3, 1.43, 0.4], [3.8, 1.35, 0.05], 34), u, t, 0.004);
     case 'lean':
-      return push(P([1.55, 1.48, -0.8], [1.3, 1.44, 0.05], 58), P([1.55, 1.48, -0.76], [1.28, 1.45, 0.05], 54), u, t, 0.003);
+      return push(P([2.3, 1.56, 0.05], [CX, 1.55, 0], 44), P([1.24, 1.55, 0.0], [CX, 1.55, 0], 30), u, t, 0.003);
     case 'peep':
       return push(P(peepCam, [-1.1, 1.25, 0], 112), P(peepCam, [-1.1, 1.3, 0], 100), u, t, 0.0015);
     case 'smile':
@@ -246,7 +246,7 @@ export const cameraAt = (t: number): Cam => {
     case 'opens':
       return push(P([0.8, 1.5, 0.7], [-1.2, 1.35, -2.0], 38), P([0.75, 1.5, 0.4], [-1.2, 1.38, -2.0], 34), u, t, 0.004);
     case 'nextOnes':
-      return push(P([-0.45, 1.4, 3.0], [0.0, 1.1, -10], 50), P([-0.45, 1.35, 2.4], [0.0, 1.1, -10], 50), u, t, 0.005, lin);
+      return push(P([-0.35, 1.5, 3.2], [0.1, 1.1, -10], 50), P([-0.35, 1.45, 2.6], [0.1, 1.1, -10], 50), u, t, 0.005, lin);
     case 'procession':
       return push(P([0.2, 2.35, 7.6 - 0.9], [0, 1.0, -8], 50), P([0.2, 2.3, 6.2], [0, 1.0, -9], 50), u, t, 0.005, lin);
     case 'follows': {
@@ -260,18 +260,18 @@ export const cameraAt = (t: number): Cam => {
     case 'bathroom':
       return push(P([1.5, 1.5, -0.5], [BATH_DOOR.x + 0.1, 1.05, ROOM.bathZ], 46), P([1.62, 1.48, -0.3], [BATH_DOOR.x + 0.2, 1.05, ROOM.bathZ], 38), u, t, 0.004, lin);
     case 'gap':
-      return push(P([2.05, 1.3, 0.05], [BATH_DOOR.x + 0.33, 1.15, ROOM.bathZ], 34), P([2.15, 1.27, 0.25], [BATH_DOOR.x + 0.34, 1.15, ROOM.bathZ], 26), u, t, 0.003, lin);
+      return push(P([2.05, 1.35, 0.05], [BATH_DOOR.x + 0.33, 1.2, ROOM.bathZ], 30), P([2.15, 1.32, 0.25], [BATH_DOOR.x + 0.34, 1.19, ROOM.bathZ], 24), u, t, 0.003, lin);
     case 'alone':
       return push(P([3.6, 1.52, -0.1], [1.95, 1.42, -0.15], 32), P([3.45, 1.52, -0.12], [1.95, 1.42, -0.15], 28), u, t, 0.004);
     case 'under':
-      return push(P([2.05, 0.3, 0.5], [CX, 0.05, 0], 42), P([1.85, 0.26, 0.38], [CX, 0.05, 0], 36), u, t, 0.002);
+      return push(P([2.2, 0.2, 0.4], [CX, 0.14, -0.02], 48), P([1.85, 0.16, 0.3], [CX, 0.11, -0.02], 40), u, t, 0.002);
     case 'back':
       return push(P(peepCam, [CX - 0.85, 1.36, 0], 74), P(peepCam, [CX - 0.85, 1.38, 0], 64), u, t, 0.0015);
     case 'choice':
     case 'final':
       return push(P([5.2, 1.65, -0.35], [1.8, 1.1, 0.34], 58), P([5.0, 1.63, -0.33], [1.8, 1.1, 0.34], 56), u, t, 0.004);
     case 'choiceA':
-      return push(P([3.4, 1.4, -0.35], [CX, 1.0, 0], 40), P([2.7, 1.3, -0.25], [CX, 0.9, 0], 38), u, t, 0.004);
+      return push(P([3.4, 1.25, -0.35], [CX, 0.6, 0], 44), P([2.75, 1.1, -0.25], [CX, 0.5, 0], 42), u, t, 0.004);
     case 'choiceB':
       return push(P([2.3, 1.45, -0.65], [BATH_DOOR.x + 0.3, 1.1, ROOM.bathZ], 40), P([2.3, 1.4, -0.3], [BATH_DOOR.x + 0.33, 1.1, ROOM.bathZ], 32), u, t, 0.004);
     default:

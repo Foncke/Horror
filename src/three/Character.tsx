@@ -172,12 +172,12 @@ const OUTFIT: Record<Outfit, {skin: string; body: string; arm: string; legs: str
   traveler: {skin: '#ebe2d6', body: '#4a5a78', arm: '#4a5a78', legs: '#2c3038', hands: '#ebe2d6'},
   nightclerk: {skin: '#e6d8c8', body: '#2a2a2e', arm: '#e8e4da', legs: '#1c1c20', hands: '#e6d8c8'},
   bellboy: {skin: '#cfcac0', body: '#7a1418', arm: '#7a1418', legs: '#1a0e10', hands: '#f4f1ea'},
-  robe: {skin: '#e9ddd0', body: '#e8e4da', arm: '#e8e4da', legs: '#d9cbbd', hands: '#e9ddd0'},
-  robe2: {skin: '#d9c2a8', body: '#e2ded4', arm: '#e2ded4', legs: '#c9b096', hands: '#d9c2a8'},
+  robe: {skin: '#d2a684', body: '#f6f5f1', arm: '#f6f5f1', legs: '#c69a78', hands: '#d2a684'},
+  robe2: {skin: '#8a5c42', body: '#f3f2ee', arm: '#f3f2ee', legs: '#80543c', hands: '#8a5c42'},
   // The Last House on the Street: him (and the thing wearing his face): a heather-grey tee, plaid pyjama trousers
   pjs: {skin: '#ebe2d6', body: '#6c7078', arm: '#6c7078', legs: '#3a4a5e', hands: '#ebe2d6'},
 };
-const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14', lady: '#0b0a0a', renter: '#2a1b12', lodger: '#141210', landlord: '#cdc8c0', pjs: '#2a1d14', traveler: '#2a1c14', nightclerk: '#c4c0b8', bellboy: '#0c0a0a', robe: '#3a2a1e', robe2: '#151110'};
+const HAIR: Partial<Record<Outfit, string>> = {pajamas: '#3a2418', double: '#3a2418', hiker: '#5a321f', mimic: '#5a321f', sleeper: '#231812', brother: '#2a1c14', sis: '#4b2e1d', suit: '#2a1c14', mourner: '#3a2c22', mourner2: '#8e8a84', grandma: '#c9c4bb', grandmaGhost: '#b8b4ac', tenant: '#2e1c14', officer: '#3a2a1e', officer2: '#16110e', attendant: '#2a1c14', nightman: '#b9b4ab', drowned: '#0f0c0b', jack: '#4a2e1c', mike: '#16120f', mom: '#3b2a20', pale: '#0b0a0a', reader: '#2a1c14', lady: '#0b0a0a', renter: '#2a1b12', lodger: '#141210', landlord: '#cdc8c0', pjs: '#2a1d14', traveler: '#2a1c14', nightclerk: '#7e7a74', bellboy: '#0c0a0a', robe: '#3a2a1e', robe2: '#151110'};
 /** Knit beanie and backpack for the hiking outfits. */
 const HIKING: Partial<Record<Outfit, boolean>> = {hiker: true, mimic: true};
 /** Outfits drawn as a girl: long hair, a bow, lashes and blush. */
@@ -295,10 +295,10 @@ export const Character: React.FC<Props> = ({outfit, face = 'calm', position = [0
                   <sphereGeometry args={[1, 10, 8]} />
                 </mesh>
               ))}
-              <mesh material={cloth('#d8d3c8')} position={[0, 0.14, 0]} scale={[1, 1, 0.84]}>
+              <mesh material={cloth('#8e9298')} position={[0, 0.14, 0]} scale={[1, 1, 0.84]}>
                 <torusGeometry args={[0.205, 0.022, 8, 32]} />
               </mesh>
-              <mesh material={cloth('#d8d3c8')} position={[0.06, 0.06, 0.17]} rotation={[0, 0, 0.3]} scale={[0.02, 0.09, 0.012]}>
+              <mesh material={cloth('#8e9298')} position={[0.06, 0.06, 0.17]} rotation={[0, 0, 0.3]} scale={[0.02, 0.09, 0.012]}>
                 <sphereGeometry args={[1, 8, 6]} />
               </mesh>
             </group>

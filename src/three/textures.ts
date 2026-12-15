@@ -1332,11 +1332,11 @@ export const drawCard = (ctx: CanvasRenderingContext2D, w: number, h: number, ch
   const rule = 'If someone knocks after midnight, do not answer. We do not have night staff.';
   const shown = rule.slice(0, Math.max(0, Math.floor(chars)));
   ctx.fillStyle = '#1c1714';
-  ctx.font = '400 50px "Special Elite"';
+  ctx.font = '400 44px "Special Elite"';
   ctx.textAlign = 'left';
   const words = shown.split(' ');
   let line = '';
-  let y = 290;
+  let y = 268;
   const x0 = 90;
   const maxW = w - 180;
   for (const word of words) {
@@ -1344,12 +1344,12 @@ export const drawCard = (ctx: CanvasRenderingContext2D, w: number, h: number, ch
     if (ctx.measureText(test).width > maxW) {
       ctx.fillText(line, x0, y);
       line = word;
-      y += 74;
+      y += 62;
     } else line = test;
   }
   ctx.fillText(line, x0, y);
   if (chars < rule.length && Math.floor(chars * 2) % 2 === 0) {
-    ctx.fillRect(x0 + ctx.measureText(line).width + 6, y - 40, 26, 48);
+    ctx.fillRect(x0 + ctx.measureText(line).width + 6, y - 36, 22, 42);
   }
 };
 
