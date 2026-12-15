@@ -375,3 +375,20 @@ silence after "it was gone" (asserted in mix.py), three heavy knocks, the photo 
 the bass hit on "Niran's", cut to black.
 
 The mosquito net is tied up under the ceiling (let down, its box cut through his face and the photo).
+
+## "There Is No Upstairs" (twenty-first video: footsteps above a one-storey house, his dead mum)
+`projects/upstairs/` (script.txt with my accepted fixes, guide.md = owner's direction, voice_nathaniel.mp3, voice_olivia.mp3,
+join_voices.py, mix.py), `src/videos/upstairs/` (cues.ts, Scene.tsx, UpstairsFilm.tsx), composition `NoUpstairs`.
+`npm run upstairs:render` → `out/NoUpstairs.mp4` (116.3 s, 6,977 frames, 24.0 Mbps, 352 MB); uploaded as `renders/NoUpstairs.mp4`.
+Voices (owner, 2026-12-16): Nathaniel (Deep, Meditative and Mellow) narrates and says Daniel's "...Mum?" (made a whisper
+in mix.py); Olivia (Suspenseful, British and Calm) reads only Mum's lines: the thing behind the bedroom door (15, 21, 29:
+muffled through the wood) and his real mother on the phone (26, 32, 35, 36: phone line). Each take reads only its own
+lines. The recogniser hears "fawn"/"cooler"/"coal" for phone/caller/call on the raw take too (his accent).
+Toy look: new outfit `daniel` (olive jumper, grey joggers). The thing at the end is `pale` at 1.18 scale with `voidGrin`,
+stepping into the light beside him (straight behind his head it was hidden). One house: living room (TV, couch, floor lamp,
+the ceiling shade that sways with each footstep and sheds dust, the sideboard with her photo -- black ribbon -- and the
+"Margaret Hale 1962-2020" card), the hallway to the bedroom door (lever handle that turns; cold light under it that a
+shadow crosses), the front of the house and the lawn where she stands with her phone. In "Silence." a pale shape already
+stands in the dark hallway mouth (for rewatches). Ending: cut to black on "YOU?", digital silence, one quiet knock
+(asserted in mix.py), no captions on the black. Keep lights off the toy heads (a light within ~0.5 m blows the face out).
+
