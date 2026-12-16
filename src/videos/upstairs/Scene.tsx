@@ -75,6 +75,8 @@ const shinglesTex = () =>
     },
     {repeat: [6, 4]},
   );
+/** Her photo as an image for the phone's caller picture. */
+export const mumPhotoURL = () => (mumPortrait().image as HTMLCanvasElement).toDataURL('image/jpeg', 0.85);
 /** Her photo: a woman in her fifties, long brown hair with a little grey, a dusty-rose blouse, smiling. A black ribbon
  * across the corner. Drawn like the figures (round face), but with shading, hair strands and a print's sheen. */
 const mumPortrait = () =>
@@ -237,6 +239,51 @@ const tvTex = (k: number) =>
       ctx.fillRect(0, y, w, 1);
     }
   });
+const plasterTex = () =>
+  canvasTexture(
+    'up-plaster',
+    256,
+    256,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      noisy(ctx, w, h, 9000, 0.05, 13);
+      ctx.strokeStyle = 'rgba(120,110,100,0.06)';
+      for (let i = 0; i < 30; i++) {
+        ctx.beginPath();
+        ctx.arc(hash(i) * w, hash(i + 5) * h, 10 + hash(i + 9) * 40, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    },
+    {repeat: [4, 8]},
+  );
+/** A hairline crack in the ceiling: each footstep adds a segment (n = steps so far), with a few branches. */
+const crackTex = (n: number) =>
+  canvasTexture(`up-crack-${Math.min(n, 16)}`, 256, 736, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    const pts: [number, number][] = [[w * 0.18, h * 0.08]];
+    for (let k = 1; k <= 16; k++) pts.push([w * (0.18 + (k / 16) * 0.5) + (hash(k * 3.1) - 0.5) * 40, h * (0.08 + (k / 16) * 0.84) + (hash(k * 1.7) - 0.5) * 20]);
+    ctx.strokeStyle = 'rgba(40,34,28,0.55)';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let k = 1; k <= Math.min(n, 16); k++) {
+      const [x0, y0] = pts[k - 1];
+      const [x1, y1] = pts[k];
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo((x0 + x1) / 2 + (hash(k * 9) - 0.5) * 6, (y0 + y1) / 2);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+      if (hash(k * 4.4) > 0.55) {
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 + (hash(k * 2.2) - 0.5) * 24, y1 + 6 + hash(k * 6.6) * 12);
+        ctx.stroke();
+      }
+    }
+  });
 /** The cold light under the bedroom door; a shadow crosses it at `u` (0..1 across the door, <0 = none). */
 const gapTex = (u: number) =>
   canvasTexture(`up-gap-${Math.round(u * 40)}`, 256, 8, (ctx, w, h) => {
@@ -295,7 +342,7 @@ const FloorLamp: React.FC<{position: V3; on: number}> = ({position, on}) => (
 );
 /** Dust shaken out of the ceiling by each step: small flakes that fall and fade. */
 const Dust: React.FC<{t: number}> = ({t}) => {
-  const flakes = useMemo(() => Array.from({length: 18}, (_, i) => ({dx: (hash(i) - 0.5) * 0.5, dz: (hash(i + 0.3) - 0.5) * 0.5, v: 0.8 + hash(i + 0.6) * 0.6, s: 0.008 + hash(i + 0.9) * 0.01})), []);
+  const flakes = useMemo(() => Array.from({length: 26}, (_, i) => ({dx: (hash(i) - 0.5) * 0.35, dz: (hash(i + 0.3) - 0.5) * 0.35, v: 0.5 + hash(i + 0.6) * 0.5, s: 0.003 + hash(i + 0.9) * 0.004})), []);
   const geo = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
   const out: React.ReactNode[] = [];
   cue.steps.forEach((s, k) => {
@@ -310,7 +357,7 @@ const Dust: React.FC<{t: number}> = ({t}) => {
       if (y < 0.2) return;
       out.push(
         <mesh key={`${k}-${i}`} geometry={geo} position={[x + f.dx + Math.sin(age * 3 + i) * 0.03, y, z + f.dz]} scale={f.s} rotation={[0, i, age * 4]}>
-          <meshBasicMaterial color="#cfc4b0" transparent opacity={0.85 * (1 - age / 1.6)} side={THREE.DoubleSide} depthWrite={false} />
+          <meshBasicMaterial color="#9a907e" transparent opacity={0.7 * (1 - age / 1.6)} side={THREE.DoubleSide} depthWrite={false} />
         </mesh>,
       );
     });
@@ -351,7 +398,7 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[(fx0 + fx1) / 2, H, (fz0 + fz1) / 2]}>
         <planeGeometry args={[fx1 - fx0, fz1 - fz0]} />
-        <meshStandardMaterial color="#d6d0c4" roughness={0.95} />
+        <meshStandardMaterial color="#d6d0c4" roughness={0.95} map={plasterTex()} />
       </mesh>
       {/* the outer walls (siding outside, paper inside): front with the window and the front door, back, sides */}
       <WallZ z={LIV.z1 + 0.05} x0={fx0} x1={fx1} holes={[holeWin, holeFront]} mat={paper} h={H} />
@@ -483,17 +530,55 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         </mesh>
       </group>
       <FloorLamp position={[2.75, 0, 4.4]} on={1} />
-      <group position={[LIV.x1 - 0.02, 1.85, 1.5]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh material={std('#efe8d8', 0.5)}>
-          <cylinderGeometry args={[0.16, 0.16, 0.03, 32]} />
+      {/* the side table at the end of the couch: the alarm clock (3:07), a coaster, his keys */}
+      <group position={[COUCH[0], 0, COUCH[2] - 1.35]}>
+        <Box size={[0.5, 0.04, 0.42]} position={[0, 0.56, 0]} material={std('#3a2a1e', 0.5)} />
+        {[[-0.21, -0.17], [0.21, -0.17], [-0.21, 0.17], [0.21, 0.17]].map(([x, z], i) => (
+          <Box key={i} size={[0.035, 0.56, 0.035]} position={[x, 0.28, z]} material={std('#3a2a1e', 0.5)} />
+        ))}
+        <Box size={[0.44, 0.02, 0.36]} position={[0, 0.2, 0]} material={std('#3a2a1e', 0.5)} />
+        <group position={[-0.05, 0.58, 0.02]} rotation={[0, -Math.PI / 2 + 0.35, 0]}>
+          <Box size={[0.2, 0.09, 0.08]} position={[0, 0.045, 0]} material={std('#18181a', 0.35)} />
+          <mesh position={[0, 0.047, 0.0405]}>
+            <planeGeometry args={[0.17, 0.065]} />
+            <meshBasicMaterial map={clockTexture('3:07')} toneMapped={false} />
+          </mesh>
+          <Box size={[0.03, 0.012, 0.03]} position={[0.06, 0.096, 0]} material={std('#2a2a2c', 0.4)} />
+        </group>
+        <mesh material={std('#c8c2b4', 0.3, 0.4)} position={[0.13, 0.585, -0.1]} rotation={[0, 0.6, 0]}>
+          <torusGeometry args={[0.025, 0.004, 8, 20]} />
+        </mesh>
+        <Box size={[0.012, 0.004, 0.05]} position={[0.16, 0.584, -0.07]} rotation={[0, 0.4, 0]} material={std('#b8a878', 0.3, 0.4)} />
+      </group>
+      {/* a bookshelf on the north wall, framed photos, a coat rack by the front door, light switches */}
+      <group position={[1.85, 0, LIV.z0 + 0.18]}>
+        <Box size={[1.1, 1.9, 0.3]} position={[0, 0.95, 0]} material={std('#2e2016', 0.55)} />
+        {[0.35, 0.8, 1.25, 1.7].map((y, r) => (
+          <group key={y}>
+            <Box size={[1.02, 0.03, 0.27]} position={[0, y, 0.02]} material={std('#3a2a1e', 0.5)} />
+            {Array.from({length: 9}, (_, k) => k).filter((k) => hash(k + r * 11) > 0.18).map((k) => (
+              <Box key={k} size={[0.05 + hash(k * 3 + r) * 0.03, 0.2 + hash(k + r * 7) * 0.12, 0.2]} position={[-0.42 + k * 0.1, y + 0.13 + hash(k + r * 7) * 0.06, 0.03]} rotation={[0, 0, hash(k * 5 + r) > 0.85 ? 0.2 : 0]} material={std(['#6a2a22', '#2a3a5a', '#3a4a2a', '#8a7a5a', '#4a2a3a'][(k + r) % 5], 0.8)} cast={false} />
+            ))}
+          </group>
+        ))}
+      </group>
+      {[[-2.9, 1.6, 0.5, 0.4], [-0.95, 1.45, 0.28, 0.36]].map(([x, y, w, h], i) => (
+        <Painting key={i} position={[x, y, LIV.z0 + 0.02]} rotationY={0} v={i + 7} size={[w, h]} />
+      ))}
+      <group position={[2.55, 0, LIV.z1 - 0.25]}>
+        <mesh material={std('#2a1e16', 0.5)} position={[0, 0.9, 0]}>
+          <cylinderGeometry args={[0.02, 0.03, 1.8, 10]} />
+        </mesh>
+        <mesh material={std('#3a3e46', 0.9)} position={[0.08, 1.3, 0.05]} scale={[0.16, 0.45, 0.1]}>
+          <sphereGeometry args={[1, 14, 10]} />
         </mesh>
       </group>
-      <group position={[LIV.x1 - 0.03, 1.85, 1.5]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh position={[0, 0, 0.02]}>
-          <planeGeometry args={[0.2, 0.08]} />
-          <meshBasicMaterial map={clockTexture('3:07')} toneMapped={false} />
-        </mesh>
-      </group>
+      {[[0.75, 1.2, LIV.z0 + 0.003, 0], [HALL.x0 + 0.003, 1.2, -0.3, Math.PI / 2]].map(([x, y, z, r], i) => (
+        <group key={i} position={[x, y, z]} rotation={[0, r, 0]}>
+          <Box size={[0.08, 0.12, 0.01]} material={std('#efe9dc', 0.5)} cast={false} />
+          <Box size={[0.02, 0.04, 0.012]} position={[0, 0, 0.006]} material={std('#dcd6c8', 0.5)} cast={false} />
+        </group>
+      ))}
 
       {/* ---- the hallway: a runner, photos, the bathroom door, the bedroom door at the end */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -2.8]}>
@@ -526,6 +611,25 @@ const House: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
         </mesh>
       </group>
       <Dust t={t} />
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[-0.3, H - 0.004, 1.0]}>
+        <planeGeometry args={[1.6, 4.6]} />
+        <meshBasicMaterial map={crackTex(cue.steps.filter((s) => s <= t).length)} transparent depthWrite={false} color="#000" />
+      </mesh>
+      <group position={[0.9, H, 1.1]}>
+        <mesh material={std('#efece4', 0.6)} position={[0, -0.02, 0]}>
+          <cylinderGeometry args={[0.07, 0.075, 0.035, 24]} />
+        </mesh>
+        <mesh position={[0.03, -0.04, 0]}>
+          <sphereGeometry args={[0.005, 8, 6]} />
+          <meshBasicMaterial color={Math.floor(t / 2) % 3 === 0 ? '#ff3020' : '#401010'} toneMapped={false} />
+        </mesh>
+      </group>
+      {/* the hallway's light fittings (off) */}
+      {[-1.3, -3.9].map((z) => (
+        <mesh key={z} material={std('#e8e4dc', 0.4)} position={[0, H - 0.04, z]} scale={[1, 0.45, 1]}>
+          <sphereGeometry args={[0.13, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        </mesh>
+      ))}
     </group>
   );
 };
@@ -599,6 +703,37 @@ const Outside: React.FC<{t: number}> = ({t}) => {
         </group>
       ))}
       <hemisphereLight args={['#2a3450', '#080808', 0.55]} />
+      <mesh position={[-14, 22, -30]}>
+        <sphereGeometry args={[1.1, 32, 20]} />
+        <meshBasicMaterial color={new THREE.Color(0.95, 0.95, 0.9)} toneMapped={false} fog={false} />
+      </mesh>
+      {/* the porch light, on */}
+      <mesh position={[2.2, 1.9, fz1 + 0.23]}>
+        <sphereGeometry args={[0.05, 12, 10]} />
+        <meshBasicMaterial color={new THREE.Color(2.4, 1.9, 1.2)} toneMapped={false} />
+      </mesh>
+      <pointLight position={[2.2, 1.9, fz1 + 0.5]} intensity={1.4} distance={4} decay={1.8} color="#ffc890" />
+      {/* bushes under the window */}
+      {[-2.6, -1.9, -1.2, -0.5].map((x, i) => (
+        <mesh key={x} material={std('#3a5a34', 0.95)} position={[x, 0.26, fz1 + 0.42]} scale={[0.36, 0.3 + hash(i) * 0.1, 0.3]}>
+          <sphereGeometry args={[1, 14, 10]} />
+        </mesh>
+      ))}
+      {/* the driveway and his car */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[4.9, 0.005, 10.5]}>
+        <planeGeometry args={[2.8, 13]} />
+        <meshStandardMaterial color="#3a3a3a" roughness={0.85} />
+      </mesh>
+      <group position={[4.9, 0, 7.6]}>
+        <Box size={[1.75, 0.62, 4.2]} position={[0, 0.52, 0]} material={std('#3a4a5e', 0.35, 0.3)} />
+        <Box size={[1.55, 0.5, 2.1]} position={[0, 1.05, -0.2]} material={std('#2a3646', 0.35, 0.3)} />
+        <Box size={[1.5, 0.42, 2.0]} position={[0, 1.06, -0.2]} material={std('#0c1016', 0.08, 0.3)} />
+        {[[-0.8, 1.3], [0.8, 1.3], [-0.8, -1.35], [0.8, -1.35]].map(([x, z], i) => (
+          <mesh key={i} material={std('#111', 0.7)} position={[x, 0.32, z]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.32, 0.32, 0.22, 20]} />
+          </mesh>
+        ))}
+      </group>
       <directionalLight position={[-8, 14, 10]} intensity={0.45} color="#8090b8" />
       {/* the living-room lamp glows through the curtains */}
       <pointLight position={[-1.6, 1.4, 5.6]} intensity={0.7} distance={3} decay={2} color="#ffc890" />
@@ -657,11 +792,11 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
   const sitting = ['ceiling', 'look', 'couch', 'tv', 'steps', 'slow', 'heavy', 'track', 'off', 'silence'].includes(shot);
   if (sitting) {
     const up = shot === 'look' ? easeOut(clamp((t - shotOf('look').start - 0.3) / 0.8)) : shot === 'heavy' || shot === 'slow' || shot === 'track' ? 1 : shot === 'steps' ? easeOut(clamp((t - cue.steps[0]) / 0.6)) : 0;
-    out.push(<Character key="d" outfit="daniel" face={sitting && up > 0.5 ? 'fear' : 'stare'} faceHi sit position={DANIEL_SIT} rotationY={-Math.PI / 2} headPitch={-0.55 * up} armL={-0.45} armR={shot === 'off' ? -1.0 : -0.45} breathe={t} />);
+    out.push(<Character key="d" outfit="daniel" face={sitting && up > 0.5 ? 'fear' : 'stare'} faceHi sit position={DANIEL_SIT} rotationY={-Math.PI / 2} headPitch={-0.8 * up} headYaw={shot === 'track' ? -0.9 * easeInOut(clamp((t - shotOf('track').start - 0.3) / 2.2)) : 0} armL={-0.45} armR={shot === 'off' ? -1.0 : -0.45} breathe={t} />);
   }
   if (['frozen', 'whisper', 'mum'].includes(shot)) {
     out.push(<Character key="d" outfit="daniel" face="fear" faceHi position={D_MOUTH} rotationY={Math.PI} breathe={t * 1.5} />);
-    out.push(<pointLight key="df" position={[0.15, 1.7, -0.7]} intensity={0.3} distance={2.4} decay={1.8} color="#c8c4c0" />);
+    out.push(<pointLight key="df" position={[0.45, 1.75, -0.6]} intensity={0.75} distance={2.6} decay={1.8} color="#e8d8c4" />);
   }
   if (['answered', 'terrified', 'face', 'last', 'ifout', 'behind'].includes(shot)) {
     const lift = shot === 'answered' ? easeInOut(clamp((t - cue.answer) / 0.6)) : 1;
@@ -669,8 +804,8 @@ const People: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
     out.push(<pointLight key="pl" position={[D_HALL[0] + 0.15, 1.2, D_HALL[2] - 0.6]} intensity={0.18 * lift} distance={1.6} decay={2} color="#9ab0e0" />);
   }
   if (shot === 'lawn') {
-    out.push(<Character key="m" outfit="mom" face="fear" faceHi position={MUM_OUT} rotationY={Math.PI} {...PHONE_HOLD} breathe={t} />);
-    out.push(<pointLight key="ml" position={[MUM_OUT[0], 1.35, MUM_OUT[2] - 0.45]} intensity={0.6} distance={1.5} decay={2} color="#9ab0e0" />);
+    out.push(<Character key="m" outfit="mom" face="fear" faceHi position={MUM_OUT} rotationY={Math.PI} armR={-2.3} armROut={0.0} inHandR={<HandPhone glow={1.3} />} breathe={t} />);
+    out.push(<pointLight key="ml" position={[MUM_OUT[0], 1.45, MUM_OUT[2] - 0.42]} intensity={0.8} distance={1.0} decay={2} color="#8fb0f0" />);
   }
   // for rewatches: in 'silence', a pale shape already stands in the hallway mouth; at the end it steps into the light
   if (shot === 'silence' || shot === 'behind') {
@@ -701,6 +836,9 @@ const Lights: React.FC<{t: number; shot: ShotId}> = ({t, shot}) => {
       <pointLight position={[0.0, 2.3, 1.9]} intensity={0.3} distance={4.5} decay={1.6} color="#ffc8a0" />
       {['knocks', 'voice', 'answer', 'stopped', 'behindDoor', 'handle', 'ifout', 'behind', 'face', 'last', 'answered', 'terrified'].includes(shot) && (
         <pointLight position={[0.2, 2.3, -3.8]} intensity={0.85} distance={4.0} decay={1.6} color="#c8c0b0" />
+      )}
+      {['knocks', 'voice', 'answer', 'stopped', 'behindDoor', 'handle'].includes(shot) && (
+        <pointLight position={[0.3, 1.75, -4.75]} intensity={0.5} distance={1.6} decay={1.8} color="#d8c8b0" />
       )}
     </group>
   );

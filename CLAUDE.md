@@ -391,4 +391,9 @@ the ceiling shade that sways with each footstep and sheds dust, the sideboard wi
 shadow crosses), the front of the house and the lawn where she stands with her phone. In "Silence." a pale shape already
 stands in the dark hallway mouth (for rewatches). Ending: cut to black on "YOU?", digital silence, one quiet knock
 (asserted in mix.py), no captions on the black. Keep lights off the toy heads (a light within ~0.5 m blows the face out).
+Owner's fixes (2026-12-16): the floating "alarm" (a clock disc lying flat off the wall) is now a real alarm clock on a
+side table by the couch; more detail everywhere: plaster ceiling with a hairline crack that grows with each footstep
+(`crackTex`), a smoke alarm and hallway light fittings flush to the ceiling, fine grey dust (not confetti), a bookshelf,
+framed photos, coat rack, light switches; outside: a round moon, the porch light on, bushes, a driveway with his car;
+Mum's photo is the caller picture (`mumPhotoURL`); "One step at a time" is his head turning to follow the steps.
 

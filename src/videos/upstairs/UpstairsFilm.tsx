@@ -7,7 +7,7 @@ import {loadFonts} from '../../lib/fonts';
 import {clamp, easeInOut, easeOut, hash} from '../../lib/timeline';
 import {CameraRig} from '../../three/Common';
 import {Post} from '../../three/Post';
-import {UpstairsScene} from './Scene';
+import {UpstairsScene, mumPhotoURL} from './Scene';
 import {L, LE, cameraAt, cue, shotAt, timings} from './cues';
 
 export const FPS = 60;
@@ -38,7 +38,7 @@ const CallScreen: React.FC<{t: number; incoming?: boolean; talking: number}> = (
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(#2e3440, #11141a 70%, #07080a)'}}>
       <StatusBar time="3:07" />
       <div style={{position: 'absolute', top: 230, width: '100%', textAlign: 'center'}}>
-        <div style={{width: 220, height: 220, borderRadius: 110, margin: '0 auto', background: 'linear-gradient(#c08a96, #7a4a56)', color: '#fff', fontFamily: 'Inter', fontWeight: 700, fontSize: 110, lineHeight: '220px'}}>M</div>
+        <div style={{width: 220, height: 220, borderRadius: 110, margin: '0 auto', backgroundImage: `url(${mumPhotoURL()})`, backgroundSize: '190%', backgroundPosition: '50% 40%', boxShadow: '0 0 0 4px rgba(255,255,255,0.12)'}} />
         <div style={{marginTop: 40, fontFamily: SANS, fontSize: 84, color: '#fff', letterSpacing: 2}}>MUM</div>
         <div style={{marginTop: 10, fontFamily: SANS, fontSize: 36, color: 'rgba(255,255,255,0.65)'}}>{incoming ? 'mobile · calling…' : `00:${String(secs).padStart(2, '0')}`}</div>
       </div>

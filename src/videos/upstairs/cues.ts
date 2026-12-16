@@ -144,7 +144,7 @@ export const cameraAt = (t: number): Cam => {
       return push(P([0.0, 1.2, 4.1], [-0.7, 2.45, 2.5], 52), P([-0.05, 1.25, 3.9], [-0.7, 2.45, 2.3], 50), u, t, 0.003);
     case 'look':
     case 'heavy':
-      return push(P([-0.45, 1.0, 2.8], head(DANIEL_SIT, 1.2), 42), P([-0.35, 1.0, 2.78], head(DANIEL_SIT, 1.22), 38), u, t, 0.003);
+      return push(P([-0.4, 1.3, 2.75], head(DANIEL_SIT, 1.25), 42), P([-0.3, 1.3, 2.73], head(DANIEL_SIT, 1.27), 38), u, t, 0.003);
     case 'couch':
       return push(P([-1.6, 1.55, 4.4], [1.5, 0.85, 2.3], 46), P([-1.35, 1.5, 4.2], [1.5, 0.85, 2.3], 44), u, t, 0.004);
     case 'hall':
@@ -156,11 +156,11 @@ export const cameraAt = (t: number): Cam => {
     case 'slow':
       return push(P([-1.7, 1.2, 3.7], [-0.7, 2.2, 2.7], 46), P([-1.65, 1.22, 3.6], [-0.7, 2.25, 2.7], 42), u, t, 0.002);
     case 'track':
-      return push(P([0.1, 1.5, 2.4], [0.0, 2.4, 0.6], 52), P([0.05, 1.5, 0.2], [0.0, 2.35, -3.2], 52), u, t, 0.003);
+      return push(P([-0.7, 1.3, 2.2], head(DANIEL_SIT, 1.15), 46), P([-0.55, 1.3, 2.1], head(DANIEL_SIT, 1.17), 42), u, t, 0.003);
     case 'outside':
       return push(P([4.6, 1.6, 19], [0, 1.6, 5], 46), P([4.0, 1.6, 17.6], [0, 1.6, 5], 44), u, t, 0.005, lin);
     case 'roof':
-      return push(P([-4.0, 9.5, 17], [-0.2, 2.2, -1.5], 46), P([-3.6, 9.0, 15.8], [-0.2, 2.2, -1.5], 44), u, t, 0.004, lin);
+      return push(P([2.8, 0.55, 12.5], [-0.3, 3.4, 4.0], 50), P([2.5, 0.6, 11.8], [-0.3, 3.5, 4.0], 48), u, t, 0.004, lin);
     case 'off':
       return push(P([-0.4, 1.15, 3.6], [-3.4, 1.05, 2.6], 40), P([-0.6, 1.12, 3.5], [-3.4, 1.05, 2.6], 38), u, t, 0.003);
     case 'silence':
@@ -176,7 +176,7 @@ export const cameraAt = (t: number): Cam => {
     case 'voice':
     case 'answer':
     case 'stopped':
-      return push(P([0.1, 1.35, -3.0], [0, 1.15, -5.6], 36), P([0.08, 1.32, -3.6], [0, 1.15, -5.6], 32), u, t, 0.003, lin);
+      return push(P([0.12, 1.4, -2.4], [0, 1.1, -5.6], 44), P([0.1, 1.36, -3.0], [0, 1.1, -5.6], 40), u, t, 0.003, lin);
     case 'photo':
       return push(P([-1.7, 1.3, 1.4], add(PHOTO, [0, 0.05, 0]), 36), P([-1.8, 1.25, 1.1], add(PHOTO, [0, 0.03, 0]), 30), u, t, 0.003);
     case 'dead':
